@@ -1,0 +1,6 @@
+# Default build settings, copied to <engine>/src/out/Default/args.gn by
+# tools/bootstrap.py when that file does not exist yet. Edit the copy there
+# to change your own build.
+is_debug = false
+is_component_build = true
+symbol_level = 0

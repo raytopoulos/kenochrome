@@ -1,0 +1,10 @@
+{
+ "comment": "CIPD client used to install pinned tools. Same version and hashes as depot_tools' cipd_client_version(.digests).",
+ "cipd_client_version": "git_revision:43615ea9acdcc6c1c213c5c7a30a568fdeb7c3dc",
+ "cipd_client_sha256": {
+  "windows-amd64": "9c4873c55a480eced9309eb2567ad852cec72aa13eb7d348029584054075483a",
+  "linux-amd64": "7296d878d6ef509e59838769b79b29d7cc76a4a97f0678c5376ac26190924ec7"
+ },
+ "python_package": "infra/3pp/tools/cpython3/${platform}",
+ "python_version": "version:3@3.11.9.chromium.39"
+}

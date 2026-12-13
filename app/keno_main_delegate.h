@@ -1,0 +1,33 @@
+#ifndef KENOCHROME_APP_KENO_MAIN_DELEGATE_H_
+#define KENOCHROME_APP_KENO_MAIN_DELEGATE_H_
+
+#include <memory>
+
+#include "content/shell/app/shell_main_delegate.h"
+
+namespace kenochrome {
+
+class KenoContentBrowserClient;
+
+// For now kenochrome reuses content_shell's startup code and window, and
+// plugs in its own browser client. Parts of content_shell get replaced by
+// kenochrome code over time.
+class KenoMainDelegate : public content::ShellMainDelegate {
+ public:
+  KenoMainDelegate();
+  KenoMainDelegate(const KenoMainDelegate&) = delete;
+  KenoMainDelegate& operator=(const KenoMainDelegate&) = delete;
+  ~KenoMainDelegate() override;
+
+  // content::ContentMainDelegate:
+  bool ShouldCreateFeatureList(InvokedIn invoked_in) override;
+  bool ShouldInitializeMojo(InvokedIn invoked_in) override;
+  content::ContentBrowserClient* CreateContentBrowserClient() override;
+
+ private:
+  std::unique_ptr<KenoContentBrowserClient> browser_client_;
+};
+
+}  // namespace kenochrome
+
+#endif  // KENOCHROME_APP_KENO_MAIN_DELEGATE_H_

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>JS OFF</title>
+<style>
+  body { font: 32px system-ui, sans-serif; display: grid; place-items: center; height: 90vh; }
+  #status { padding: 1em 2em; border-radius: 12px; background: #1b7f3b; color: white; }
+</style>
+</head>
+<body>
+  <div id="status">JavaScript is OFF</div>
+  <script>
+    // If this runs, JS is not disabled.
+    document.title = "JS ON";
+    const s = document.getElementById("status");
+    s.textContent = "JavaScript is ON";
+    s.style.background = "#b3261e";
+  </script>
+</body>
+</html>
