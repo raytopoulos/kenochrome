@@ -84,7 +84,7 @@ directly, offline: no remote execution and no telemetry.
 Pages have no JavaScript, but DevTools still works from a normal Chrome:
 
 ```powershell
-kenochrome.exe --remote-debugging-port=9222 testojs.html
+kenochrome.exe --remote-debugging-port=9222 test\nojs.html
 ```
 
 Open `chrome://inspect` in Chrome and click **inspect**.
