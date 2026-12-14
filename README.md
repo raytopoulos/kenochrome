@@ -41,7 +41,7 @@ cd kenochrome\src\kenochrome
 Then run it:
 
 ```powershell
-..\out\Default\kenochrome.exe testojs.html
+..\out\Default\kenochrome.exe test\nojs.html
 ```
 
 ### Linux
