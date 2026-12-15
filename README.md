@@ -124,6 +124,11 @@ This part needs a full Chromium checkout made with depot_tools:
 
 ## License
 
-kenochrome's own code is under the same BSD-style license as Chromium. The
-Chromium parts downloaded by bootstrap keep their own licenses: see the LICENSE
-files in each directory of the engine folder.
+kenochrome is under the BSD 3-Clause License: see [LICENSE](LICENSE). The parts
+derived from Chromium (`app/keno_main.cc` and `engine/patches/`) also carry
+Chromium's own BSD license, included in the same file.
+
+The Chromium components that bootstrap downloads keep their own licenses: see
+the LICENSE files in each directory of the engine folder. A built kenochrome
+includes many third-party libraries, so binaries you distribute must ship their
+notices too.

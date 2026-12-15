@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# Copyright 2026 George Raftopoulos
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
 """Maintainer tool: record exactly which parts of Chromium kenochrome needs.
 
 Run this in a full Chromium checkout (made with gclient) after kenochrome has

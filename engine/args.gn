@@ -1,3 +1,7 @@
+# Copyright 2026 George Raftopoulos
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
 # Default build settings, copied to <engine>/src/out/Default/args.gn by
 # tools/bootstrap.py when that file does not exist yet. Edit the copy there
 # to change your own build.

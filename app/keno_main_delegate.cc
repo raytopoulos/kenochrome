@@ -1,3 +1,7 @@
+// Copyright 2026 George Raftopoulos
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
 #include "kenochrome/app/keno_main_delegate.h"
 
 #include "kenochrome/browser/keno_content_browser_client.h"

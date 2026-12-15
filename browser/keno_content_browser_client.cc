@@ -1,3 +1,7 @@
+// Copyright 2026 George Raftopoulos
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
 #include "kenochrome/browser/keno_content_browser_client.h"
 
 #include "third_party/blink/public/common/web_preferences/web_preferences.h"

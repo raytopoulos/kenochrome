@@ -1,3 +1,7 @@
+// Copyright 2026 George Raftopoulos
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
 #ifndef KENOCHROME_APP_KENO_MAIN_DELEGATE_H_
 #define KENOCHROME_APP_KENO_MAIN_DELEGATE_H_
 

@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# Copyright 2026 George Raftopoulos
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
 """Set up everything needed to build kenochrome, without depot_tools.
 
 Downloads only the parts of Chromium that kenochrome uses (pinned in

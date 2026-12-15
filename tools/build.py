@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# Copyright 2026 George Raftopoulos
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
 """Build kenochrome with the engine set up by tools/bootstrap.py.
 
 Stands in for depot_tools' autoninja: runs gn and siso directly with the

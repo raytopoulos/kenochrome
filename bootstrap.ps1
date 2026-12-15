@@ -1,3 +1,7 @@
+# Copyright 2026 George Raftopoulos
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
 # Sets up everything needed to build kenochrome on Windows.
 #
 #   git clone https://github.com/raytopoulos/kenochrome kenochrome\src\kenochrome

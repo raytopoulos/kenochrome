@@ -1,3 +1,7 @@
+# Copyright 2026 George Raftopoulos
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
 # kenochrome: a lightweight HTML/CSS shell built on Chromium's content layer.
 #
 # Hooked into the Chromium build without editing any Chromium file, through

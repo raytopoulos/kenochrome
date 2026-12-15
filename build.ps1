@@ -1,3 +1,7 @@
+# Copyright 2026 George Raftopoulos
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
 # Builds kenochrome. Arguments are passed to tools/build.py, for example:
 #   .\build.ps1            # build kenochrome
 #   .\build.ps1 -j 8       # with at most 8 parallel jobs

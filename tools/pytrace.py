@@ -1,3 +1,7 @@
+# Copyright 2026 George Raftopoulos
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
 """Run a Python script and record every file it opens or imports.
 
 usage: python3 pytrace.py <log> <script> [args...]
