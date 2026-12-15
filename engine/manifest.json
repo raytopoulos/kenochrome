@@ -3603,9 +3603,11 @@
     "third_party/brotli/src/c/enc",
     "third_party/brotli/src/c/include/brotli",
     "third_party/brotli/src/c/tools",
+    "third_party/cast_core",
     "third_party/ced/compact_enc_det",
     "third_party/ced/util/encodings",
     "third_party/ced/util/languages",
+    "third_party/chromium-bidi/licenses",
     "third_party/chromium-bidi/node_modules",
     "third_party/chromium-bidi/src/bidiMapper/modules/autofill",
     "third_party/chromium-bidi/src/bidiMapper/modules/bluetooth",
@@ -3629,6 +3631,7 @@
     "third_party/chromium-bidi/src/protocol/generated",
     "third_party/chromium-bidi/src/utils",
     "third_party/chromium-bidi/tools/build/scripts",
+    "third_party/cld_3",
     "third_party/closure_compiler",
     "third_party/cloud_authenticator/cbor",
     "third_party/cloud_authenticator/chromesync",
@@ -3672,6 +3675,7 @@
     "third_party/d3",
     "third_party/dav1d/config/win/x64",
     "third_party/dav1d/version",
+    "third_party/devtools-frontend",
     "third_party/dragonbox",
     "third_party/eigen3",
     "third_party/emoji-segmenter",
@@ -3687,8 +3691,8 @@
     "third_party/federated_compute/third_party/googleapis/src/google/longrunning",
     "third_party/federated_compute/third_party/googleapis/src/google/rpc",
     "third_party/federated_compute/third_party/googleapis/src/google/type",
-    "third_party/federated_compute/third_party/protodatastore-cpp",
-    "third_party/federated_compute/third_party/tensorflow-federated",
+    "third_party/federated_compute/third_party/protodatastore-cpp/src",
+    "third_party/federated_compute/third_party/tensorflow-federated/src",
     "third_party/fft2d/src",
     "third_party/flatbuffers",
     "third_party/fp16",
@@ -3696,12 +3700,13 @@
     "third_party/fuzztest",
     "third_party/fxdiv",
     "third_party/gemmlowp",
+    "third_party/glslang",
     "third_party/google_benchmark",
     "third_party/googletest/custom/gtest/internal/custom",
-    "third_party/grpc",
+    "third_party/grpc/src",
     "third_party/harfbuzz",
     "third_party/highway",
-    "third_party/hunspell",
+    "third_party/hunspell/src",
     "third_party/hyphenation-patterns",
     "third_party/iaccessible2",
     "third_party/iamf_tools/src/iamf/api/conversion",
@@ -3728,12 +3733,13 @@
     "third_party/libaddressinput/chromium/resources",
     "third_party/libaom/source/config/config",
     "third_party/libaom/source/config/win/x64/config",
+    "third_party/libc++",
     "third_party/libgav1",
     "third_party/libjingle_xmpp",
     "third_party/libphonenumber",
     "third_party/libpng",
     "third_party/libprotobuf-mutator",
-    "third_party/libtess2",
+    "third_party/libtess2/src",
     "third_party/liburlpattern",
     "third_party/libvpx/source/config/win/x64",
     "third_party/libwebm",
@@ -3775,6 +3781,7 @@
     "third_party/oak/chromium/proto/session",
     "third_party/omnibox_proto",
     "third_party/one_euro_filter/src",
+    "third_party/openscreen",
     "third_party/openxr/dev",
     "third_party/openxr/src_overrides/src/loader",
     "third_party/opus/src/celt/x86",
@@ -3851,6 +3858,7 @@
     "third_party/rust/chromium_crates_io/vendor/bytemuck_derive-v1/src",
     "third_party/rust/chromium_crates_io/vendor/byteorder-lite-v0_1/src",
     "third_party/rust/chromium_crates_io/vendor/byteorder-v1/src",
+    "third_party/rust/chromium_crates_io/vendor/bytes-v1",
     "third_party/rust/chromium_crates_io/vendor/calendrical_calculations-v0_2/src",
     "third_party/rust/chromium_crates_io/vendor/cfg-if-v1/src",
     "third_party/rust/chromium_crates_io/vendor/clap-v4/examples/derive_ref",
@@ -3890,7 +3898,9 @@
     "third_party/rust/chromium_crates_io/vendor/displaydoc-v0_2/src",
     "third_party/rust/chromium_crates_io/vendor/either-v1/src",
     "third_party/rust/chromium_crates_io/vendor/equivalent-v1/src",
+    "third_party/rust/chromium_crates_io/vendor/extended-v0_1",
     "third_party/rust/chromium_crates_io/vendor/fdeflate-v0_3/src/decompress/tests",
+    "third_party/rust/chromium_crates_io/vendor/fend-core-v1",
     "third_party/rust/chromium_crates_io/vendor/fixed_decimal-v0_7/src",
     "third_party/rust/chromium_crates_io/vendor/flate2-v1/src/deflate",
     "third_party/rust/chromium_crates_io/vendor/flate2-v1/src/ffi",
@@ -3911,6 +3921,7 @@
     "third_party/rust/chromium_crates_io/vendor/hashbrown-v0_17/src/control/group",
     "third_party/rust/chromium_crates_io/vendor/hashbrown-v0_17/src/external_trait_impls/rayon",
     "third_party/rust/chromium_crates_io/vendor/heck-v0_5/src",
+    "third_party/rust/chromium_crates_io/vendor/hex-v0_4",
     "third_party/rust/chromium_crates_io/vendor/hmac-sha256-v1/src",
     "third_party/rust/chromium_crates_io/vendor/icu_calendar-v2/src/cal/east_asian_traditional",
     "third_party/rust/chromium_crates_io/vendor/icu_calendar-v2/src/cal/hijri",
@@ -4208,6 +4219,8 @@
     "third_party/rust/chromium_crates_io/vendor/potential_utf-v0_1/src",
     "third_party/rust/chromium_crates_io/vendor/primal-check-v0_3/src",
     "third_party/rust/chromium_crates_io/vendor/proc-macro2-v1/src/probe",
+    "third_party/rust/chromium_crates_io/vendor/prost-derive-v0_14",
+    "third_party/rust/chromium_crates_io/vendor/prost-v0_14",
     "third_party/rust/chromium_crates_io/vendor/pxfm-v0_1/src/bessel",
     "third_party/rust/chromium_crates_io/vendor/pxfm-v0_1/src/compound",
     "third_party/rust/chromium_crates_io/vendor/pxfm-v0_1/src/cube_roots",
@@ -4221,6 +4234,7 @@
     "third_party/rust/chromium_crates_io/vendor/pxfm-v0_1/src/square_root",
     "third_party/rust/chromium_crates_io/vendor/pxfm-v0_1/src/tangent",
     "third_party/rust/chromium_crates_io/vendor/pxfm-v0_1/src/triangle",
+    "third_party/rust/chromium_crates_io/vendor/qr_code-v2",
     "third_party/rust/chromium_crates_io/vendor/quote-v1/src",
     "third_party/rust/chromium_crates_io/vendor/read-fonts-v0_47/data/generated",
     "third_party/rust/chromium_crates_io/vendor/read-fonts-v0_47/generated",
@@ -4313,6 +4327,7 @@
     "third_party/rust/chromium_crates_io/vendor/skrifa-v0_50/src/outline/glyf/hint/engine",
     "third_party/rust/chromium_crates_io/vendor/skrifa-v0_50/src/outline/varc",
     "third_party/rust/chromium_crates_io/vendor/skrifa-v0_50/src/scaler",
+    "third_party/rust/chromium_crates_io/vendor/small_ctor-v0_1",
     "third_party/rust/chromium_crates_io/vendor/smallvec-v1/src",
     "third_party/rust/chromium_crates_io/vendor/stable_deref_trait-v1/src",
     "third_party/rust/chromium_crates_io/vendor/static_assertions-v1/src",
@@ -4344,9 +4359,14 @@
     "third_party/rust/chromium_crates_io/vendor/symphonia-core-v0_6/src/io",
     "third_party/rust/chromium_crates_io/vendor/symphonia-core-v0_6/src/subtitle",
     "third_party/rust/chromium_crates_io/vendor/symphonia-core-v0_6/src/video",
+    "third_party/rust/chromium_crates_io/vendor/symphonia-format-isomp4-v0_6",
+    "third_party/rust/chromium_crates_io/vendor/symphonia-format-mkv-v0_6",
+    "third_party/rust/chromium_crates_io/vendor/symphonia-format-ogg-v0_6",
+    "third_party/rust/chromium_crates_io/vendor/symphonia-format-riff-v0_6",
     "third_party/rust/chromium_crates_io/vendor/symphonia-metadata-v0_6/src/embedded",
     "third_party/rust/chromium_crates_io/vendor/symphonia-metadata-v0_6/src/id3v2/frames",
     "third_party/rust/chromium_crates_io/vendor/symphonia-metadata-v0_6/src/utils",
+    "third_party/rust/chromium_crates_io/vendor/symphonia-v0_6",
     "third_party/rust/chromium_crates_io/vendor/syn-v2/src/gen",
     "third_party/rust/chromium_crates_io/vendor/syn-v3/src/gen",
     "third_party/rust/chromium_crates_io/vendor/synstructure-v0_14/src",
@@ -4368,6 +4388,7 @@
     "third_party/rust/chromium_crates_io/vendor/tinystr-v0_8/src",
     "third_party/rust/chromium_crates_io/vendor/toktrie-v1/src",
     "third_party/rust/chromium_crates_io/vendor/transpose-v0_2/src",
+    "third_party/rust/chromium_crates_io/vendor/typed-path-v0_12",
     "third_party/rust/chromium_crates_io/vendor/unicode-ident-v1/src",
     "third_party/rust/chromium_crates_io/vendor/unicode-width-v0_2/src/gen",
     "third_party/rust/chromium_crates_io/vendor/utf16_iter-v1/src",
@@ -4595,6 +4616,8 @@
     "third_party/rust/chromium_crates_io/vendor/yoke-v0_8/src",
     "third_party/rust/chromium_crates_io/vendor/zerofrom-derive-v0_1/src",
     "third_party/rust/chromium_crates_io/vendor/zerofrom-v0_1/src",
+    "third_party/rust/chromium_crates_io/vendor/zeroize-v1",
+    "third_party/rust/chromium_crates_io/vendor/zeroize_derive-v1",
     "third_party/rust/chromium_crates_io/vendor/zerotrie-v0_2/src/builder/konst",
     "third_party/rust/chromium_crates_io/vendor/zerotrie-v0_2/src/builder/nonconst",
     "third_party/rust/chromium_crates_io/vendor/zerotrie-v0_2/src/byte_phf",
@@ -4605,6 +4628,7 @@
     "third_party/rust/chromium_crates_io/vendor/zerovec-v0_11/src/ule",
     "third_party/rust/chromium_crates_io/vendor/zerovec-v0_11/src/varzerovec",
     "third_party/rust/chromium_crates_io/vendor/zerovec-v0_11/src/zerovec",
+    "third_party/rust/chromium_crates_io/vendor/zip-v8",
     "third_party/rust/chromium_crates_io/vendor/zlib-rs-v0_6/src/adler32",
     "third_party/rust/chromium_crates_io/vendor/zlib-rs-v0_6/src/crc32",
     "third_party/rust/chromium_crates_io/vendor/zlib-rs-v0_6/src/deflate/algorithm",
@@ -4807,11 +4831,13 @@
     "third_party/siso/cipd",
     "third_party/smhasher",
     "third_party/snappy/win32",
+    "third_party/spirv-headers",
+    "third_party/spirv-tools",
     "third_party/sqlite/dev",
     "third_party/tensorflow-text/shims/icu4c/source/common/unicode",
     "third_party/tensorflow-text/shims/tensorflow/core/platform",
     "third_party/tensorflow-text/src/tensorflow_text/core/kernels",
-    "third_party/tensorflow_models",
+    "third_party/tensorflow_models/src",
     "third_party/test_fonts/test_fonts",
     "third_party/tflite/shims/tflite/c",
     "third_party/tflite/shims/tflite/core/api",
@@ -4843,13 +4869,18 @@
     "third_party/tflite_support/src/tensorflow_lite_support/cc/utils",
     "third_party/tflite_support/src/tensorflow_lite_support/metadata/cc/utils",
     "third_party/typescript/windows-amd64/src",
-    "third_party/unrar",
+    "third_party/unrar/src",
     "third_party/updater",
     "third_party/usb_ids/src",
     "third_party/utf/src/include",
     "third_party/utf/src/runestr",
     "third_party/utf/src/runetype",
     "third_party/utf/src/utf",
+    "third_party/vulkan-headers",
+    "third_party/vulkan-loader",
+    "third_party/vulkan-tools",
+    "third_party/vulkan-utility-libraries",
+    "third_party/vulkan-validation-layers",
     "third_party/webrtc_overrides/api",
     "third_party/webrtc_overrides/p2p/base",
     "third_party/webrtc_overrides/rtc_base",
@@ -5121,7 +5152,7 @@
     "url/mojom",
     "url/third_party/mozilla"
    ],
-   "files": 57669
+   "files": 58488
   },
   {
    "path": "src/v8",
@@ -5227,7 +5258,7 @@
     "tools/v8windbg",
     "tools/wasm"
    ],
-   "files": 3032
+   "files": 3043
   },
   {
    "path": "src/third_party/angle",
@@ -5283,7 +5314,7 @@
     "src/third_party/volk/src",
     "third_party/rapidjson"
    ],
-   "files": 1650
+   "files": 1658
   },
   {
    "path": "src/third_party/catapult",
@@ -5369,7 +5400,7 @@
     "tracing/tracing/value/ui",
     "tracing/tracing_build"
    ],
-   "files": 735
+   "files": 775
   },
   {
    "path": "src/third_party/dawn",
@@ -5490,6 +5521,7 @@
     "src/tint/utils/text_generator",
     "src/utils/chromium_test_compat",
     "third_party/EGL-Registry",
+    "third_party/OpenGL-Registry",
     "third_party/directx-shader-compiler/build",
     "third_party/directx-shader-compiler/win_build_output",
     "third_party/gn/glfw",
@@ -5520,7 +5552,7 @@
     "tools/src/transform",
     "webgpu-cts"
    ],
-   "files": 2039
+   "files": 2050
   },
   {
    "path": "src/third_party/ffmpeg",
@@ -5542,7 +5574,7 @@
     "libavutil/riscv",
     "libavutil/x86"
    ],
-   "files": 523
+   "files": 530
   },
   {
    "path": "src/third_party/flac",
@@ -5556,16 +5588,17 @@
     "src/libFLAC/include/protected",
     "src/share/win_utf8_io"
    ],
-   "files": 64
+   "files": 69
   },
   {
    "path": "src/third_party/gperf",
    "url": "https://chromium.googlesource.com/chromium/deps/gperf.git",
    "revision": "e9eeea862a18e77b945d98eff7e1bf065d3daf8e",
    "cone": [
-    "bin"
+    "bin",
+    "src/gperf/3.0.1/gperf-3.0.1-src"
    ],
-   "files": 1
+   "files": 3
   },
   {
    "path": "src/third_party/icu",
@@ -5577,7 +5610,7 @@
     "source/i18n/unicode",
     "source/stubdata"
    ],
-   "files": 962
+   "files": 965
   },
   {
    "path": "src/third_party/libjpeg_turbo",
@@ -5588,7 +5621,7 @@
     "simd/x86_64",
     "src"
    ],
-   "files": 128
+   "files": 131
   },
   {
    "path": "src/third_party/libsrtp",
@@ -5605,7 +5638,7 @@
     "include",
     "srtp"
    ],
-   "files": 43
+   "files": 45
   },
   {
    "path": "src/third_party/libyuv",
@@ -5615,7 +5648,7 @@
     "include/libyuv",
     "source"
    ],
-   "files": 71
+   "files": 74
   },
   {
    "path": "src/third_party/nasm",
@@ -5634,7 +5667,7 @@
     "x86",
     "zlib"
    ],
-   "files": 152
+   "files": 155
   },
   {
    "path": "src/third_party/pdfium",
@@ -5673,7 +5706,7 @@
     "xfa/fxfa/layout",
     "xfa/fxfa/parser"
    ],
-   "files": 39
+   "files": 40
   },
   {
    "path": "src/third_party/perfetto",
@@ -5964,7 +5997,7 @@
     "test",
     "tools"
    ],
-   "files": 2682
+   "files": 2685
   },
   {
    "path": "src/third_party/skia",
@@ -6065,7 +6098,7 @@
     "src/xml",
     "src/xps"
    ],
-   "files": 2512
+   "files": 2516
   },
   {
    "path": "src/third_party/swiftshader",
@@ -6108,7 +6141,7 @@
     "third_party/subzero/pnacl-llvm/include/llvm/Support",
     "third_party/subzero/src"
    ],
-   "files": 965
+   "files": 975
   },
   {
    "path": "src/third_party/vulkan_memory_allocator",
@@ -6117,7 +6150,7 @@
    "cone": [
     "include"
    ],
-   "files": 3
+   "files": 5
   },
   {
    "path": "src/third_party/webrtc",
@@ -6263,7 +6296,7 @@
     "video/render",
     "video/timing"
    ],
-   "files": 2761
+   "files": 2775
   },
   {
    "path": "src/media/cdm/api",
@@ -6283,7 +6316,7 @@
     "anonymous_tokens/cpp/shared",
     "anonymous_tokens/proto"
    ],
-   "files": 21
+   "files": 22
   },
   {
    "path": "src/third_party/boringssl/src",
@@ -6370,7 +6403,7 @@
     "ssl",
     "third_party/fiat"
    ],
-   "files": 664
+   "files": 667
   },
   {
    "path": "src/third_party/cld_3/src",
@@ -6379,7 +6412,7 @@
    "cone": [
     "src/script_span"
    ],
-   "files": 63
+   "files": 64
   },
   {
    "path": "src/third_party/compiler-rt/src",
@@ -6388,7 +6421,7 @@
    "cone": [
     "lib/builtins"
    ],
-   "files": 2
+   "files": 3
   },
   {
    "path": "src/third_party/cpuinfo/src",
@@ -6402,7 +6435,7 @@
     "src/x86/cache",
     "src/x86/windows"
    ],
-   "files": 24
+   "files": 26
   },
   {
    "path": "src/third_party/crabbyavif/src",
@@ -6421,7 +6454,7 @@
     "sys/dav1d-sys/src",
     "sys/libyuv-sys/src"
    ],
-   "files": 46
+   "files": 47
   },
   {
    "path": "src/third_party/crc32c/src",
@@ -6431,7 +6464,7 @@
     "include/crc32c",
     "src"
    ],
-   "files": 13
+   "files": 14
   },
   {
    "path": "src/third_party/dav1d/libdav1d",
@@ -6444,7 +6477,7 @@
     "src/win32",
     "src/x86"
    ],
-   "files": 155
+   "files": 156
   },
   {
    "path": "src/third_party/devtools-frontend/src",
@@ -6828,7 +6861,7 @@
     "third_party/pyjson5/src/json5",
     "v8/include"
    ],
-   "files": 3897
+   "files": 3949
   },
   {
    "path": "src/third_party/dragonbox/src",
@@ -6837,7 +6870,7 @@
    "cone": [
     "include/dragonbox"
    ],
-   "files": 1
+   "files": 3
   },
   {
    "path": "src/third_party/eigen3/src",
@@ -6855,14 +6888,14 @@
     "contrib/Eigen/src/Tensor",
     "unsupported/Eigen/CXX11"
    ],
-   "files": 249
+   "files": 255
   },
   {
    "path": "src/third_party/emoji-segmenter/upstream",
    "url": "https://chromium.googlesource.com/external/github.com/google/emoji-segmenter.git",
    "revision": "955936be8b391e00835257059607d7c5b72ce744",
    "cone": [],
-   "files": 1
+   "files": 2
   },
   {
    "path": "src/third_party/expat/src",
@@ -6871,7 +6904,7 @@
    "cone": [
     "expat/lib"
    ],
-   "files": 26
+   "files": 28
   },
   {
    "path": "src/third_party/farmhash/src",
@@ -6880,7 +6913,7 @@
    "cone": [
     "src"
    ],
-   "files": 2
+   "files": 3
   },
   {
    "path": "src/third_party/fast_float/src",
@@ -6889,7 +6922,7 @@
    "cone": [
     "include/fast_float"
    ],
-   "files": 9
+   "files": 12
   },
   {
    "path": "src/third_party/federated_compute/src",
@@ -6905,7 +6938,7 @@
     "fcp/protos/federatedcompute",
     "fcp/secagg/shared"
    ],
-   "files": 48
+   "files": 49
   },
   {
    "path": "src/third_party/flatbuffers/src",
@@ -6917,7 +6950,7 @@
     "include/flatbuffers",
     "src"
    ],
-   "files": 97
+   "files": 98
   },
   {
    "path": "src/third_party/fp16/src",
@@ -6926,13 +6959,14 @@
    "cone": [
     "include/fp16"
    ],
-   "files": 4
+   "files": 5
   },
   {
    "path": "src/third_party/freetype/src",
    "url": "https://chromium.googlesource.com/chromium/src/third_party/freetype2.git",
    "revision": "bc3f61f410d19c9acd274f0068c292046fce0cb1",
    "cone": [
+    "docs",
     "include/freetype/config",
     "include/freetype/internal/services",
     "src/autofit",
@@ -6949,7 +6983,14 @@
     "src/truetype",
     "src/type1"
    ],
-   "files": 305
+   "files": 307
+  },
+  {
+   "path": "src/third_party/fuzztest/src",
+   "url": "https://chromium.googlesource.com/external/github.com/google/fuzztest.git",
+   "revision": "47407699ecd0defa00db720447cdaadda0b55622",
+   "cone": [],
+   "files": 1
   },
   {
    "path": "src/third_party/fxdiv/src",
@@ -6958,7 +6999,7 @@
    "cone": [
     "include"
    ],
-   "files": 1
+   "files": 2
   },
   {
    "path": "src/third_party/gemmlowp/src",
@@ -6970,7 +7011,7 @@
     "profiling",
     "public"
    ],
-   "files": 23
+   "files": 24
   },
   {
    "path": "src/third_party/glslang/src",
@@ -6979,7 +7020,7 @@
    "cone": [
     "gn_scripts"
    ],
-   "files": 2
+   "files": 4
   },
   {
    "path": "src/third_party/google_benchmark/src",
@@ -6989,7 +7030,7 @@
     "include/benchmark",
     "src"
    ],
-   "files": 52
+   "files": 53
   },
   {
    "path": "src/third_party/googletest/src",
@@ -7001,7 +7042,7 @@
     "googletest/include/gtest/internal/custom",
     "googletest/src"
    ],
-   "files": 52
+   "files": 53
   },
   {
    "path": "src/third_party/harfbuzz/src",
@@ -7023,7 +7064,7 @@
     "src/graph",
     "src/rust"
    ],
-   "files": 365
+   "files": 366
   },
   {
    "path": "src/third_party/highway/src",
@@ -7032,7 +7073,14 @@
    "cone": [
     "hwy/ops"
    ],
-   "files": 31
+   "files": 32
+  },
+  {
+   "path": "src/third_party/ink/src",
+   "url": "https://chromium.googlesource.com/external/github.com/google/ink.git",
+   "revision": "bd3ca1adbbcd799d5ba7a2be441ef7d749d23590",
+   "cone": [],
+   "files": 1
   },
   {
    "path": "src/third_party/jsoncpp/src",
@@ -7042,7 +7090,7 @@
     "include/json",
     "src/lib_json"
    ],
-   "files": 15
+   "files": 16
   },
   {
    "path": "src/third_party/leveldatabase/src",
@@ -7056,7 +7104,7 @@
     "table",
     "util"
    ],
-   "files": 83
+   "files": 84
   },
   {
    "path": "src/third_party/libaddressinput/src",
@@ -7066,7 +7114,7 @@
     "cpp/include/libaddressinput",
     "cpp/src/util"
    ],
-   "files": 74
+   "files": 76
   },
   {
    "path": "src/third_party/libc++/src",
@@ -7133,7 +7181,7 @@
     "src/support/runtime",
     "src/support/win32"
    ],
-   "files": 1241
+   "files": 1242
   },
   {
    "path": "src/third_party/libgav1/src",
@@ -7144,7 +7192,7 @@
     "src/gav1",
     "src/utils"
    ],
-   "files": 49
+   "files": 50
   },
   {
    "path": "src/third_party/libphonenumber/src",
@@ -7157,7 +7205,14 @@
     "cpp/src/phonenumbers/utf",
     "resources"
    ],
-   "files": 59
+   "files": 62
+  },
+  {
+   "path": "src/third_party/libprotobuf-mutator/src",
+   "url": "https://chromium.googlesource.com/external/github.com/google/libprotobuf-mutator.git",
+   "revision": "30d66e2b1fdbc41878e658daeff3d8f4da016ace",
+   "cone": [],
+   "files": 1
   },
   {
    "path": "src/third_party/libwebm/source",
@@ -7168,7 +7223,7 @@
     "mkvmuxer",
     "mkvparser"
    ],
-   "files": 10
+   "files": 12
   },
   {
    "path": "src/third_party/libwebp/src",
@@ -7184,7 +7239,7 @@
     "src/utils",
     "src/webp"
    ],
-   "files": 163
+   "files": 165
   },
   {
    "path": "src/third_party/litert/src",
@@ -7248,7 +7303,7 @@
     "tflite/types",
     "weight_loader"
    ],
-   "files": 1255
+   "files": 1256
   },
   {
    "path": "src/third_party/llvm-libc/src",
@@ -7267,7 +7322,7 @@
     "src/__support/macros/properties",
     "src/__support/math/check"
    ],
-   "files": 1125
+   "files": 1126
   },
   {
    "path": "src/third_party/material_color_utilities/src",
@@ -7282,7 +7337,7 @@
     "cpp/score",
     "cpp/utils"
    ],
-   "files": 27
+   "files": 28
   },
   {
    "path": "src/third_party/microsoft_dxheaders/src",
@@ -7294,14 +7349,21 @@
     "include/wsl",
     "src"
    ],
-   "files": 14
+   "files": 15
+  },
+  {
+   "path": "src/third_party/microsoft_multimedia_redirection/src",
+   "url": "https://chromium.googlesource.com/external/github.com/microsoft/multimedia-redirection.git",
+   "revision": "8b1d8893d126547309f1bab8d8232418aa7c7109",
+   "cone": [],
+   "files": 1
   },
   {
    "path": "src/third_party/microsoft_webauthn/src",
    "url": "https://chromium.googlesource.com/external/github.com/microsoft/webauthn.git",
    "revision": "ef82c157125a0490e05f6ea82a7adb1b8e1bad08",
    "cone": [],
-   "files": 1
+   "files": 2
   },
   {
    "path": "src/third_party/ml_drift/src",
@@ -7316,7 +7378,14 @@
     "ml_drift/contrib",
     "ml_drift/webgpu"
    ],
-   "files": 311
+   "files": 312
+  },
+  {
+   "path": "src/third_party/neon_2_sse/src",
+   "url": "https://chromium.googlesource.com/external/github.com/intel/ARM_NEON_2_x86_SSE.git",
+   "revision": "8d623bb834cbd65b22dfe352800490223d78d32c",
+   "cone": [],
+   "files": 1
   },
   {
    "path": "src/third_party/oak/src",
@@ -7325,7 +7394,7 @@
    "cone": [
     "oak_session/tls"
    ],
-   "files": 4
+   "files": 5
   },
   {
    "path": "src/third_party/openscreen/src",
@@ -7357,18 +7426,20 @@
     "util/json",
     "util/trace_logging"
    ],
-   "files": 208
+   "files": 214
   },
   {
    "path": "src/third_party/openxr/src",
    "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/OpenXR-SDK",
    "revision": "57af7fc61f9f2d492580cb28aab6d0ea59d8d417",
    "cone": [
+    "LICENSES",
     "include/openxr",
     "src/common",
+    "src/external/jnipp",
     "src/loader"
    ],
-   "files": 35
+   "files": 44
   },
   {
    "path": "src/third_party/ots/src",
@@ -7378,7 +7449,7 @@
     "include",
     "src"
    ],
-   "files": 78
+   "files": 79
   },
   {
    "path": "src/third_party/protobuf-javascript/src",
@@ -7387,7 +7458,7 @@
    "cone": [
     "generator"
    ],
-   "files": 7
+   "files": 9
   },
   {
    "path": "src/third_party/pthreadpool/src",
@@ -7397,7 +7468,7 @@
     "include",
     "src"
    ],
-   "files": 8
+   "files": 9
   },
   {
    "path": "src/third_party/quic_trace/src",
@@ -7406,7 +7477,7 @@
    "cone": [
     "quic_trace"
    ],
-   "files": 1
+   "files": 2
   },
   {
    "path": "src/third_party/re2/src",
@@ -7416,7 +7487,7 @@
     "re2",
     "util"
    ],
-   "files": 39
+   "files": 40
   },
   {
    "path": "src/third_party/ruy/src",
@@ -7425,14 +7496,14 @@
    "cone": [
     "ruy/profiler"
    ],
-   "files": 81
+   "files": 82
   },
   {
    "path": "src/third_party/safeint/src",
    "url": "https://chromium.googlesource.com/external/github.com/dcleblanc/safeint.git",
    "revision": "72f0745e26091af6d1186fd91426377f16688ba7",
    "cone": [],
-   "files": 1
+   "files": 2
   },
   {
    "path": "src/third_party/search_engines_data/resources",
@@ -7451,7 +7522,7 @@
     "include/sframe",
     "src"
    ],
-   "files": 12
+   "files": 13
   },
   {
    "path": "src/third_party/smhasher/src",
@@ -7467,7 +7538,7 @@
    "url": "https://chromium.googlesource.com/external/github.com/google/snappy.git",
    "revision": "9c28114a38866f6deeaa826db918293bc28ae410",
    "cone": [],
-   "files": 7
+   "files": 9
   },
   {
    "path": "src/third_party/spirv-headers/src",
@@ -7477,7 +7548,7 @@
     "include/spirv/1.2",
     "include/spirv/unified1"
    ],
-   "files": 29
+   "files": 30
   },
   {
    "path": "src/third_party/spirv-tools/src",
@@ -7491,7 +7562,7 @@
     "source/val",
     "utils/Table"
    ],
-   "files": 404
+   "files": 405
   },
   {
    "path": "src/third_party/sqlite/src",
@@ -7501,7 +7572,7 @@
     "amalgamation",
     "amalgamation_dev"
    ],
-   "files": 6
+   "files": 7
   },
   {
    "path": "src/third_party/tflite/src",
@@ -7524,7 +7595,7 @@
     "third_party/xla/xla/tsl/protobuf",
     "third_party/xla/xla/tsl/util"
    ],
-   "files": 65
+   "files": 69
   },
   {
    "path": "src/third_party/vulkan-headers/src",
@@ -7534,7 +7605,7 @@
     "include/vk_video",
     "include/vulkan"
    ],
-   "files": 21
+   "files": 22
   },
   {
    "path": "src/third_party/vulkan-loader/src",
@@ -7544,7 +7615,7 @@
     "loader/generated",
     "scripts"
    ],
-   "files": 48
+   "files": 49
   },
   {
    "path": "src/third_party/vulkan-tools/src",
@@ -7554,7 +7625,7 @@
     "icd/generated",
     "scripts/gn"
    ],
-   "files": 9
+   "files": 10
   },
   {
    "path": "src/third_party/vulkan-utility-libraries/src",
@@ -7567,7 +7638,7 @@
     "src/layer",
     "src/vulkan"
    ],
-   "files": 25
+   "files": 26
   },
   {
    "path": "src/third_party/vulkan-validation-layers/src",
@@ -7604,7 +7675,7 @@
     "layers/vulkan/generated",
     "scripts/gn"
    ],
-   "files": 487
+   "files": 488
   },
   {
    "path": "src/third_party/wuffs/src",
@@ -7613,7 +7684,7 @@
    "cone": [
     "release/c"
    ],
-   "files": 1
+   "files": 4
   },
   {
    "path": "src/third_party/xnnpack/src",
@@ -7812,7 +7883,7 @@
     "src/xx-pad",
     "src/xx-transposev"
    ],
-   "files": 1611
+   "files": 1612
   },
   {
    "path": "src/third_party/zstd/src",
@@ -7824,7 +7895,7 @@
     "lib/decompress",
     "programs"
    ],
-   "files": 76
+   "files": 78
   },
   {
    "path": "src/net/third_party/quiche/src",
@@ -7861,7 +7932,7 @@
     "quiche/web_transport/encapsulated",
     "quiche/web_transport/test_tools"
    ],
-   "files": 1002
+   "files": 1003
   },
   {
    "path": "src/third_party/cast_core/public/src",
@@ -7871,7 +7942,7 @@
     "build/chromium",
     "proto"
    ],
-   "files": 2
+   "files": 3
   },
   {
    "path": "src/third_party/libaom/source/libaom",
@@ -7893,7 +7964,7 @@
     "third_party/fastfeat",
     "third_party/x86inc"
    ],
-   "files": 467
+   "files": 471
   },
   {
    "path": "src/third_party/libvpx/source/libvpx",
@@ -7916,7 +7987,14 @@
     "vpx_scale/generic",
     "vpx_util"
    ],
-   "files": 480
+   "files": 483
+  },
+  {
+   "path": "src/third_party/angle/third_party/rapidjson/src",
+   "url": "https://chromium.googlesource.com/external/github.com/Tencent/rapidjson",
+   "revision": "297637bc0a0f00dc504dbc1a47ebdaa577f8ae19",
+   "cone": [],
+   "files": 1
   },
   {
    "path": "src/third_party/dawn/third_party/EGL-Registry/src",
@@ -8054,7 +8132,7 @@
     "utils/hct",
     "utils/version"
    ],
-   "files": 2133
+   "files": 2136
   }
  ],
  "cipd": [

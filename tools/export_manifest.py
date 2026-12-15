@@ -247,6 +247,53 @@ def traced_files(src):
     return found
 
 
+LICENSE_NAME = re.compile(
+    r"^(README\.chromium|(UN)?LICEN[CS]E.*|COPYING.*|NOTICE.*|PATENTS.*)$", re.I)
+
+
+def license_files(src, needed):
+    """README.chromium and license files of every project the build uses.
+
+    The build never reads them, but anyone shipping a binary must pass the
+    licenses on (tools/licenses/licenses.py collects them for a credits page).
+    Looks in every directory above a needed file, and follows the "License
+    File:" entries of each README.chromium found.
+    """
+    dirs = set()
+    for p in needed:
+        d = p.rstrip("/") if p.endswith("/") else posixpath.dirname(p)
+        while d and d not in dirs:
+            dirs.add(d)
+            d = posixpath.dirname(d)
+    dirs.add("")
+    found = set()
+    for d in dirs:
+        try:
+            names = os.listdir(os.path.join(src, d))
+        except OSError:
+            continue
+        for name in names:
+            rel = posixpath.join(d, name) if d else name
+            if LICENSE_NAME.match(name) and os.path.isfile(os.path.join(src, rel)):
+                found.add(rel)
+        if "README.chromium" not in names:
+            continue
+        readme = os.path.join(src, d, "README.chromium")
+        for line in open(readme, encoding="utf-8", errors="replace"):
+            m = re.match(r"License File:\s*(.+)", line)
+            if not m:
+                continue
+            for f in m.group(1).split(","):
+                f = f.strip()
+                if not f:
+                    continue
+                rel = f[2:] if f.startswith("//") else posixpath.join(d, f)
+                rel = posixpath.normpath(rel)
+                if os.path.isfile(os.path.join(src, rel)):
+                    found.add(rel)
+    return found - needed
+
+
 def go_files(src):
     """Module files and package dirs of GO_PACKAGES."""
     found = set()
@@ -432,6 +479,9 @@ def main():
     needed |= traced_files(src)
     needed |= go_files(src)
     needed |= proto_imports(src, needed)
+    licenses = license_files(src, needed)
+    log(f"{len(licenses)} license and README.chromium files added")
+    needed |= licenses
     needed = {"src/" + p for p in needed
               if p != SELF_DIR and not p.startswith(SELF_DIR + "/")}
     log(f"{len(needed)} files needed")

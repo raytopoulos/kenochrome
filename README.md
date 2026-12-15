@@ -119,7 +119,8 @@ This part needs a full Chromium checkout made with depot_tools:
 
    The exporter asks the build which files it actually read (inputs, the deps
    log, depfiles, `.proto` imports, and a few Python scripts traced while they
-   run), and turns any local changes to Chromium files into patches.
+   run), adds every used project's license files, and turns any local changes
+   to Chromium files into patches.
 4. Commit `engine/`.
 
 ## License
@@ -128,7 +129,8 @@ kenochrome is under the BSD 3-Clause License: see [LICENSE](LICENSE). The parts
 derived from Chromium (`app/keno_main.cc` and `engine/patches/`) also carry
 Chromium's own BSD license, included in the same file.
 
-The Chromium components that bootstrap downloads keep their own licenses: see
-the LICENSE files in each directory of the engine folder. A built kenochrome
+The Chromium components that bootstrap downloads keep their own licenses. The
+engine always includes each project's `README.chromium` and the license files
+it names, so Chromium's `tools/licenses/licenses.py` can list them all. A built kenochrome
 includes many third-party libraries, so binaries you distribute must ship their
 notices too.
