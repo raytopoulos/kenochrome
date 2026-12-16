@@ -1,0 +1,28 @@
+// Copyright 2026 George Raftopoulos
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef KENOCHROME_RENDERER_KENO_FRAME_OBSERVER_H_
+#define KENOCHROME_RENDERER_KENO_FRAME_OBSERVER_H_
+
+#include "content/public/renderer/render_frame_observer.h"
+
+namespace kenochrome {
+
+// Watches one frame and runs the program's kenoMain() each time a document
+// finishes parsing in the main frame (JavaScript's DOMContentLoaded).
+class KenoFrameObserver : public content::RenderFrameObserver {
+ public:
+  explicit KenoFrameObserver(content::RenderFrame* render_frame);
+  KenoFrameObserver(const KenoFrameObserver&) = delete;
+  KenoFrameObserver& operator=(const KenoFrameObserver&) = delete;
+  ~KenoFrameObserver() override;
+
+  // content::RenderFrameObserver:
+  void DidDispatchDOMContentLoadedEvent() override;
+  void OnDestruct() override;
+};
+
+}  // namespace kenochrome
+
+#endif  // KENOCHROME_RENDERER_KENO_FRAME_OBSERVER_H_

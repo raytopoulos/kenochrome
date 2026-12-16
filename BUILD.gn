@@ -4,13 +4,79 @@
 
 # kenochrome: a lightweight HTML/CSS shell built on Chromium's content layer.
 #
-# Hooked into the Chromium build without editing any Chromium file, through
-# this line in out\<dir>\args.gn:
+# Hooked into the Chromium build through this line in out\<dir>\args.gn:
 #   root_extra_deps = [ "//kenochrome" ]
 
-executable("kenochrome") {
+declare_args() {
+  # The program kenochrome runs: a C++ file that defines kenoMain(). Set it in
+  # args.gn to build your own, e.g. keno_program = "//my_app/main.cc".
+  keno_program = "test/button_test.cc"
+}
+
+# Lets programs write #include "KenoApi.h".
+config("keno_api_include") {
+  include_dirs = [ "api" ]
+}
+
+# The API's implementation uses Blink's internal classes, the way Blink's own
+# code does. Needs engine/patches/src.patch, which lets //kenochrome depend on
+# //third_party/blink/renderer/core.
+config("inside_blink") {
+  defines = [ "INSIDE_BLINK" ]
+}
+
+# The C++ DOM API (api/KenoApi.h) and its implementation.
+source_set("keno_api") {
+  sources = [
+    "api/KenoApi.h",
+    "api/keno_api.cc",
+    "api/keno_api_internal.h",
+  ]
+  public = [
+    "api/KenoApi.h",
+    "api/keno_api_internal.h",
+  ]
+  public_configs = [ ":keno_api_include" ]
+  configs += [ ":inside_blink" ]
+
+  # Blink's headers belong to many internal targets of //.../core (core_hot,
+  # core_generated...). Depending on //third_party/blink/renderer/core orders
+  # the build correctly, but `gn check` wants each one listed and visible,
+  # which would take a much larger Chromium patch.
+  check_includes = false
+  deps = [
+    "//third_party/blink/public:blink",
+    "//third_party/blink/renderer/core",
+  ]
+}
+
+# Renderer-process code: starts kenoMain() in each page.
+source_set("keno_renderer") {
   # content_shell's libraries are marked test-only. This goes away once
   # kenochrome stops reusing content_shell.
+  testonly = true
+  sources = [
+    "renderer/keno_content_renderer_client.cc",
+    "renderer/keno_content_renderer_client.h",
+    "renderer/keno_frame_observer.cc",
+    "renderer/keno_frame_observer.h",
+  ]
+  deps = [ ":keno_api" ]
+
+  # Included by this target's headers.
+  public_deps = [
+    "//content/public/renderer",
+    "//content/shell:content_shell_lib",
+  ]
+}
+
+# The program: see keno_program above.
+source_set("keno_program") {
+  sources = [ keno_program ]
+  deps = [ ":keno_api" ]
+}
+
+executable("kenochrome") {
   testonly = true
 
   sources = [
@@ -25,6 +91,8 @@ executable("kenochrome") {
   public = []
 
   deps = [
+    ":keno_program",
+    ":keno_renderer",
     "//base",
     "//content/public/app",
     "//content/public/browser",

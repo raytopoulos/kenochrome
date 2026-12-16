@@ -79,6 +79,37 @@ build there with `autoninja -C out/Default kenochrome` instead.
 Running it again only does what changed. `build.ps1` runs gn and siso
 directly, offline: no remote execution and no telemetry.
 
+## Writing a program
+
+Instead of JavaScript, a kenochrome program is C++ that uses the page's DOM
+through `api/KenoApi.h`. The names follow the web API, so MDN's documentation
+applies:
+
+```cpp
+#include "KenoApi.h"
+using namespace keno;
+
+void kenoMain(Document document) {
+  Element button = document.getElementById("colorButton");
+  button.style().setProperty("background-color", "tomato");
+  button.addEventListener("click", [](Event& event) {
+    event.currentTarget().as<Element>().setTextContent("Clicked");
+  });
+}
+```
+
+kenoMain() runs on the page's main thread once the document is parsed (when
+JavaScript's DOMContentLoaded would fire). The program file is chosen with
+`keno_program` in `args.gn`; the default is the test in
+`test/button_test.cc`, which goes with `test/button.html`:
+
+```powershell
+..\out\Default\kenochrome.exe test\button.html
+```
+
+The API is a prototype: only part of the DOM is covered so far. See the notes
+at the top of `KenoApi.h`.
+
 ## Debugging
 
 Pages have no JavaScript, but DevTools still works from a normal Chrome:
@@ -93,7 +124,9 @@ Open `chrome://inspect` in Chrome and click **inspect**.
 
 | Path | What |
 |---|---|
-| `app/`, `browser/` | kenochrome's C++ code |
+| `api/KenoApi.h` | the C++ DOM API programs use |
+| `app/`, `browser/`, `renderer/` | kenochrome's C++ code |
+| `test/` | test pages and the test program |
 | `BUILD.gn` | kenochrome's build targets |
 | `engine/manifest.json` | pinned Chromium subset: repos, directories, tools |
 | `engine/patches/` | kenochrome's changes to Chromium files |

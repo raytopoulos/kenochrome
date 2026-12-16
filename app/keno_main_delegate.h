@@ -12,6 +12,7 @@
 namespace kenochrome {
 
 class KenoContentBrowserClient;
+class KenoContentRendererClient;
 
 // For now kenochrome reuses content_shell's startup code and window, and
 // plugs in its own browser client. Parts of content_shell get replaced by
@@ -27,9 +28,11 @@ class KenoMainDelegate : public content::ShellMainDelegate {
   bool ShouldCreateFeatureList(InvokedIn invoked_in) override;
   bool ShouldInitializeMojo(InvokedIn invoked_in) override;
   content::ContentBrowserClient* CreateContentBrowserClient() override;
+  content::ContentRendererClient* CreateContentRendererClient() override;
 
  private:
   std::unique_ptr<KenoContentBrowserClient> browser_client_;
+  std::unique_ptr<KenoContentRendererClient> renderer_client_;
 };
 
 }  // namespace kenochrome

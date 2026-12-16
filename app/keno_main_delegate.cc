@@ -5,6 +5,7 @@
 #include "kenochrome/app/keno_main_delegate.h"
 
 #include "kenochrome/browser/keno_content_browser_client.h"
+#include "kenochrome/renderer/keno_content_renderer_client.h"
 
 namespace kenochrome {
 
@@ -25,6 +26,12 @@ bool KenoMainDelegate::ShouldInitializeMojo(InvokedIn invoked_in) {
 content::ContentBrowserClient* KenoMainDelegate::CreateContentBrowserClient() {
   browser_client_ = std::make_unique<KenoContentBrowserClient>();
   return browser_client_.get();
+}
+
+content::ContentRendererClient*
+KenoMainDelegate::CreateContentRendererClient() {
+  renderer_client_ = std::make_unique<KenoContentRendererClient>();
+  return renderer_client_.get();
 }
 
 }  // namespace kenochrome
