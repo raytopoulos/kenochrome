@@ -36,3 +36,21 @@ index 0b8c75eee2..692f231c1b 100644
      )
    except subprocess.CalledProcessError as e:
      logging.error('Failed to retrieve existing ACLs for directory %s', acl_dir)
+diff --git a/third_party/blink/renderer/core/BUILD.gn b/third_party/blink/renderer/core/BUILD.gn
+index 2b891ab39f..aec4c3203c 100644
+--- a/third_party/blink/renderer/core/BUILD.gn
++++ b/third_party/blink/renderer/core/BUILD.gn
+@@ -257,7 +257,12 @@ component("core") {
+   output_name = "blink_core"
+ 
+   visibility = []  # Allow re-assignment of list.
+-  visibility = [ "//third_party/blink/*" ]
++  visibility = [
++    "//third_party/blink/*",
++
++    # kenochrome's C++ DOM API.
++    "//kenochrome/*",
++  ]
+ 
+   sources = [
+     "core_initializer.cc",
