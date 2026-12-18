@@ -19,10 +19,17 @@ void KenoFrameObserver::DidDispatchDOMContentLoadedEvent() {
   if (!render_frame()->IsMainFrame()) {
     return;
   }
-  keno::internal::RunMain(render_frame()->GetWebFrame());
+  keno::internal::RunMain(render_frame()->GetWebFrame(), this);
+}
+
+void KenoFrameObserver::DidCommitProvisionalLoad(
+    ui::PageTransition transition) {
+  // A new document replaced the old one: the old page's listeners go.
+  keno::internal::ReleaseListeners(this);
 }
 
 void KenoFrameObserver::OnDestruct() {
+  keno::internal::ReleaseListeners(this);
   delete this;
 }
 

@@ -8,9 +8,15 @@
 #   root_extra_deps = [ "//kenochrome" ]
 
 declare_args() {
-  # The program kenochrome runs: a C++ file that defines kenoMain(). Set it in
-  # args.gn to build your own, e.g. keno_program = "//my_app/main.cc".
-  keno_program = "test/button_test.cc"
+  # The program kenochrome runs: C++ files, one of which defines kenoMain().
+  # Set it in args.gn to build your own, e.g.
+  # keno_program = [ "//my_app/main.cc", "//my_app/widgets.cc" ]
+  keno_program = [
+    "test/button_test.cc",
+    "test/dom_test.cc",
+    "test/test_main.cc",
+    "test/test_pages.h",
+  ]
 }
 
 # Lets programs write #include "KenoApi.h".
@@ -72,8 +78,8 @@ source_set("keno_renderer") {
 
 # The program: see keno_program above.
 source_set("keno_program") {
-  sources = [ keno_program ]
-  deps = [ ":keno_api" ]
+  sources = keno_program
+  public_deps = [ ":keno_api" ]
 }
 
 executable("kenochrome") {

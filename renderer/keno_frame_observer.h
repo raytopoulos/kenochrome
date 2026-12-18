@@ -20,6 +20,7 @@ class KenoFrameObserver : public content::RenderFrameObserver {
 
   // content::RenderFrameObserver:
   void DidDispatchDOMContentLoadedEvent() override;
+  void DidCommitProvisionalLoad(ui::PageTransition transition) override;
   void OnDestruct() override;
 };
 

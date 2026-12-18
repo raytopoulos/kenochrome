@@ -13,6 +13,8 @@ using namespace keno;
 #include <cstddef>
 #include <string>
 
+#include "kenochrome/test/test_pages.h"
+
 namespace {
 
 constexpr std::array<const char*, 4> kColors = {"tomato", "seagreen",
@@ -27,7 +29,7 @@ void ShowColor(Element button, size_t index) {
 
 }  // namespace
 
-void kenoMain(Document document) {
+void RunButtonTest(Document document) {
   Element button = document.getElementById("colorButton");
   if (!button) {
     return;  // Another page: nothing to do.
@@ -35,9 +37,7 @@ void kenoMain(Document document) {
 
   ShowColor(button, 0);
 
-  // The listener gets the button back through the event instead of capturing
-  // it: see "Rules for now" in KenoApi.h.
-  button.addEventListener("click", [clicks = size_t{0}](Event& event) mutable {
-    ShowColor(event.currentTarget().as<Element>(), ++clicks);
+  button.addEventListener("click", [button, clicks = size_t{0}](Event&) mutable {
+    ShowColor(button, ++clicks);
   });
 }

@@ -15,7 +15,13 @@ class WebLocalFrame;
 namespace keno::internal {
 
 // Calls the program's kenoMain() with |frame|'s document. Main thread only.
-void RunMain(blink::WebLocalFrame* frame);
+// |owner| identifies the frame: event listeners added by kenoMain() and by
+// the listeners it adds belong to it.
+void RunMain(blink::WebLocalFrame* frame, const void* owner);
+
+// Drops the callbacks of every event listener that belongs to |owner|, which
+// frees the handles they captured. Called when the frame's page goes away.
+void ReleaseListeners(const void* owner);
 
 }  // namespace keno::internal
 

@@ -90,25 +90,36 @@ applies:
 using namespace keno;
 
 void kenoMain(Document document) {
-  Element button = document.getElementById("colorButton");
-  button.style().setProperty("background-color", "tomato");
-  button.addEventListener("click", [](Event& event) {
-    event.currentTarget().as<Element>().setTextContent("Clicked");
+  Element list = document.getElementById("items");
+  Element button = document.querySelector("button.add");
+  button.addEventListener("click", [list](Event& event) {
+    Element item = list.ownerDocument().createElement("li");
+    item.append("Item ", std::to_string(list.childElementCount() + 1));
+    if (event.as<MouseEvent>().shiftKey()) {
+      item.classList().add("important");
+    }
+    list.append(item);
   });
 }
 ```
 
 kenoMain() runs on the page's main thread once the document is parsed (when
-JavaScript's DOMContentLoaded would fire). The program file is chosen with
-`keno_program` in `args.gn`; the default is the test in
-`test/button_test.cc`, which goes with `test/button.html`:
+JavaScript's DOMContentLoaded would fire). How the JavaScript API maps to C++
+(properties, null, lists, options, errors) is described at the top of
+`KenoApi.h`; `FEATURE_CHECKLIST.md` lists which DOM features are supported.
+
+The program's files are set with `keno_program` in `args.gn`. The default is
+the test program in `test/`, which handles two pages:
 
 ```powershell
 ..\out\Default\kenochrome.exe test\button.html
 ```
+```powershell
+..\out\Default\kenochrome.exe test\dom.html
+```
 
-The API is a prototype: only part of the DOM is covered so far. See the notes
-at the top of `KenoApi.h`.
+`test/dom.html` runs 58 checks of the API and lists the results; the
+window title shows how many passed.
 
 ## Debugging
 

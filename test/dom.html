@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- Copyright 2026 George Raftopoulos Use of this source code is governed by a BSD-style license that can be found in the LICENSE file. -->
+<html>
+<head>
+<title>dom test: kenoMain did not run</title>
+<style>
+  body { font-family: sans-serif; margin: 2em 3em; }
+  h2 { margin-top: 1.5em; }
+  #results li.pass::marker { content: "✔ "; color: seagreen; }
+  #results li.fail { color: crimson; }
+  #results li.fail::marker { content: "✘ "; }
+  #items li { cursor: pointer; padding: 0.2em 0; }
+  #items li.done { text-decoration: line-through; color: gray; }
+  button { font-size: 1em; padding: 0.4em 1em; }
+  #status { color: #555; }
+  #sandbox { display: none; }
+</style>
+</head>
+<body>
+<h1>kenochrome DOM test</h1>
+<p>kenoMain() (test/dom_test.cc) checks the C++ API below, then makes the list
+interactive.</p>
+
+<h2>Checks</h2>
+<ul id="results"></ul>
+
+<h2>Try it</h2>
+<p>Click <b>Add item</b> (shift-click adds to the top). Click an item to mark
+it done. Press <b>c</b> to clear done items.</p>
+<button id="add">Add item</button>
+<ul id="items"></ul>
+<p id="status">No events yet.</p>
+
+<div id="sandbox">
+  <section id="outer" class="box">
+    <div class="item first" data-user-id="7">one</div>
+    <div class="item">two</div>
+    <div class="item last">three</div>
+  </section>
+</div>
+</body>
+</html>
