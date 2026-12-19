@@ -20,4 +20,15 @@ void KenoContentRendererClient::RenderFrameCreated(
   new KenoFrameObserver(render_frame);
 }
 
+// The page has just been parsed (JavaScript's DOMContentLoaded). The observers'
+// DidDispatchDOMContentLoadedEvent() comes at the same time, but Blink forbids
+// scripts there, and parts of the DOM then refuse to change.
+void KenoContentRendererClient::RunScriptsAtDocumentEnd(
+    content::RenderFrame* render_frame) {
+  content::ShellContentRendererClient::RunScriptsAtDocumentEnd(render_frame);
+  if (KenoFrameObserver* observer = KenoFrameObserver::Get(render_frame)) {
+    observer->RunProgram();
+  }
+}
+
 }  // namespace kenochrome

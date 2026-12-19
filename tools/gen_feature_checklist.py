@@ -84,6 +84,16 @@ SUPPORTED = {
     "MouseEvent.altKey": None,
     "MouseEvent.metaKey": None,
     "UIEvent.detail": "on MouseEvent only",
+    "MouseEvent.relatedTarget": None,
+    **{f"PointerEvent.{m}": None
+       for m in ("pointerId", "pointerType", "isPrimary", "pressure", "width",
+                 "height", "tiltX", "tiltY", "twist")},
+    **{f"WheelEvent.{m}": None
+       for m in ("deltaX", "deltaY", "deltaZ", "deltaMode")},
+    "FocusEvent.relatedTarget": None,
+    "SubmitEvent.submitter": None,
+    "MediaQueryListEvent.matches": None,
+    "MediaQueryListEvent.media": None,
     "KeyboardEvent.key": None,
     "KeyboardEvent.code": None,
     "KeyboardEvent.repeat": None,
@@ -165,7 +175,7 @@ SUPPORTED = {
     "DOMTokenList.toggle": None,
     "DOMTokenList.replace": None,
     "DOMTokenList.value": None,
-    # CSSStyleDeclaration (inline style only)
+    # CSSStyleDeclaration (inline and computed style)
     "CSSStyleDeclaration.getPropertyValue": None,
     "CSSStyleDeclaration.setProperty": None,
     "CSSStyleDeclaration.removeProperty": None,
@@ -177,6 +187,104 @@ SUPPORTED = {
     "Document.head": None,
     "Document.body": "read only",
     "Document.title": None,
+    "Document.defaultView": None,
+    "Document.activeElement": None,
+    "Document.hasFocus": None,
+    "Document.elementFromPoint": None,
+    "Document.elementsFromPoint": None,
+    # CSSStyleDeclaration, Tier 2
+    "CSSStyleDeclaration.getPropertyPriority": None,
+    "CSSStyleDeclaration.length": None,
+    "CSSStyleDeclaration.item": None,
+    "CSSStyleDeclaration.cssText": None,
+    # Measuring and scrolling
+    **{f"Element.{m}": None
+       for m in ("getBoundingClientRect", "clientLeft", "clientTop",
+                 "clientWidth", "clientHeight", "scrollWidth", "scrollHeight",
+                 "scrollLeft", "scrollTop", "setPointerCapture",
+                 "releasePointerCapture", "hasPointerCapture")},
+    "Element.getClientRects": "a std::vector",
+    "Element.scrollTo": "no promise",
+    "Element.scrollBy": "no promise",
+    "Element.scrollIntoView": "no promise; no container option",
+    **{f"HTMLElement.{m}": None
+       for m in ("offsetLeft", "offsetTop", "offsetWidth", "offsetHeight",
+                 "offsetParent", "innerText", "click")},
+    "HTMLElement.hidden": "true or false; not \"until-found\"",
+    **{f"{i}.{m}": None
+       for i in ("HTMLElement", "SVGElement", "MathMLElement")
+       for m in ("focus", "blur", "tabIndex")},
+    **{f"DOMRect.{m}": "read only" for m in ("x", "y", "width", "height")},
+    "DOMRect.constructor": None,
+    **{f"DOMRectReadOnly.{m}": None
+       for m in ("x", "y", "width", "height", "left", "top", "right",
+                 "bottom")},
+    # Forms
+    **{f"{i}.{m}": None
+       for i in ("HTMLInputElement", "HTMLTextAreaElement", "HTMLButtonElement",
+                 "HTMLSelectElement")
+       for m in ("name", "disabled", "form", "willValidate", "checkValidity",
+                 "reportValidity", "validationMessage", "setCustomValidity",
+                 "type", "value")},
+    **{f"{i}.{m}": None
+       for i in ("HTMLInputElement", "HTMLTextAreaElement")
+       for m in ("defaultValue", "placeholder", "readOnly", "required",
+                 "select")},
+    **{f"{i}.{m}": "read only; use setSelectionRange"
+       for i in ("HTMLInputElement", "HTMLTextAreaElement")
+       for m in ("selectionStart", "selectionEnd")},
+    **{f"{i}.setSelectionRange": None
+       for i in ("HTMLInputElement", "HTMLTextAreaElement")},
+    **{f"{i}.setRangeText": "replaces the selection; no range arguments"
+       for i in ("HTMLInputElement", "HTMLTextAreaElement")},
+    **{f"HTMLInputElement.{m}": None
+       for m in ("checked", "indeterminate", "valueAsNumber", "min", "max",
+                 "step", "stepUp", "stepDown")},
+    "HTMLTextAreaElement.textLength": None,
+    **{f"HTMLSelectElement.{m}": None
+       for m in ("selectedIndex", "multiple", "required")},
+    "HTMLSelectElement.length": "read only",
+    "HTMLSelectElement.options": "a snapshot (std::vector), not live",
+    "HTMLSelectElement.selectedOptions": "a snapshot (std::vector), not live",
+    **{f"HTMLOptionElement.{m}": None
+       for m in ("value", "text", "index", "selected", "disabled")},
+    "HTMLOptionElement.label": "read only",
+    "HTMLFormElement.name": "read only",
+    "HTMLFormElement.elements": "a snapshot (std::vector), not live",
+    **{f"HTMLFormElement.{m}": None
+       for m in ("length", "requestSubmit", "submit", "reset", "checkValidity",
+                 "reportValidity")},
+    # Window and MediaQueryList
+    **{f"Window.{m}": None
+       for m in ("window", "document", "innerWidth", "innerHeight",
+                 "outerWidth", "outerHeight", "devicePixelRatio", "scrollX",
+                 "scrollY", "getComputedStyle", "matchMedia", "setTimeout",
+                 "setInterval", "clearTimeout", "clearInterval",
+                 "requestAnimationFrame", "cancelAnimationFrame")},
+    "Window.scrollTo": "no promise",
+    "Window.scrollBy": "no promise",
+    "MediaQueryList.matches": None,
+    "MediaQueryList.media": None,
+    # Observers
+    **{f"MutationObserver.{m}": None
+       for m in ("constructor", "observe", "disconnect", "takeRecords")},
+    **{f"MutationRecord.{m}": None
+       for m in ("type", "target", "addedNodes", "removedNodes",
+                 "previousSibling", "nextSibling", "attributeName",
+                 "oldValue")},
+    **{f"ResizeObserver.{m}": None
+       for m in ("constructor", "observe", "unobserve", "disconnect")},
+    **{f"ResizeObserverEntry.{m}": None
+       for m in ("target", "contentRect", "contentBoxSize", "borderBoxSize")},
+    "ResizeObserverSize.inlineSize": None,
+    "ResizeObserverSize.blockSize": None,
+    "IntersectionObserver.constructor": "root, rootMargin and threshold options",
+    **{f"IntersectionObserver.{m}": None
+       for m in ("observe", "unobserve", "disconnect", "takeRecords")},
+    **{f"IntersectionObserverEntry.{m}": None
+       for m in ("target", "isIntersecting", "intersectionRatio",
+                 "boundingClientRect", "intersectionRect", "rootBounds",
+                 "time")},
 }
 
 IFACE_DESC = {

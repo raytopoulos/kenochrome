@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- Copyright 2026 George Raftopoulos Use of this source code is governed by a BSD-style license that can be found in the LICENSE file. -->
+<html>
+<head>
+<title>window test: kenoMain did not run</title>
+<style>
+  body { font-family: sans-serif; margin: 2em 3em; }
+  h2 { margin-top: 1.5em; }
+  #results li.pass::marker { content: "✔ "; color: seagreen; }
+  #results li.fail { color: crimson; }
+  #results li.fail::marker { content: "✘ "; }
+  .demo { margin: 1em 0; }
+  button, input { font-size: 1em; padding: 0.3em 0.6em; }
+
+  #track { width: 400px; height: 20px; background: #ddd; }
+  #bar { width: 0; height: 100%; background: seagreen; }
+  #spinner { width: 40px; height: 40px; background: tomato; }
+  #area { position: relative; width: 400px; height: 150px; background: #eee; }
+  #drag { position: absolute; left: 20px; top: 20px; width: 60px; height: 60px;
+          background: steelblue; cursor: grab; touch-action: none; }
+
+  /* Measured by the checks: keep these sizes in step with window_test.cc. */
+  #box { position: relative; box-sizing: content-box; width: 200px;
+         height: 100px; padding: 10px; border: 5px solid gray;
+         color: rgb(255, 0, 0); }
+  #box::before { content: "hi"; }
+  #inner { position: absolute; left: 20px; top: 30px; width: 50px;
+           height: 40px; background: gold; }
+  #scroller { width: 200px; height: 100px; overflow: auto; background: #eee; }
+  #tall { height: 500px; }
+  #far { height: 20px; background: orchid; }
+  #resizable { width: 100px; height: 20px; background: khaki; }
+</style>
+</head>
+<body>
+<h1>kenochrome window test</h1>
+<p>kenoMain() (test/window_test.cc) checks the timers, threads, forms,
+measuring, styles and observers of the C++ API, then starts the demos.</p>
+
+<h2>Try it</h2>
+<div class="demo">Clock (setInterval): <b id="clock"></b></div>
+<div class="demo">Window (resize event, matchMedia): <b id="size"></b></div>
+<div class="demo">
+  <button id="work">Work in another thread</button>
+  <div id="track"><div id="bar"></div></div>
+</div>
+<div class="demo">Animation (requestAnimationFrame): <div id="spinner"></div></div>
+<div class="demo">Drag the square (pointer capture). Scroll the wheel over it
+to change its size.
+  <div id="area"><div id="drag"></div></div>
+</div>
+<form id="greet" class="demo">
+  <input id="who" name="who" placeholder="Your name" required>
+  <button>Greet</button>
+  <b id="greeting"></b>
+</form>
+
+<h2>Checks</h2>
+<ul id="results"></ul>
+
+<h2>Used by the checks</h2>
+<div id="box"><div id="inner"></div></div>
+<div id="scroller"><div id="tall"></div><div id="far"></div></div>
+<div id="resizable"></div>
+<div id="changes">text</div>
+<form id="form">
+  <input id="text" name="text" required>
+  <input id="number" type="number" value="5" min="0" max="10">
+  <input id="check" type="checkbox">
+  <select id="select">
+    <option value="a">Apple</option>
+    <option value="b">Banana</option>
+  </select>
+  <textarea id="area-text">initial</textarea>
+  <button id="send" type="submit" name="send">Send</button>
+</form>
+</body>
+</html>

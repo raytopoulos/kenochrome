@@ -14,11 +14,20 @@
 
 #include "base/no_destructor.h"
 
+#include "kenochrome/api/keno_api_access.h"
 #include "kenochrome/api/keno_api_internal.h"
+#include "kenochrome/api/keno_page.h"
 #include "third_party/blink/public/web/web_document.h"
 #include "third_party/blink/public/web/web_local_frame.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_focus_options.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_scroll_behavior.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_scroll_into_view_options.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_scroll_logical_position.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_scroll_result.h"
+#include "third_party/blink/renderer/bindings/core/v8/v8_scroll_to_options.h"
 #include "third_party/blink/renderer/bindings/core/v8/v8_union_node_string_trustedscript.h"
 #include "third_party/blink/renderer/core/css/css_style_declaration.h"
+#include "third_party/blink/renderer/core/css/media_query_list_event.h"
 #include "third_party/blink/renderer/core/dom/character_data.h"
 #include "third_party/blink/renderer/core/dom/container_node.h"
 #include "third_party/blink/renderer/core/dom/document.h"
@@ -31,12 +40,19 @@
 #include "third_party/blink/renderer/core/dom/events/event.h"
 #include "third_party/blink/renderer/core/dom/events/event_target.h"
 #include "third_party/blink/renderer/core/dom/events/native_event_listener.h"
+#include "third_party/blink/renderer/core/dom/focus_params.h"
 #include "third_party/blink/renderer/core/dom/node.h"
 #include "third_party/blink/renderer/core/dom/static_node_list.h"
 #include "third_party/blink/renderer/core/dom/text.h"
+#include "third_party/blink/renderer/core/event_interface_names.h"
+#include "third_party/blink/renderer/core/events/focus_event.h"
 #include "third_party/blink/renderer/core/events/input_event.h"
 #include "third_party/blink/renderer/core/events/keyboard_event.h"
 #include "third_party/blink/renderer/core/events/mouse_event.h"
+#include "third_party/blink/renderer/core/events/pointer_event.h"
+#include "third_party/blink/renderer/core/events/wheel_event.h"
+#include "third_party/blink/renderer/core/geometry/dom_rect.h"
+#include "third_party/blink/renderer/core/geometry/dom_rect_list.h"
 #include "third_party/blink/renderer/core/html/html_element.h"
 #include "third_party/blink/renderer/core/html/html_head_element.h"
 #include "third_party/blink/renderer/core/html_names.h"
@@ -53,32 +69,27 @@
 
 namespace keno {
 
+namespace internal {
+
 namespace {
 
-// Event listeners -------------------------------------------------------------
-
-// The frame whose code is running now: kenoMain()'s frame, or the frame of
-// the listener being called. Listeners added meanwhile belong to it. Owners
-// are only compared, never dereferenced, so they are kept as numbers.
-using Owner = uintptr_t;
 Owner g_current_owner = 0;
 
-Owner ToOwner(const void* owner) {
-  return reinterpret_cast<Owner>(owner);
+}  // namespace
+
+Owner CurrentOwner() {
+  return g_current_owner;
 }
 
-class ScopedOwner {
- public:
-  explicit ScopedOwner(Owner owner) : previous_(g_current_owner) {
-    g_current_owner = owner;
-  }
-  ScopedOwner(const ScopedOwner&) = delete;
-  ScopedOwner& operator=(const ScopedOwner&) = delete;
-  ~ScopedOwner() { g_current_owner = previous_; }
+ScopedOwner::ScopedOwner(Owner owner) : previous_(g_current_owner) {
+  g_current_owner = owner;
+}
 
- private:
-  Owner previous_;
-};
+ScopedOwner::~ScopedOwner() {
+  g_current_owner = previous_;
+}
+
+// Event listeners -------------------------------------------------------------
 
 // Calls a C++ function each time the event fires. Blink's own C++ listeners
 // derive from NativeEventListener too.
@@ -107,6 +118,8 @@ class KenoEventListener final : public blink::NativeEventListener {
   Owner owner_;
 };
 
+namespace {
+
 // Every listener the API created, to release them when their page goes away.
 std::vector<blink::WeakPersistent<KenoEventListener>>& AllListeners() {
   static base::NoDestructor<
@@ -124,80 +137,30 @@ void Register(KenoEventListener* listener) {
 
 }  // namespace
 
-namespace internal {
+TargetRef::TargetRef(blink::EventTarget* t) : target(t) {}
+TargetRef::~TargetRef() = default;
 
-// A Persistent is a root for Blink's garbage collector: while a handle
-// exists, the object it points to is not collected.
-struct TargetRef {
-  explicit TargetRef(blink::EventTarget* t) : target(t) {}
-  blink::Persistent<blink::EventTarget> target;
-};
+EventRef::EventRef(blink::Event* e) : event(e) {}
+EventRef::~EventRef() = default;
 
-struct EventRef {
-  explicit EventRef(blink::Event* e) : event(e) {}
-  blink::Persistent<blink::Event> event;
-};
+StyleRef::StyleRef(blink::CSSStyleDeclaration* s, blink::ExecutionContext* c)
+    : style(s), context(c) {}
+StyleRef::~StyleRef() = default;
 
 struct ListenerRef {
   explicit ListenerRef(KenoEventListener* l) : listener(l) {}
   blink::Persistent<KenoEventListener> listener;
 };
 
-struct Access {
-  template <typename T>
-  static T Wrap(blink::EventTarget* target) {
-    T handle;
-    if (target) {
-      static_cast<EventTarget&>(handle).ref_ =
-          std::make_shared<TargetRef>(target);
-    }
-    return handle;
-  }
+EventListener Access::WrapListener(KenoEventListener* listener) {
+  EventListener handle;
+  handle.ref_ = std::make_shared<ListenerRef>(listener);
+  return handle;
+}
 
-  template <typename T = Event>
-  static T WrapEvent(blink::Event* event) {
-    T handle;
-    if (event) {
-      static_cast<Event&>(handle).ref_ = std::make_shared<EventRef>(event);
-    }
-    return handle;
-  }
-
-  static EventListener WrapListener(KenoEventListener* listener) {
-    EventListener handle;
-    handle.ref_ = std::make_shared<ListenerRef>(listener);
-    return handle;
-  }
-
-  static blink::EventTarget* Get(const EventTarget& handle) {
-    const auto& ref = handle.ref_;
-    return ref ? ref->target.Get() : nullptr;
-  }
-
-  static blink::Event* Get(const Event& handle) {
-    return handle.ref_ ? handle.ref_->event.Get() : nullptr;
-  }
-
-  static KenoEventListener* Get(const EventListener& handle) {
-    return handle.ref_ ? handle.ref_->listener.Get() : nullptr;
-  }
-
-  static const std::shared_ptr<TargetRef>& Ref(const EventTarget& handle) {
-    return handle.ref_;
-  }
-
-  static bool IsText(const NodeOrString& item) { return item.is_text_; }
-  static const std::string& TextOf(const NodeOrString& item) {
-    return item.text_;
-  }
-  static const Node& NodeOf(const NodeOrString& item) { return item.node_; }
-};
-
-}  // namespace internal
-
-namespace {
-
-using internal::Access;
+KenoEventListener* Access::Get(const EventListener& handle) {
+  return handle.ref_ ? handle.ref_->listener.Get() : nullptr;
+}
 
 void KenoEventListener::Invoke(blink::ExecutionContext*, blink::Event* event) {
   if (!callback_) {
@@ -212,41 +175,38 @@ void KenoEventListener::Invoke(blink::ExecutionContext*, blink::Event* event) {
   (*callback)(handle);
 }
 
-blink::String ToBlink(std::string_view s) {
-  return blink::String::FromUtf8(s);
+DOMRect ToRect(const blink::DOMRectReadOnly& rect) {
+  return DOMRect(rect.x(), rect.y(), rect.width(), rect.height());
 }
 
-blink::AtomicString ToAtomic(std::string_view s) {
-  return blink::AtomicString(ToBlink(s));
-}
-
-std::string ToStd(const blink::String& s) {
-  return s.Utf8();
-}
-
-std::string ToStd(const blink::AtomicString& s) {
-  return s.GetString().Utf8();
-}
-
-blink::Node* GetNode(const EventTarget& handle) {
-  blink::EventTarget* target = Access::Get(handle);
-  return target ? target->ToNode() : nullptr;
-}
-
-template <typename T>
-T* GetAs(const EventTarget& handle) {
-  return blink::DynamicTo<T>(GetNode(handle));
-}
-
-template <typename T, typename BlinkT>
-std::vector<T> WrapAll(const blink::HeapVector<blink::Member<BlinkT>>& items) {
-  std::vector<T> result;
-  result.reserve(items.size());
-  for (const auto& item : items) {
-    result.push_back(Access::Wrap<T>(item.Get()));
+blink::ScrollToOptions* ToBlink(const ScrollToOptions& options) {
+  auto behavior = blink::V8ScrollBehavior::Create(ToBlink(options.behavior));
+  if (!behavior) {
+    return nullptr;
+  }
+  auto* result = blink::ScrollToOptions::Create();
+  result->setBehavior(*behavior);
+  if (options.left) {
+    result->setLeft(*options.left);
+  }
+  if (options.top) {
+    result->setTop(*options.top);
   }
   return result;
 }
+
+}  // namespace internal
+
+using internal::Access;
+using internal::GetAs;
+using internal::GetNode;
+using internal::KenoEventListener;
+using internal::Page;
+using internal::ToAtomic;
+using internal::ToBlink;
+using internal::ToStd;
+
+namespace {
 
 // Converts NodeOrString items into the union Blink's append(), before() and
 // similar methods take. Despite the name, the union is a plain C++ class; it
@@ -413,10 +373,76 @@ CustomEvent Event::as<CustomEvent>() const {
   return Access::WrapEvent<CustomEvent>(ok ? e : nullptr);
 }
 
+namespace {
+
+// Blink's MouseEvent cast refuses the classes that derive from MouseEvent.
+blink::MouseEvent* GetMouse(const Event& handle) {
+  blink::Event* e = Access::Get(handle);
+  bool ok = e && (e->IsMouseEvent() || e->IsPointerEvent() ||
+                  e->IsWheelEvent() || e->IsDragEvent());
+  return ok ? static_cast<blink::MouseEvent*>(e) : nullptr;
+}
+
+blink::PointerEvent* GetPointer(const Event& handle) {
+  blink::Event* e = Access::Get(handle);
+  return e && e->IsPointerEvent() ? static_cast<blink::PointerEvent*>(e)
+                                  : nullptr;
+}
+
+blink::WheelEvent* GetWheel(const Event& handle) {
+  blink::Event* e = Access::Get(handle);
+  return e && e->IsWheelEvent() ? static_cast<blink::WheelEvent*>(e) : nullptr;
+}
+
+blink::FocusEvent* GetFocus(const Event& handle) {
+  blink::Event* e = Access::Get(handle);
+  return e && e->IsFocusEvent() ? static_cast<blink::FocusEvent*>(e) : nullptr;
+}
+
+blink::Event* GetSubmit(const Event& handle) {
+  blink::Event* e = Access::Get(handle);
+  bool ok =
+      e && e->InterfaceName() == blink::event_interface_names::kSubmitEvent;
+  return ok ? e : nullptr;
+}
+
+blink::MediaQueryListEvent* GetMediaQueryChange(const Event& handle) {
+  blink::Event* e = Access::Get(handle);
+  bool ok = e && e->InterfaceName() ==
+                     blink::event_interface_names::kMediaQueryListEvent;
+  return ok ? static_cast<blink::MediaQueryListEvent*>(e) : nullptr;
+}
+
+}  // namespace
+
 template <>
 MouseEvent Event::as<MouseEvent>() const {
-  blink::Event* e = Access::Get(*this);
-  return Access::WrapEvent<MouseEvent>(e && e->IsMouseEvent() ? e : nullptr);
+  return Access::WrapEvent<MouseEvent>(GetMouse(*this));
+}
+
+template <>
+PointerEvent Event::as<PointerEvent>() const {
+  return Access::WrapEvent<PointerEvent>(GetPointer(*this));
+}
+
+template <>
+WheelEvent Event::as<WheelEvent>() const {
+  return Access::WrapEvent<WheelEvent>(GetWheel(*this));
+}
+
+template <>
+FocusEvent Event::as<FocusEvent>() const {
+  return Access::WrapEvent<FocusEvent>(GetFocus(*this));
+}
+
+template <>
+SubmitEvent Event::as<SubmitEvent>() const {
+  return Access::WrapEvent<SubmitEvent>(GetSubmit(*this));
+}
+
+template <>
+MediaQueryListEvent Event::as<MediaQueryListEvent>() const {
+  return Access::WrapEvent<MediaQueryListEvent>(GetMediaQueryChange(*this));
 }
 
 template <>
@@ -451,10 +477,6 @@ std::any CustomEvent::detail() const {
 
 namespace {
 
-blink::MouseEvent* GetMouse(const Event& handle) {
-  return blink::DynamicTo<blink::MouseEvent>(Access::Get(handle));
-}
-
 blink::KeyboardEvent* GetKeyboard(const Event& handle) {
   return blink::DynamicTo<blink::KeyboardEvent>(Access::Get(handle));
 }
@@ -487,6 +509,69 @@ KENO_MOUSE_GETTER(bool, shiftKey, false)
 KENO_MOUSE_GETTER(bool, altKey, false)
 KENO_MOUSE_GETTER(bool, metaKey, false)
 #undef KENO_MOUSE_GETTER
+
+EventTarget MouseEvent::relatedTarget() const {
+  blink::MouseEvent* e = GetMouse(*this);
+  return Access::Wrap<EventTarget>(e ? e->relatedTarget() : nullptr);
+}
+
+int PointerEvent::pointerId() const {
+  blink::PointerEvent* e = GetPointer(*this);
+  return e ? static_cast<int>(e->pointerIdForBindings()) : 0;
+}
+
+std::string PointerEvent::pointerType() const {
+  blink::PointerEvent* e = GetPointer(*this);
+  return e ? ToStd(e->pointerType()) : std::string();
+}
+
+#define KENO_POINTER_GETTER(type, name)         \
+  type PointerEvent::name() const {             \
+    blink::PointerEvent* e = GetPointer(*this); \
+    return e ? e->name() : type();              \
+  }
+KENO_POINTER_GETTER(bool, isPrimary)
+KENO_POINTER_GETTER(double, pressure)
+KENO_POINTER_GETTER(double, width)
+KENO_POINTER_GETTER(double, height)
+KENO_POINTER_GETTER(int, tiltX)
+KENO_POINTER_GETTER(int, tiltY)
+KENO_POINTER_GETTER(int, twist)
+#undef KENO_POINTER_GETTER
+
+#define KENO_WHEEL_GETTER(type, name)       \
+  type WheelEvent::name() const {           \
+    blink::WheelEvent* e = GetWheel(*this); \
+    return e ? e->name() : type();          \
+  }
+KENO_WHEEL_GETTER(double, deltaX)
+KENO_WHEEL_GETTER(double, deltaY)
+KENO_WHEEL_GETTER(double, deltaZ)
+KENO_WHEEL_GETTER(unsigned, deltaMode)
+#undef KENO_WHEEL_GETTER
+
+EventTarget FocusEvent::relatedTarget() const {
+  blink::FocusEvent* e = GetFocus(*this);
+  return Access::Wrap<EventTarget>(e ? e->relatedTarget() : nullptr);
+}
+
+Element SubmitEvent::submitter() const {
+  // Blink doesn't export SubmitEvent::submitter() from its DLL; the event's
+  // related target, which is virtual, is the same element.
+  blink::Event* e = GetSubmit(*this);
+  return Access::Wrap<EventTarget>(e ? e->relatedTarget() : nullptr)
+      .as<Element>();
+}
+
+bool MediaQueryListEvent::matches() const {
+  blink::MediaQueryListEvent* e = GetMediaQueryChange(*this);
+  return e && e->matches();
+}
+
+std::string MediaQueryListEvent::media() const {
+  blink::MediaQueryListEvent* e = GetMediaQueryChange(*this);
+  return e ? ToStd(e->media()) : std::string();
+}
 
 std::string KeyboardEvent::key() const {
   blink::KeyboardEvent* e = GetKeyboard(*this);
@@ -568,7 +653,7 @@ EventListener EventTarget::addEventListener(
     return EventListener();
   }
   auto* keno_listener = blink::MakeGarbageCollected<KenoEventListener>(
-      std::move(listener), g_current_owner);
+      std::move(listener), internal::CurrentOwner());
   blink::AddEventListenerOptionsResolved resolved;
   resolved.SetCapture(options.capture);
   resolved.SetOnce(options.once);
@@ -576,7 +661,12 @@ EventListener EventTarget::addEventListener(
     resolved.SetPassive(*options.passive);
   }
   target->addEventListener(ToAtomic(type), keno_listener, resolved);
-  Register(keno_listener);
+  internal::Register(keno_listener);
+  if (!target->ToNode() && !target->ToLocalDOMWindow()) {
+    if (Page* page = Page::Current()) {
+      page->Keep(target);
+    }
+  }
   return Access::WrapListener(keno_listener);
 }
 
@@ -972,6 +1062,73 @@ unsigned CharacterData::length() const {
 
 // CSSStyleDeclaration -------------------------------------------------------
 
+CSSStyleDeclaration::CSSStyleDeclaration() = default;
+CSSStyleDeclaration::~CSSStyleDeclaration() = default;
+CSSStyleDeclaration::CSSStyleDeclaration(const CSSStyleDeclaration&) = default;
+CSSStyleDeclaration& CSSStyleDeclaration::operator=(
+    const CSSStyleDeclaration&) = default;
+
+std::string CSSStyleDeclaration::getPropertyValue(
+    std::string_view property) const {
+  blink::CSSStyleDeclaration* s = Access::Get(*this);
+  return s ? ToStd(s->getPropertyValue(ToBlink(property))) : std::string();
+}
+
+std::string CSSStyleDeclaration::getPropertyPriority(
+    std::string_view property) const {
+  blink::CSSStyleDeclaration* s = Access::Get(*this);
+  return s ? ToStd(s->getPropertyPriority(ToBlink(property))) : std::string();
+}
+
+bool CSSStyleDeclaration::setProperty(std::string_view property,
+                                      std::string_view value,
+                                      std::string_view priority) const {
+  blink::CSSStyleDeclaration* s = Access::Get(*this);
+  if (!s) {
+    return false;
+  }
+  blink::DummyExceptionStateForTesting exception_state;
+  s->setProperty(Access::ContextOf(*this), ToBlink(property), ToBlink(value),
+                 ToBlink(priority), exception_state);
+  return !exception_state.HadException();
+}
+
+std::string CSSStyleDeclaration::removeProperty(std::string_view property) const {
+  blink::CSSStyleDeclaration* s = Access::Get(*this);
+  if (!s) {
+    return std::string();
+  }
+  blink::DummyExceptionStateForTesting exception_state;
+  return ToStd(s->removeProperty(ToBlink(property), exception_state));
+}
+
+unsigned CSSStyleDeclaration::length() const {
+  blink::CSSStyleDeclaration* s = Access::Get(*this);
+  return s ? s->length() : 0;
+}
+
+std::string CSSStyleDeclaration::item(unsigned index) const {
+  blink::CSSStyleDeclaration* s = Access::Get(*this);
+  return s ? ToStd(s->item(index)) : std::string();
+}
+
+std::string CSSStyleDeclaration::cssText() const {
+  blink::CSSStyleDeclaration* s = Access::Get(*this);
+  return s ? ToStd(s->cssText()) : std::string();
+}
+
+bool CSSStyleDeclaration::setCssText(std::string_view cssText) const {
+  blink::CSSStyleDeclaration* s = Access::Get(*this);
+  if (!s) {
+    return false;
+  }
+  blink::DummyExceptionStateForTesting exception_state;
+  s->setCSSText(Access::ContextOf(*this), ToBlink(cssText), exception_state);
+  return !exception_state.HadException();
+}
+
+// DOMTokenList --------------------------------------------------------------
+
 namespace {
 
 blink::Element* ElementOf(const std::shared_ptr<internal::TargetRef>& ref) {
@@ -981,47 +1138,6 @@ blink::Element* ElementOf(const std::shared_ptr<internal::TargetRef>& ref) {
   blink::EventTarget* target = ref->target.Get();
   return blink::DynamicTo<blink::Element>(target ? target->ToNode() : nullptr);
 }
-
-}  // namespace
-
-CSSStyleDeclaration::CSSStyleDeclaration() = default;
-CSSStyleDeclaration::~CSSStyleDeclaration() = default;
-CSSStyleDeclaration::CSSStyleDeclaration(const CSSStyleDeclaration&) = default;
-CSSStyleDeclaration& CSSStyleDeclaration::operator=(
-    const CSSStyleDeclaration&) = default;
-
-std::string CSSStyleDeclaration::getPropertyValue(
-    std::string_view property) const {
-  blink::Element* e = ElementOf(element_);
-  return e ? ToStd(e->style()->getPropertyValue(ToBlink(property)))
-           : std::string();
-}
-
-bool CSSStyleDeclaration::setProperty(std::string_view property,
-                                      std::string_view value,
-                                      std::string_view priority) const {
-  blink::Element* e = ElementOf(element_);
-  if (!e) {
-    return false;
-  }
-  blink::DummyExceptionStateForTesting exception_state;
-  e->style()->setProperty(e->GetExecutionContext(), ToBlink(property),
-                          ToBlink(value), ToBlink(priority), exception_state);
-  return !exception_state.HadException();
-}
-
-std::string CSSStyleDeclaration::removeProperty(std::string_view property) const {
-  blink::Element* e = ElementOf(element_);
-  if (!e) {
-    return std::string();
-  }
-  blink::DummyExceptionStateForTesting exception_state;
-  return ToStd(e->style()->removeProperty(ToBlink(property), exception_state));
-}
-
-// DOMTokenList --------------------------------------------------------------
-
-namespace {
 
 blink::DOMTokenList* ClassListOf(
     const std::shared_ptr<internal::TargetRef>& ref) {
@@ -1222,11 +1338,9 @@ DOMStringMap Element::dataset() const {
 }
 
 CSSStyleDeclaration Element::style() const {
-  CSSStyleDeclaration style;
-  if (GetAs<blink::Element>(*this)) {
-    style.element_ = ref_;
-  }
-  return style;
+  auto* e = GetAs<blink::Element>(*this);
+  return e ? Access::WrapStyle(e->style(), e->GetExecutionContext())
+           : CSSStyleDeclaration();
 }
 
 std::string Element::getAttribute(std::string_view name) const {
@@ -1320,6 +1434,197 @@ std::string Element::outerHTML() const {
   return e ? ToStd(e->outerHTML()) : std::string();
 }
 
+void Element::focus(const FocusOptions& options) const {
+  auto* e = GetAs<blink::Element>(*this);
+  if (!e) {
+    return;
+  }
+  auto* blink_options = blink::FocusOptions::Create();
+  blink_options->setPreventScroll(options.preventScroll);
+  if (options.focusVisible) {
+    blink_options->setFocusVisible(*options.focusVisible);
+  }
+  // Not focusForBindings(): it asks V8 which window's script is calling, and
+  // crashes when no script is. This is the same without that question.
+  e->Focus(blink::FocusParams(blink::SelectionBehaviorOnFocus::kRestore,
+                              blink::mojom::blink::FocusType::kScript,
+                              /*capabilities=*/nullptr, blink_options));
+}
+
+void Element::blur() const {
+  if (auto* e = GetAs<blink::Element>(*this)) {
+    e->blur();
+  }
+}
+
+void Element::click() const {
+  if (auto* e = GetAs<blink::HTMLElement>(*this)) {
+    e->click();
+  }
+}
+
+int Element::tabIndex() const {
+  auto* e = GetAs<blink::Element>(*this);
+  return e ? e->tabIndex() : -1;
+}
+
+void Element::setTabIndex(int index) const {
+  if (auto* e = GetAs<blink::Element>(*this)) {
+    e->setTabIndex(index);
+  }
+}
+
+bool Element::hidden() const {
+  auto* e = GetAs<blink::Element>(*this);
+  return e && e->FastHasAttribute(blink::html_names::kHiddenAttr);
+}
+
+void Element::setHidden(bool hidden) const {
+  if (auto* e = GetAs<blink::Element>(*this)) {
+    e->SetBooleanAttribute(blink::html_names::kHiddenAttr, hidden);
+  }
+}
+
+std::string Element::innerText() const {
+  auto* e = GetAs<blink::HTMLElement>(*this);
+  return e ? ToStd(e->innerTextForBinding()) : std::string();
+}
+
+void Element::setInnerText(std::string_view text) const {
+  if (auto* e = GetAs<blink::HTMLElement>(*this)) {
+    e->setInnerText(ToBlink(text));
+  }
+}
+
+bool Element::setPointerCapture(int pointerId) const {
+  auto* e = GetAs<blink::Element>(*this);
+  if (!e) {
+    return false;
+  }
+  blink::DummyExceptionStateForTesting exception_state;
+  e->setPointerCapture(pointerId, exception_state);
+  return !exception_state.HadException();
+}
+
+bool Element::releasePointerCapture(int pointerId) const {
+  auto* e = GetAs<blink::Element>(*this);
+  if (!e) {
+    return false;
+  }
+  blink::DummyExceptionStateForTesting exception_state;
+  e->releasePointerCapture(pointerId, exception_state);
+  return !exception_state.HadException();
+}
+
+bool Element::hasPointerCapture(int pointerId) const {
+  auto* e = GetAs<blink::Element>(*this);
+  return e && e->hasPointerCapture(pointerId);
+}
+
+DOMRect Element::getBoundingClientRect() const {
+  auto* e = GetAs<blink::Element>(*this);
+  return e ? internal::ToRect(*e->GetBoundingClientRectForBinding())
+           : DOMRect();
+}
+
+std::vector<DOMRect> Element::getClientRects() const {
+  std::vector<DOMRect> result;
+  if (auto* e = GetAs<blink::Element>(*this)) {
+    blink::DOMRectList* rects = e->getClientRects();
+    for (unsigned i = 0; i < rects->length(); ++i) {
+      result.push_back(internal::ToRect(*rects->item(i)));
+    }
+  }
+  return result;
+}
+
+#define KENO_MEASURE(blink_type, type, name, blink_name) \
+  type Element::name() const {                           \
+    auto* e = GetAs<blink::blink_type>(*this);           \
+    return e ? e->blink_name() : 0;                      \
+  }
+KENO_MEASURE(Element, int, clientLeft, clientLeft)
+KENO_MEASURE(Element, int, clientTop, clientTop)
+KENO_MEASURE(Element, int, clientWidth, clientWidth)
+KENO_MEASURE(Element, int, clientHeight, clientHeight)
+KENO_MEASURE(HTMLElement, int, offsetLeft, offsetLeftForBinding)
+KENO_MEASURE(HTMLElement, int, offsetTop, offsetTopForBinding)
+KENO_MEASURE(HTMLElement, int, offsetWidth, offsetWidthForBinding)
+KENO_MEASURE(HTMLElement, int, offsetHeight, offsetHeightForBinding)
+KENO_MEASURE(Element, int, scrollWidth, scrollWidth)
+KENO_MEASURE(Element, int, scrollHeight, scrollHeight)
+KENO_MEASURE(Element, double, scrollLeft, scrollLeft)
+KENO_MEASURE(Element, double, scrollTop, scrollTop)
+#undef KENO_MEASURE
+
+Element Element::offsetParent() const {
+  auto* e = GetAs<blink::HTMLElement>(*this);
+  return Access::Wrap<Element>(e ? e->unclosedOffsetParent() : nullptr);
+}
+
+void Element::setScrollLeft(double left) const {
+  if (auto* e = GetAs<blink::Element>(*this)) {
+    e->setScrollLeft(left);
+  }
+}
+
+void Element::setScrollTop(double top) const {
+  if (auto* e = GetAs<blink::Element>(*this)) {
+    e->setScrollTop(top);
+  }
+}
+
+bool Element::scrollTo(const ScrollToOptions& options) const {
+  auto* e = GetAs<blink::Element>(*this);
+  blink::ScrollToOptions* blink_options = ToBlink(options);
+  if (!e || !blink_options) {
+    return false;
+  }
+  e->ScrollTo(blink_options);
+  return true;
+}
+
+bool Element::scrollBy(const ScrollToOptions& options) const {
+  auto* e = GetAs<blink::Element>(*this);
+  blink::ScrollToOptions* blink_options = ToBlink(options);
+  if (!e || !blink_options) {
+    return false;
+  }
+  // No script state: no promise. See Window::scrollTo().
+  e->scrollBy(nullptr, blink_options);
+  return true;
+}
+
+bool Element::scrollTo(double x, double y) const {
+  return scrollTo(ScrollToOptions{.left = x, .top = y});
+}
+
+bool Element::scrollBy(double x, double y) const {
+  return scrollBy(ScrollToOptions{.left = x, .top = y});
+}
+
+bool Element::scrollIntoView(const ScrollIntoViewOptions& options) const {
+  auto* e = GetAs<blink::Element>(*this);
+  auto behavior = blink::V8ScrollBehavior::Create(ToBlink(options.behavior));
+  auto block = blink::V8ScrollLogicalPosition::Create(ToBlink(options.block));
+  auto inline_position =
+      blink::V8ScrollLogicalPosition::Create(ToBlink(options.inlinePosition));
+  if (!e || !behavior || !block || !inline_position) {
+    return false;
+  }
+  auto* blink_options = blink::ScrollIntoViewOptions::Create();
+  blink_options->setBehavior(*behavior);
+  blink_options->setBlock(*block);
+  blink_options->setInlinePosition(*inline_position);
+  e->scrollIntoViewWithOptions(blink_options);
+  return true;
+}
+
+bool Element::scrollIntoView(bool alignToTop) const {
+  return scrollIntoView(
+      ScrollIntoViewOptions{.block = alignToTop ? "start" : "end"});
+}
+
 // DocumentFragment ------------------------------------------------------------
 
 DocumentFragment::DocumentFragment() = default;
@@ -1384,7 +1689,45 @@ void Document::setTitle(std::string_view title) const {
   }
 }
 
+Window Document::defaultView() const {
+  auto* d = GetAs<blink::Document>(*this);
+  return Access::Wrap<Window>(d ? d->domWindow() : nullptr);
+}
+
+Element Document::activeElement() const {
+  auto* d = GetAs<blink::Document>(*this);
+  return Access::Wrap<Element>(d ? d->activeElement() : nullptr);
+}
+
+bool Document::hasFocus() const {
+  auto* d = GetAs<blink::Document>(*this);
+  return d && d->hasFocus();
+}
+
+Element Document::elementFromPoint(double x, double y) const {
+  auto* d = GetAs<blink::Document>(*this);
+  return Access::Wrap<Element>(d ? d->elementFromPoint(x, y) : nullptr);
+}
+
+std::vector<Element> Document::elementsFromPoint(double x, double y) const {
+  std::vector<Element> result;
+  if (auto* d = GetAs<blink::Document>(*this)) {
+    for (const auto& element : d->elementsFromPoint(x, y)) {
+      result.push_back(Access::Wrap<Element>(element.Get()));
+    }
+  }
+  return result;
+}
+
 // Entry point and page lifetime ------------------------------------------------
+
+namespace {
+
+internal::Owner ToOwner(const void* owner) {
+  return reinterpret_cast<internal::Owner>(owner);
+}
+
+}  // namespace
 
 void internal::RunMain(blink::WebLocalFrame* frame, const void* owner) {
   blink::WebDocument web_document = frame->GetDocument();
@@ -1393,16 +1736,18 @@ void internal::RunMain(blink::WebLocalFrame* frame, const void* owner) {
   if (!document) {
     return;
   }
+  Page::Create(ToOwner(owner), document->domWindow());
   ScopedOwner scoped_owner(ToOwner(owner));
   kenoMain(Access::Wrap<Document>(document));
 }
 
-void internal::ReleaseListeners(const void* owner) {
+void internal::ReleasePage(const void* owner) {
   for (const auto& listener : AllListeners()) {
     if (listener && listener->owner() == ToOwner(owner)) {
       listener->Release();
     }
   }
+  Page::Release(ToOwner(owner));
 }
 
 }  // namespace keno

@@ -304,11 +304,10 @@ void MakeInteractive(Document document) {
 }  // namespace
 
 void RunDomTest(Document document) {
-  Element list = document.getElementById("results");
-  if (!list) {
+  if (!document.getElementById("sandbox")) {
     return;  // Another page: nothing to do.
   }
-  Results results{list};
+  Results results{document.getElementById("results")};
   CheckTree(document, results);
   CheckChanges(document, results);
   CheckClassesAndData(document, results);

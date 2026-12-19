@@ -22,7 +22,7 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 - **Flags:** features marked "behind flag" are experimental in this Chromium
   version and off by default.
 
-**Totals:** 427 interfaces, 3269 features: 100 supported, 14 partial.
+**Totals:** 427 interfaces, 3269 features: 282 supported, 41 partial.
 
 | Section | Interfaces | Features |
 |---|---|---|
@@ -81,7 +81,7 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `Node.replaceChild()` | Replaces a child node with another. `replaceChild(Node node, Node child) → Node` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Node/replaceChild) | ✅ Supported |
 | `Node.removeChild()` | Removes a child node. `removeChild(Node child) → Node` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Node/removeChild) | ✅ Supported |
 | `Node` constants | Numeric constants: `ELEMENT_NODE`, `ATTRIBUTE_NODE`, `TEXT_NODE`, `CDATA_SECTION_NODE`, `ENTITY_REFERENCE_NODE`, `ENTITY_NODE`, `PROCESSING_INSTRUCTION_NODE`, `COMMENT_NODE` and 10 more. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Node#constants) | ⬜ Not yet |
-| **Element** | An element in the document, such as `<div>` or `<svg>`. Inherits from Node. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element) | 23/186 supported, 6 partial |
+| **Element** | An element in the document, such as `<div>` or `<svg>`. Inherits from Node. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element) | 35/186 supported, 10 partial |
 | `Element.namespaceURI` | Read-only property of type `DOMString?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/namespaceURI) | ⬜ Not yet |
 | `Element.prefix` | Read-only property of type `DOMString?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/prefix) | ⬜ Not yet |
 | `Element.localName` | The tag name without a namespace prefix. `DOMString`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/localName) | ⬜ Not yet |
@@ -96,14 +96,14 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `Element.assignedSlot` | The slot this element is shown in. `HTMLSlotElement?`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/assignedSlot) | ⬜ Not yet |
 | `Element.innerHTML` | The element's content as HTML; setting it parses HTML. `(TrustedHTML or [LegacyNullToEmptyString] DOMString)`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML) | ✅ Supported |
 | `Element.outerHTML` | The element itself and its content as HTML. `(TrustedHTML or [LegacyNullToEmptyString] DOMString)`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/outerHTML) | 🟡 Partial: read only |
-| `Element.scrollTop` | How far the content is scrolled vertically. `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollTop) | ⬜ Not yet |
-| `Element.scrollLeft` | How far the content is scrolled horizontally. `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollLeft) | ⬜ Not yet |
-| `Element.scrollWidth` | The full width of the content, including the hidden part. `long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollWidth) | ⬜ Not yet |
-| `Element.scrollHeight` | The full height of the content, including the hidden part. `long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollHeight) | ⬜ Not yet |
-| `Element.clientTop` | Width of the top border. `long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/clientTop) | ⬜ Not yet |
-| `Element.clientLeft` | Width of the left border. `long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/clientLeft) | ⬜ Not yet |
-| `Element.clientWidth` | Inner width: content plus padding. `long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/clientWidth) | ⬜ Not yet |
-| `Element.clientHeight` | Inner height: content plus padding. `long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/clientHeight) | ⬜ Not yet |
+| `Element.scrollTop` | How far the content is scrolled vertically. `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollTop) | ✅ Supported |
+| `Element.scrollLeft` | How far the content is scrolled horizontally. `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollLeft) | ✅ Supported |
+| `Element.scrollWidth` | The full width of the content, including the hidden part. `long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollWidth) | ✅ Supported |
+| `Element.scrollHeight` | The full height of the content, including the hidden part. `long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollHeight) | ✅ Supported |
+| `Element.clientTop` | Width of the top border. `long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/clientTop) | ✅ Supported |
+| `Element.clientLeft` | Width of the left border. `long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/clientLeft) | ✅ Supported |
+| `Element.clientWidth` | Inner width: content plus padding. `long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/clientWidth) | ✅ Supported |
+| `Element.clientHeight` | Inner height: content plus padding. `long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/clientHeight) | ✅ Supported |
 | `Element.currentCSSZoom` | Read-only property of type `double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/currentCSSZoom) | ⬜ Not yet |
 | `Element.computedRole` | Read-only property of type `DOMString?`. _(behind flag `ComputedAccessibilityInfo` (experimental))_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/computedRole) | ⬜ Not yet |
 | `Element.computedName` | Read-only property of type `DOMString?`. _(behind flag `ComputedAccessibilityInfo` (experimental))_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/computedName) | ⬜ Not yet |
@@ -205,9 +205,9 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `Element.getElementsByClassName()` | A live list of descendants with all the given classes. `getElementsByClassName(DOMString classNames) → HTMLCollection` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/getElementsByClassName) | ⬜ Not yet |
 | `Element.insertAdjacentElement()` | Inserts an element next to or inside this one. `insertAdjacentElement(DOMString where, Element element) → Element?` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/insertAdjacentElement) | ⬜ Not yet |
 | `Element.insertAdjacentText()` | Inserts text next to or inside this element. `insertAdjacentText(DOMString where, DOMString data) → undefined` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/insertAdjacentText) | ⬜ Not yet |
-| `Element.setPointerCapture()` | Sends a pointer's events to this element until released. `setPointerCapture(long pointerId) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture) | ⬜ Not yet |
-| `Element.releasePointerCapture()` | Stops pointer capture. `releasePointerCapture(long pointerId) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/releasePointerCapture) | ⬜ Not yet |
-| `Element.hasPointerCapture()` | Whether this element has pointer capture. `hasPointerCapture(long pointerId) → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/hasPointerCapture) | ⬜ Not yet |
+| `Element.setPointerCapture()` | Sends a pointer's events to this element until released. `setPointerCapture(long pointerId) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture) | ✅ Supported |
+| `Element.releasePointerCapture()` | Stops pointer capture. `releasePointerCapture(long pointerId) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/releasePointerCapture) | ✅ Supported |
+| `Element.hasPointerCapture()` | Whether this element has pointer capture. `hasPointerCapture(long pointerId) → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/hasPointerCapture) | ✅ Supported |
 | `Element.insertAdjacentHTML()` | Parses HTML and inserts it next to or inside the element. `insertAdjacentHTML(DOMString position, (TrustedHTML or DOMString) text) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/insertAdjacentHTML) | ⬜ Not yet |
 | `Element.setHTMLUnsafe()` | Sets the content from HTML, including declarative shadow roots. `setHTMLUnsafe((TrustedHTML or DOMString) html) → void`; `setHTMLUnsafe((TrustedHTML or DOMString) html, SetHTMLUnsafeOptions options) → void`; `setHTMLUnsafe((TrustedHTML or DOMString) html, TrustedHTMLParserOptions options) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/setHTMLUnsafe) | ⬜ Not yet |
 | `Element.setHTML()` | `setHTML(DOMString html, optional SetHTMLOptions options) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/setHTML) | ⬜ Not yet |
@@ -223,14 +223,14 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `Element.prependHTMLUnsafe()` | `prependHTMLUnsafe((TrustedHTML or DOMString) html, optional (SetHTMLUnsafeOptions or TrustedHTMLParserOptions) options) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/prependHTMLUnsafe) | ⬜ Not yet |
 | `Element.getHTML()` | Serializes the content as HTML, optionally with shadow roots. `getHTML(optional GetHTMLOptions options) → DOMString` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/getHTML) | ⬜ Not yet |
 | `Element.requestPointerLock()` | `requestPointerLock(optional PointerLockOptions options) → Promise&lt;undefined&gt;` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/requestPointerLock) | ⬜ Not yet |
-| `Element.getClientRects()` | The boxes of each line or fragment of the element. `getClientRects() → DOMRectList` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/getClientRects) | ⬜ Not yet |
-| `Element.getBoundingClientRect()` | The element's box relative to the viewport. `getBoundingClientRect() → DOMRect` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect) | ⬜ Not yet |
+| `Element.getClientRects()` | The boxes of each line or fragment of the element. `getClientRects() → DOMRectList` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/getClientRects) | 🟡 Partial: a std::vector |
+| `Element.getBoundingClientRect()` | The element's box relative to the viewport. `getBoundingClientRect() → DOMRect` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect) | ✅ Supported |
 | `Element.matchContainer()` | `matchContainer(DOMString query) → ContainerQueryList` _(behind flag `ElementMatchContainer` (test))_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/matchContainer) | ⬜ Not yet |
 | `Element.checkVisibility()` | Whether the element is rendered and visible. `checkVisibility(optional CheckVisibilityOptions options) → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/checkVisibility) | ⬜ Not yet |
-| `Element.scrollIntoView()` | Scrolls so the element is visible. `scrollIntoView(optional (ScrollIntoViewOptions or boolean) arg) → Promise&lt;ScrollResult&gt;` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView) | ⬜ Not yet |
+| `Element.scrollIntoView()` | Scrolls so the element is visible. `scrollIntoView(optional (ScrollIntoViewOptions or boolean) arg) → Promise&lt;ScrollResult&gt;` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView) | 🟡 Partial: no promise; no container option |
 | `Element.scroll()` | Scrolls the element's content to a position. `scroll(optional ScrollToOptions options) → Promise&lt;ScrollResult&gt;`; `scroll(unrestricted double x, unrestricted double y) → Promise&lt;ScrollResult&gt;` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/scroll) | ⬜ Not yet |
-| `Element.scrollTo()` | Scrolls the element's content to a position. `scrollTo(optional ScrollToOptions options) → Promise&lt;ScrollResult&gt;`; `scrollTo(unrestricted double x, unrestricted double y) → Promise&lt;ScrollResult&gt;` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollTo) | ⬜ Not yet |
-| `Element.scrollBy()` | Scrolls the element's content by an amount. `scrollBy(optional ScrollToOptions options) → Promise&lt;ScrollResult&gt;`; `scrollBy(unrestricted double x, unrestricted double y) → Promise&lt;ScrollResult&gt;` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollBy) | ⬜ Not yet |
+| `Element.scrollTo()` | Scrolls the element's content to a position. `scrollTo(optional ScrollToOptions options) → Promise&lt;ScrollResult&gt;`; `scrollTo(unrestricted double x, unrestricted double y) → Promise&lt;ScrollResult&gt;` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollTo) | 🟡 Partial: no promise |
+| `Element.scrollBy()` | Scrolls the element's content by an amount. `scrollBy(optional ScrollToOptions options) → Promise&lt;ScrollResult&gt;`; `scrollBy(unrestricted double x, unrestricted double y) → Promise&lt;ScrollResult&gt;` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollBy) | 🟡 Partial: no promise |
 | `Element.scrollIntoViewIfNeeded()` | `scrollIntoViewIfNeeded(optional boolean centerIfNeeded) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoViewIfNeeded) | ⬜ Not yet |
 | `Element.ariaNotify()` | `ariaNotify(DOMString announcement, optional AriaNotificationOptions options) → void` _(behind flag `AriaNotify`)_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaNotify) | ⬜ Not yet |
 | `Element.nextFocusable()` | `nextFocusable() → Focusable?` _(behind flag `SequentialFocusPrimitives` (test))_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/nextFocusable) | ⬜ Not yet |
@@ -268,7 +268,7 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `convertQuadFromNode()` | `convertQuadFromNode(DOMQuadInit quad, GeometryNode from, optional ConvertCoordinateOptions options) → DOMQuad` _(behind flag `GeometryUtils` (experimental))_ On CSSPseudoElement, Text, Document, Element (from `GeometryUtils`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/convertQuadFromNode) | ⬜ Not yet |
 | `convertRectFromNode()` | `convertRectFromNode(DOMRectReadOnly rect, GeometryNode from, optional ConvertCoordinateOptions options) → DOMQuad` _(behind flag `GeometryUtils` (experimental))_ On CSSPseudoElement, Text, Document, Element (from `GeometryUtils`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/convertRectFromNode) | ⬜ Not yet |
 | `convertPointFromNode()` | `convertPointFromNode(DOMPointInit point, GeometryNode from, optional ConvertCoordinateOptions options) → DOMPoint` _(behind flag `GeometryUtils` (experimental))_ On CSSPseudoElement, Text, Document, Element (from `GeometryUtils`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/convertPointFromNode) | ⬜ Not yet |
-| **Document** | The whole page: entry point for finding and creating nodes. Inherits from Node. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document) | 6/253 supported, 2 partial |
+| **Document** | The whole page: entry point for finding and creating nodes. Inherits from Node. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document) | 8/253 supported, 5 partial |
 | `new Document()` | Creates a Document. `new Document()` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/Document) | ⬜ Not yet |
 | `Document.implementation` | Read-only property of type `DOMImplementation`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/implementation) | ⬜ Not yet |
 | `Document.URL` | The document's URL. `USVString`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/URL) | ⬜ Not yet |
@@ -300,7 +300,7 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `Document.forms` | All `<form>` elements. `HTMLCollection`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/forms) | ⬜ Not yet |
 | `Document.scripts` | All `<script>` elements. `HTMLCollection`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/scripts) | ⬜ Not yet |
 | `Document.currentScript` | Read-only property of type `HTMLOrSVGScriptElement?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/currentScript) | ⬜ Not yet |
-| `Document.defaultView` | Read-only property of type `Window?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/defaultView) | ⬜ Not yet |
+| `Document.defaultView` | Read-only property of type `Window?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/defaultView) | ✅ Supported |
 | `Document.designMode` | Makes the whole document editable. `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/designMode) | ⬜ Not yet |
 | `Document.onreadystatechange` | Event handler property for the `readystatechange` event. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/readystatechange_event) | ⬜ Not yet |
 | `Document.anchors` | Read-only property of type `HTMLCollection`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/anchors) | ⬜ Not yet |
@@ -459,7 +459,7 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `oncopy` | Event handler property for the `copy` event. On Document, HTMLElement, MathMLElement, SVGElement (from `DocumentAndElementEventHandlers`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/copy_event) | ⬜ Not yet |
 | `oncut` | Event handler property for the `cut` event. On Document, HTMLElement, MathMLElement, SVGElement (from `DocumentAndElementEventHandlers`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/cut_event) | ⬜ Not yet |
 | `onpaste` | Event handler property for the `paste` event. On Document, HTMLElement, MathMLElement, SVGElement (from `DocumentAndElementEventHandlers`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/paste_event) | ⬜ Not yet |
-| `activeElement` | The element that has focus. `Element?`, read-only. On Document, ShadowRoot (from `DocumentOrShadowRoot`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/activeElement) | ⬜ Not yet |
+| `activeElement` | The element that has focus. `Element?`, read-only. On Document, ShadowRoot (from `DocumentOrShadowRoot`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/activeElement) | 🟡 Partial: only on Document |
 | `activeFocusable` | Read-only property of type `Focusable?`. _(behind flag `SequentialFocusPrimitives` (test))_ On Document, ShadowRoot (from `DocumentOrShadowRoot`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/activeFocusable) | ⬜ Not yet |
 | `styleSheets` | The document's stylesheets. `StyleSheetList`, read-only. On Document, ShadowRoot (from `DocumentOrShadowRoot`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/styleSheets) | ⬜ Not yet |
 | `pointerLockElement` | Read-only property of type `Element?`. On Document, ShadowRoot (from `DocumentOrShadowRoot`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/pointerLockElement) | ⬜ Not yet |
@@ -493,7 +493,7 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `Document.close()` | `close() → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/close) | ⬜ Not yet |
 | `Document.write()` | Writes HTML into the document while it loads (legacy). `write((TrustedHTML or DOMString)... text) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/write) | ⬜ Not yet |
 | `Document.writeln()` | `writeln((TrustedHTML or DOMString)... text) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/writeln) | ⬜ Not yet |
-| `Document.hasFocus()` | Whether the document has focus. `hasFocus() → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/hasFocus) | ⬜ Not yet |
+| `Document.hasFocus()` | Whether the document has focus. `hasFocus() → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/hasFocus) | ✅ Supported |
 | `Document.execCommand()` | Runs an editing command (legacy). `execCommand(DOMString commandId, optional boolean showUI, optional (DOMString or TrustedHTML) value) → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/execCommand) | ⬜ Not yet |
 | `Document.queryCommandEnabled()` | `queryCommandEnabled(DOMString commandId) → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/queryCommandEnabled) | ⬜ Not yet |
 | `Document.queryCommandIndeterm()` | `queryCommandIndeterm(DOMString commandId) → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/queryCommandIndeterm) | ⬜ Not yet |
@@ -520,8 +520,8 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `getElementById()` | The element with the given id. `getElementById(DOMString elementId) → Element?` On Document, DocumentFragment (from `NonElementParentNode`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementById) | ✅ Supported |
 | `getSelection()` | The user's text selection. `getSelection() → Selection?` On Document, ShadowRoot (from `DocumentOrShadowRoot`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/getSelection) | ⬜ Not yet |
 | `getAnimations()` | The animations running on the element. `getAnimations() → sequence&lt;Animation&gt;` On Document, ShadowRoot (from `DocumentOrShadowRoot`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/getAnimations) | ⬜ Not yet |
-| `elementFromPoint()` | The topmost element at a point in the viewport. `elementFromPoint(double x, double y) → Element?` On Document, ShadowRoot (from `DocumentOrShadowRoot`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/elementFromPoint) | ⬜ Not yet |
-| `elementsFromPoint()` | All elements at a point in the viewport. `elementsFromPoint(double x, double y) → sequence&lt;Element&gt;` On Document, ShadowRoot (from `DocumentOrShadowRoot`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/elementsFromPoint) | ⬜ Not yet |
+| `elementFromPoint()` | The topmost element at a point in the viewport. `elementFromPoint(double x, double y) → Element?` On Document, ShadowRoot (from `DocumentOrShadowRoot`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/elementFromPoint) | 🟡 Partial: only on Document |
+| `elementsFromPoint()` | All elements at a point in the viewport. `elementsFromPoint(double x, double y) → sequence&lt;Element&gt;` On Document, ShadowRoot (from `DocumentOrShadowRoot`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/elementsFromPoint) | 🟡 Partial: only on Document |
 | **Event** | Base of all events: what happened, where, and how to stop it. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Event) | 12/20 supported |
 | `new Event()` | Creates a Event. `new Event(DOMString type, optional EventInit eventInitDict)` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Event/Event) | ✅ Supported |
 | `Event.type` | The event's name, such as "click". `DOMString`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Event/type) | ✅ Supported |
@@ -635,21 +635,21 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `Focusable.focus()` | Gives the element keyboard focus. `focus(optional FocusOptions options) → undefined` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Focusable/focus) | ⬜ Not yet |
 | `Focusable.nextFocusable()` | `nextFocusable() → Focusable?` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Focusable/nextFocusable) | ⬜ Not yet |
 | `Focusable.previousFocusable()` | `previousFocusable() → Focusable?` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Focusable/previousFocusable) | ⬜ Not yet |
-| **MutationObserver** | Calls back when the DOM tree changes. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver) | 0/4 supported |
-| `new MutationObserver()` | Creates a MutationObserver. `new MutationObserver(MutationCallback callback)` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver/MutationObserver) | ⬜ Not yet |
-| `MutationObserver.observe()` | Starts watching. `observe(Node target, optional MutationObserverInit options) → undefined` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver/observe) | ⬜ Not yet |
-| `MutationObserver.disconnect()` | Stops watching everything. `disconnect() → undefined` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver/disconnect) | ⬜ Not yet |
-| `MutationObserver.takeRecords()` | Returns and clears the pending records. `takeRecords() → sequence&lt;MutationRecord&gt;` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver/takeRecords) | ⬜ Not yet |
-| **MutationRecord** | One change reported to a MutationObserver. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord) | 0/11 supported |
-| `MutationRecord.type` | Read-only property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord/type) | ⬜ Not yet |
-| `MutationRecord.target` | Read-only property of type `Node`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord/target) | ⬜ Not yet |
-| `MutationRecord.addedNodes` | Read-only property of type `NodeList`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord/addedNodes) | ⬜ Not yet |
-| `MutationRecord.removedNodes` | Read-only property of type `NodeList`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord/removedNodes) | ⬜ Not yet |
-| `MutationRecord.previousSibling` | Read-only property of type `Node?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord/previousSibling) | ⬜ Not yet |
-| `MutationRecord.nextSibling` | Read-only property of type `Node?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord/nextSibling) | ⬜ Not yet |
-| `MutationRecord.attributeName` | Read-only property of type `DOMString?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord/attributeName) | ⬜ Not yet |
+| **MutationObserver** | Calls back when the DOM tree changes. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver) | 4/4 supported |
+| `new MutationObserver()` | Creates a MutationObserver. `new MutationObserver(MutationCallback callback)` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver/MutationObserver) | ✅ Supported |
+| `MutationObserver.observe()` | Starts watching. `observe(Node target, optional MutationObserverInit options) → undefined` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver/observe) | ✅ Supported |
+| `MutationObserver.disconnect()` | Stops watching everything. `disconnect() → undefined` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver/disconnect) | ✅ Supported |
+| `MutationObserver.takeRecords()` | Returns and clears the pending records. `takeRecords() → sequence&lt;MutationRecord&gt;` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver/takeRecords) | ✅ Supported |
+| **MutationRecord** | One change reported to a MutationObserver. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord) | 8/11 supported |
+| `MutationRecord.type` | Read-only property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord/type) | ✅ Supported |
+| `MutationRecord.target` | Read-only property of type `Node`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord/target) | ✅ Supported |
+| `MutationRecord.addedNodes` | Read-only property of type `NodeList`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord/addedNodes) | ✅ Supported |
+| `MutationRecord.removedNodes` | Read-only property of type `NodeList`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord/removedNodes) | ✅ Supported |
+| `MutationRecord.previousSibling` | Read-only property of type `Node?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord/previousSibling) | ✅ Supported |
+| `MutationRecord.nextSibling` | Read-only property of type `Node?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord/nextSibling) | ✅ Supported |
+| `MutationRecord.attributeName` | Read-only property of type `DOMString?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord/attributeName) | ✅ Supported |
 | `MutationRecord.attributeNamespace` | Read-only property of type `DOMString?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord/attributeNamespace) | ⬜ Not yet |
-| `MutationRecord.oldValue` | Read-only property of type `DOMString?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord/oldValue) | ⬜ Not yet |
+| `MutationRecord.oldValue` | Read-only property of type `DOMString?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord/oldValue) | ✅ Supported |
 | `MutationRecord.activeTemplateStatus` | Read-only property of type `MutationRecordActiveTemplateStatus?`. _(behind flag `MutationObserverActiveTemplate` (experimental))_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord/activeTemplateStatus) | ⬜ Not yet |
 | `MutationRecord.activeTemplateAttributes` | Read-only property of type `object?`. _(behind flag `MutationObserverActiveTemplate` (experimental))_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord/activeTemplateAttributes) | ⬜ Not yet |
 | **NamedNodeMap** | The collection of an element's attributes. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/NamedNodeMap) | 0/8 supported |
@@ -843,9 +843,9 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `ErrorEvent.colno` | Read-only property of type `unsigned long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ErrorEvent/colno) | ⬜ Not yet |
 | `ErrorEvent.error` | Read-only property of type `any`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ErrorEvent/error) | ⬜ Not yet |
 | `ErrorEvent.isTrusted` | Read-only property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ErrorEvent/isTrusted) | ⬜ Not yet |
-| **FocusEvent** | Interface. Inherits from UIEvent. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/FocusEvent) | 0/3 supported |
+| **FocusEvent** | Interface. Inherits from UIEvent. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/FocusEvent) | 1/3 supported |
 | `new FocusEvent()` | Creates a FocusEvent. `new FocusEvent(DOMString type, optional FocusEventInit eventInitDict)` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/FocusEvent/FocusEvent) | ⬜ Not yet |
-| `FocusEvent.relatedTarget` | Read-only property of type `EventTarget?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/FocusEvent/relatedTarget) | ⬜ Not yet |
+| `FocusEvent.relatedTarget` | Read-only property of type `EventTarget?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/FocusEvent/relatedTarget) | ✅ Supported |
 | `FocusEvent.isTrusted` | Read-only property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/FocusEvent/isTrusted) | ⬜ Not yet |
 | **HashChangeEvent** | Interface. Inherits from Event. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HashChangeEvent) | 0/4 supported |
 | `new HashChangeEvent()` | Creates a HashChangeEvent. `new HashChangeEvent(DOMString type, optional HashChangeEventInit eventInitDict)` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HashChangeEvent/HashChangeEvent) | ⬜ Not yet |
@@ -891,7 +891,7 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `MessageEvent.userActivation` | Read-only property of type `UserActivation?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MessageEvent/userActivation) | ⬜ Not yet |
 | `MessageEvent.isTrusted` | Read-only property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MessageEvent/isTrusted) | ⬜ Not yet |
 | `MessageEvent.initMessageEvent()` | `initMessageEvent(DOMString type, optional boolean bubbles, optional boolean cancelable, optional any data, optional USVString origin, optional DOMString lastEventId, optional EventTarget? source, optional sequence&lt;MessagePort&gt; ports) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MessageEvent/initMessageEvent) | ⬜ Not yet |
-| **MouseEvent** | Interface. Inherits from UIEvent. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent) | 14/27 supported |
+| **MouseEvent** | Interface. Inherits from UIEvent. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent) | 15/27 supported |
 | `new MouseEvent()` | Creates a MouseEvent. `new MouseEvent(DOMString type, optional MouseEventInit eventInitDict)` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/MouseEvent) | ⬜ Not yet |
 | `MouseEvent.screenX` | Read-only property of type `double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/screenX) | ✅ Supported |
 | `MouseEvent.screenY` | Read-only property of type `double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/screenY) | ✅ Supported |
@@ -903,7 +903,7 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `MouseEvent.metaKey` | Read-only property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/metaKey) | ✅ Supported |
 | `MouseEvent.button` | Read-only property of type `short`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/button) | ✅ Supported |
 | `MouseEvent.buttons` | Read-only property of type `unsigned short`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/buttons) | ✅ Supported |
-| `MouseEvent.relatedTarget` | Read-only property of type `EventTarget?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/relatedTarget) | ⬜ Not yet |
+| `MouseEvent.relatedTarget` | Read-only property of type `EventTarget?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/relatedTarget) | ✅ Supported |
 | `MouseEvent.pageX` | Read-only property of type `double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/pageX) | ✅ Supported |
 | `MouseEvent.pageY` | Read-only property of type `double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/pageY) | ✅ Supported |
 | `MouseEvent.x` | Read-only property of type `double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/x) | ⬜ Not yet |
@@ -923,20 +923,20 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `new PageTransitionEvent()` | Creates a PageTransitionEvent. `new PageTransitionEvent(DOMString type, optional PageTransitionEventInit eventInitDict)` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PageTransitionEvent/PageTransitionEvent) | ⬜ Not yet |
 | `PageTransitionEvent.persisted` | Read-only property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PageTransitionEvent/persisted) | ⬜ Not yet |
 | `PageTransitionEvent.isTrusted` | Read-only property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PageTransitionEvent/isTrusted) | ⬜ Not yet |
-| **PointerEvent** | Interface. Inherits from MouseEvent. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent) | 0/17 supported |
+| **PointerEvent** | Interface. Inherits from MouseEvent. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent) | 9/17 supported |
 | `new PointerEvent()` | Creates a PointerEvent. `new PointerEvent(DOMString type, optional PointerEventInit eventInitDict)` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/PointerEvent) | ⬜ Not yet |
-| `PointerEvent.pointerId` | Read-only property of type `long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/pointerId) | ⬜ Not yet |
-| `PointerEvent.width` | Read-only property of type `double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/width) | ⬜ Not yet |
-| `PointerEvent.height` | Read-only property of type `double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/height) | ⬜ Not yet |
-| `PointerEvent.pressure` | Read-only property of type `float`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/pressure) | ⬜ Not yet |
-| `PointerEvent.tiltX` | Read-only property of type `long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/tiltX) | ⬜ Not yet |
-| `PointerEvent.tiltY` | Read-only property of type `long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/tiltY) | ⬜ Not yet |
+| `PointerEvent.pointerId` | Read-only property of type `long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/pointerId) | ✅ Supported |
+| `PointerEvent.width` | Read-only property of type `double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/width) | ✅ Supported |
+| `PointerEvent.height` | Read-only property of type `double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/height) | ✅ Supported |
+| `PointerEvent.pressure` | Read-only property of type `float`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/pressure) | ✅ Supported |
+| `PointerEvent.tiltX` | Read-only property of type `long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/tiltX) | ✅ Supported |
+| `PointerEvent.tiltY` | Read-only property of type `long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/tiltY) | ✅ Supported |
 | `PointerEvent.azimuthAngle` | Read-only property of type `double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/azimuthAngle) | ⬜ Not yet |
 | `PointerEvent.altitudeAngle` | Read-only property of type `double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/altitudeAngle) | ⬜ Not yet |
 | `PointerEvent.tangentialPressure` | Read-only property of type `float`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/tangentialPressure) | ⬜ Not yet |
-| `PointerEvent.twist` | Read-only property of type `long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/twist) | ⬜ Not yet |
-| `PointerEvent.pointerType` | Read-only property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/pointerType) | ⬜ Not yet |
-| `PointerEvent.isPrimary` | Read-only property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/isPrimary) | ⬜ Not yet |
+| `PointerEvent.twist` | Read-only property of type `long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/twist) | ✅ Supported |
+| `PointerEvent.pointerType` | Read-only property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/pointerType) | ✅ Supported |
+| `PointerEvent.isPrimary` | Read-only property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/isPrimary) | ✅ Supported |
 | `PointerEvent.persistentDeviceId` | Read-only property of type `long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/persistentDeviceId) | ⬜ Not yet |
 | `PointerEvent.isTrusted` | Read-only property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/isTrusted) | ⬜ Not yet |
 | `PointerEvent.getCoalescedEvents()` | `getCoalescedEvents() → sequence&lt;PointerEvent&gt;` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/getCoalescedEvents) | ⬜ Not yet |
@@ -1019,12 +1019,12 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `UIEvent.pseudoTarget` | Read-only property of type `CSSPseudoElement?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/pseudoTarget) | ⬜ Not yet |
 | `UIEvent.isTrusted` | Read-only property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/isTrusted) | ⬜ Not yet |
 | `UIEvent.initUIEvent()` | `initUIEvent(DOMString type, optional boolean bubbles, optional boolean cancelable, optional Window? view, optional long detail) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/initUIEvent) | ⬜ Not yet |
-| **WheelEvent** | Interface. Inherits from MouseEvent. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent) | 0/11 supported |
+| **WheelEvent** | Interface. Inherits from MouseEvent. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent) | 4/11 supported |
 | `new WheelEvent()` | Creates a WheelEvent. `new WheelEvent(DOMString type, optional WheelEventInit eventInitDict)` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/WheelEvent) | ⬜ Not yet |
-| `WheelEvent.deltaX` | Read-only property of type `double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaX) | ⬜ Not yet |
-| `WheelEvent.deltaY` | Read-only property of type `double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaY) | ⬜ Not yet |
-| `WheelEvent.deltaZ` | Read-only property of type `double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaZ) | ⬜ Not yet |
-| `WheelEvent.deltaMode` | Read-only property of type `unsigned long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaMode) | ⬜ Not yet |
+| `WheelEvent.deltaX` | Read-only property of type `double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaX) | ✅ Supported |
+| `WheelEvent.deltaY` | Read-only property of type `double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaY) | ✅ Supported |
+| `WheelEvent.deltaZ` | Read-only property of type `double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaZ) | ✅ Supported |
+| `WheelEvent.deltaMode` | Read-only property of type `unsigned long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaMode) | ✅ Supported |
 | `WheelEvent.momentum` | Read-only property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/momentum) | ⬜ Not yet |
 | `WheelEvent.wheelDeltaX` | Read-only property of type `long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/wheelDeltaX) | ⬜ Not yet |
 | `WheelEvent.wheelDeltaY` | Read-only property of type `long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/wheelDeltaY) | ⬜ Not yet |
@@ -1036,13 +1036,13 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 
 | Feature | Description | MDN | Status |
 |---|---|---|---|
-| **HTMLElement** | Base of all HTML elements. Inherits from Element. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) | 2/51 supported |
+| **HTMLElement** | Base of all HTML elements. Inherits from Element. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) | 12/51 supported, 1 partial |
 | `new HTMLElement()` | Creates a HTMLElement. `new HTMLElement()` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/HTMLElement) | ⬜ Not yet |
 | `HTMLElement.title` | Tooltip text. `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/title) | ⬜ Not yet |
 | `HTMLElement.lang` | The element's language. `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/lang) | ⬜ Not yet |
 | `HTMLElement.translate` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/translate) | ⬜ Not yet |
 | `HTMLElement.dir` | Text direction: ltr, rtl or auto. `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dir) | ⬜ Not yet |
-| `HTMLElement.hidden` | Hides the element (the hidden attribute). `(boolean or unrestricted double or DOMString)?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/hidden) | ⬜ Not yet |
+| `HTMLElement.hidden` | Hides the element (the hidden attribute). `(boolean or unrestricted double or DOMString)?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/hidden) | 🟡 Partial: true or false; not "until-found" |
 | `HTMLElement.inert` | Makes the element and its content non-interactive. `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/inert) | ⬜ Not yet |
 | `HTMLElement.accessKey` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/accessKey) | ⬜ Not yet |
 | `HTMLElement.accessKeyLabel` | Read-only property of type `DOMString`. _(behind flag `AccessKeyLabel` (experimental))_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/accessKeyLabel) | ⬜ Not yet |
@@ -1056,29 +1056,29 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `HTMLElement.isContentEditable` | Whether the content is editable. `boolean`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/isContentEditable) | ⬜ Not yet |
 | `HTMLElement.inputMode` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/inputMode) | ⬜ Not yet |
 | `HTMLElement.virtualKeyboardPolicy` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/virtualKeyboardPolicy) | ⬜ Not yet |
-| `HTMLElement.offsetParent` | The nearest positioned ancestor. `Element?`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/offsetParent) | ⬜ Not yet |
-| `HTMLElement.offsetTop` | Distance from the offsetParent's top. `long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/offsetTop) | ⬜ Not yet |
-| `HTMLElement.offsetLeft` | Distance from the offsetParent's left. `long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/offsetLeft) | ⬜ Not yet |
-| `HTMLElement.offsetWidth` | Layout width, including borders. `long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/offsetWidth) | ⬜ Not yet |
-| `HTMLElement.offsetHeight` | Layout height, including borders. `long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/offsetHeight) | ⬜ Not yet |
+| `HTMLElement.offsetParent` | The nearest positioned ancestor. `Element?`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/offsetParent) | ✅ Supported |
+| `HTMLElement.offsetTop` | Distance from the offsetParent's top. `long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/offsetTop) | ✅ Supported |
+| `HTMLElement.offsetLeft` | Distance from the offsetParent's left. `long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/offsetLeft) | ✅ Supported |
+| `HTMLElement.offsetWidth` | Layout width, including borders. `long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/offsetWidth) | ✅ Supported |
+| `HTMLElement.offsetHeight` | Layout height, including borders. `long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/offsetHeight) | ✅ Supported |
 | `HTMLElement.popover` | Makes the element a popover. `DOMString?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/popover) | ⬜ Not yet |
 | `HTMLElement.overscrollcontainer` | Property of type `DOMString?`. _(behind flag `OverscrollAreas` (experimental))_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/overscrollcontainer) | ⬜ Not yet |
 | `HTMLElement.overscrollarea` | Property of type `DOMString?`. _(behind flag `OverscrollAreas` (experimental))_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/overscrollarea) | ⬜ Not yet |
 | `HTMLElement.unbounded` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/unbounded) | ⬜ Not yet |
 | `HTMLElement.containerTiming` | Property of type `DOMString`. _(behind flag `ContainerTiming` (experimental))_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/containerTiming) | ⬜ Not yet |
 | `HTMLElement.containerTimingIgnore` | Property of type `boolean`. _(behind flag `ContainerTiming` (experimental))_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/containerTimingIgnore) | ⬜ Not yet |
-| `HTMLElement.innerText` | The rendered text; setting it replaces the content with text. `([LegacyNullToEmptyString] DOMString or TrustedScript)`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/innerText) | ⬜ Not yet |
+| `HTMLElement.innerText` | The rendered text; setting it replaces the content with text. `([LegacyNullToEmptyString] DOMString or TrustedScript)`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/innerText) | ✅ Supported |
 | `HTMLElement.outerText` | Like innerText, but setting it replaces the element itself. `[LegacyNullToEmptyString] DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/outerText) | ⬜ Not yet |
 | `HTMLElement.writingSuggestions` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/writingSuggestions) | ⬜ Not yet |
 | `dataset` | The data-* attributes as properties (data-user-id ↔ dataset.userId). `DOMStringMap`, read-only. On HTMLElement, MathMLElement, SVGElement (from `HTMLOrSVGOrMathMLElement`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dataset) | ✅ Supported |
 | `nonce` | Property of type `DOMString`. On HTMLElement, MathMLElement, SVGElement (from `HTMLOrSVGOrMathMLElement`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/nonce) | ⬜ Not yet |
 | `autofocus` | Focuses the element when the page loads. `boolean`. On HTMLElement, MathMLElement, SVGElement (from `HTMLOrSVGOrMathMLElement`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/autofocus) | ⬜ Not yet |
-| `tabIndex` | Order in keyboard (Tab) navigation. `long`. On HTMLElement, MathMLElement, SVGElement (from `HTMLOrSVGOrMathMLElement`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/tabIndex) | ⬜ Not yet |
+| `tabIndex` | Order in keyboard (Tab) navigation. `long`. On HTMLElement, MathMLElement, SVGElement (from `HTMLOrSVGOrMathMLElement`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/tabIndex) | ✅ Supported |
 | `focusGroup` | Read-only property of type `DOMTokenList`. On HTMLElement, MathMLElement, SVGElement (from `HTMLOrSVGOrMathMLElement`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focusGroup) | ⬜ Not yet |
 | `focusGroupStart` | Property of type `boolean`. On HTMLElement, MathMLElement, SVGElement (from `HTMLOrSVGOrMathMLElement`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focusGroupStart) | ⬜ Not yet |
 | `style` | The element's inline style (the style attribute). `CSSStyleDeclaration`, read-only. On HTMLElement, MathMLElement, SVGElement (from `ElementCSSInlineStyle`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) | ✅ Supported |
 | `attributeStyleMap` | Read-only property of type `StylePropertyMap`. On HTMLElement, MathMLElement, SVGElement (from `ElementCSSInlineStyle`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/attributeStyleMap) | ⬜ Not yet |
-| `HTMLElement.click()` | Simulates a mouse click. `click() → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/click) | ⬜ Not yet |
+| `HTMLElement.click()` | Simulates a mouse click. `click() → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/click) | ✅ Supported |
 | `HTMLElement.attachInternals()` | Gives a custom element access to form and ARIA features. `attachInternals(optional AttachInternalsOptions options) → ElementInternals` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/attachInternals) | ⬜ Not yet |
 | `HTMLElement.scrollParent()` | `scrollParent() → Element?` _(behind flag `HTMLElementScrollParent` (experimental))_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/scrollParent) | ⬜ Not yet |
 | `HTMLElement.togglePopover()` | Shows or hides the popover. `togglePopover(optional (TogglePopoverOptions or boolean) options) → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/togglePopover) | ⬜ Not yet |
@@ -1086,8 +1086,8 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `HTMLElement.hidePopover()` | Hides the popover. `hidePopover() → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/hidePopover) | ⬜ Not yet |
 | `HTMLElement.showUnboundedElement()` | `showUnboundedElement(optional ShowUnboundedElementOptions options) → Promise&lt;undefined&gt;` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/showUnboundedElement) | ⬜ Not yet |
 | `HTMLElement.hideUnboundedElement()` | `hideUnboundedElement() → Promise&lt;undefined&gt;` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/hideUnboundedElement) | ⬜ Not yet |
-| `focus()` | Gives the element keyboard focus. `focus(optional FocusOptions options) → void` On HTMLElement, MathMLElement, SVGElement (from `HTMLOrSVGOrMathMLElement`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus) | ⬜ Not yet |
-| `blur()` | Removes keyboard focus. `blur() → void` On HTMLElement, MathMLElement, SVGElement (from `HTMLOrSVGOrMathMLElement`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/blur) | ⬜ Not yet |
+| `focus()` | Gives the element keyboard focus. `focus(optional FocusOptions options) → void` On HTMLElement, MathMLElement, SVGElement (from `HTMLOrSVGOrMathMLElement`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus) | ✅ Supported |
+| `blur()` | Removes keyboard focus. `blur() → void` On HTMLElement, MathMLElement, SVGElement (from `HTMLOrSVGOrMathMLElement`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/blur) | ✅ Supported |
 | **AudioTrack** | Interface. _(behind flag `AudioVideoTracks` (experimental))_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/AudioTrack) | 0/5 supported |
 | `AudioTrack.id` | Read-only property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/AudioTrack/id) | ⬜ Not yet |
 | `AudioTrack.kind` | Read-only property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/AudioTrack/kind) | ⬜ Not yet |
@@ -1273,29 +1273,29 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | **HTMLBRElement** | The `<br>` element. Inherits from HTMLElement. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLBRElement) | 0/2 supported |
 | `new HTMLBRElement()` | Creates a HTMLBRElement. `new HTMLBRElement()` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLBRElement/HTMLBRElement) | ⬜ Not yet |
 | `HTMLBRElement.clear` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLBRElement/clear) | ⬜ Not yet |
-| **HTMLButtonElement** | The `<button>` element. Inherits from HTMLElement. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement) | 0/22 supported |
+| **HTMLButtonElement** | The `<button>` element. Inherits from HTMLElement. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement) | 10/22 supported |
 | `new HTMLButtonElement()` | Creates a HTMLButtonElement. `new HTMLButtonElement()` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/HTMLButtonElement) | ⬜ Not yet |
-| `HTMLButtonElement.disabled` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/disabled) | ⬜ Not yet |
-| `HTMLButtonElement.form` | Read-only property of type `HTMLElement?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/form) | ⬜ Not yet |
+| `HTMLButtonElement.disabled` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/disabled) | ✅ Supported |
+| `HTMLButtonElement.form` | Read-only property of type `HTMLElement?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/form) | ✅ Supported |
 | `HTMLButtonElement.formAction` | Property of type `USVString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/formAction) | ⬜ Not yet |
 | `HTMLButtonElement.formEnctype` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/formEnctype) | ⬜ Not yet |
 | `HTMLButtonElement.formMethod` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/formMethod) | ⬜ Not yet |
 | `HTMLButtonElement.formNoValidate` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/formNoValidate) | ⬜ Not yet |
 | `HTMLButtonElement.formTarget` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/formTarget) | ⬜ Not yet |
-| `HTMLButtonElement.name` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/name) | ⬜ Not yet |
-| `HTMLButtonElement.type` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/type) | ⬜ Not yet |
-| `HTMLButtonElement.value` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/value) | ⬜ Not yet |
-| `HTMLButtonElement.willValidate` | Whether the control takes part in validation. `boolean`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/willValidate) | ⬜ Not yet |
+| `HTMLButtonElement.name` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/name) | ✅ Supported |
+| `HTMLButtonElement.type` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/type) | ✅ Supported |
+| `HTMLButtonElement.value` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/value) | ✅ Supported |
+| `HTMLButtonElement.willValidate` | Whether the control takes part in validation. `boolean`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/willValidate) | ✅ Supported |
 | `HTMLButtonElement.validity` | Why the value is valid or invalid. `ValidityState`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/validity) | ⬜ Not yet |
-| `HTMLButtonElement.validationMessage` | The message the browser would show. `DOMString`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/validationMessage) | ⬜ Not yet |
+| `HTMLButtonElement.validationMessage` | The message the browser would show. `DOMString`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/validationMessage) | ✅ Supported |
 | `HTMLButtonElement.labels` | Read-only property of type `NodeList`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/labels) | ⬜ Not yet |
 | `popoverTargetElement` | Property of type `Element?`. On HTMLButtonElement, HTMLInputElement (from `PopoverTargetAttributes`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/popoverTargetElement) | ⬜ Not yet |
 | `popoverTargetAction` | Property of type `DOMString`. On HTMLButtonElement, HTMLInputElement (from `PopoverTargetAttributes`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/popoverTargetAction) | ⬜ Not yet |
 | `commandForElement` | Property of type `Element?`. On HTMLButtonElement, HTMLMenuItemElement (from `CommandInvokerElement`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/commandForElement) | ⬜ Not yet |
 | `command` | Property of type `DOMString`. On HTMLButtonElement, HTMLMenuItemElement (from `CommandInvokerElement`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/command) | ⬜ Not yet |
-| `HTMLButtonElement.checkValidity()` | Whether the value is valid; fires invalid if not. `checkValidity() → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/checkValidity) | ⬜ Not yet |
-| `HTMLButtonElement.reportValidity()` | Like checkValidity, and shows the problem to the user. `reportValidity() → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/reportValidity) | ⬜ Not yet |
-| `HTMLButtonElement.setCustomValidity()` | Sets a custom error message (empty = valid). `setCustomValidity(DOMString error) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/setCustomValidity) | ⬜ Not yet |
+| `HTMLButtonElement.checkValidity()` | Whether the value is valid; fires invalid if not. `checkValidity() → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/checkValidity) | ✅ Supported |
+| `HTMLButtonElement.reportValidity()` | Like checkValidity, and shows the problem to the user. `reportValidity() → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/reportValidity) | ✅ Supported |
+| `HTMLButtonElement.setCustomValidity()` | Sets a custom error message (empty = valid). `setCustomValidity(DOMString error) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/setCustomValidity) | ✅ Supported |
 | **HTMLCameraElement** | The `<camera>` element. Inherits from HTMLElement. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCameraElement) | 0/4 supported |
 | `error` | Read-only property of type `DOMException?`. On HTMLCameraElement, HTMLMicrophoneElement, HTMLUserMediaElement (from `HTMLMediaCaptureElementBase`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCameraElement/error) | ⬜ Not yet |
 | `oncancel` | Event handler property for the `cancel` event. On HTMLCameraElement, HTMLMicrophoneElement, HTMLUserMediaElement (from `HTMLMediaCaptureElementBase`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCameraElement/cancel_event) | ⬜ Not yet |
@@ -1395,7 +1395,7 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `HTMLFontElement.size` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFontElement/size) | ⬜ Not yet |
 | **HTMLFormControlsCollection** | The elements of a form (form.elements). Inherits from HTMLCollection. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormControlsCollection) | 0/1 supported |
 | `HTMLFormControlsCollection.namedItem()` | The item with a name or id. `namedItem(DOMString name) → (RadioNodeList or Element)?` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormControlsCollection/namedItem) | ⬜ Not yet |
-| **HTMLFormElement** | The `<form>` element. Inherits from HTMLElement. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement) | 0/20 supported |
+| **HTMLFormElement** | The `<form>` element. Inherits from HTMLElement. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement) | 6/20 supported, 2 partial |
 | `new HTMLFormElement()` | Creates a HTMLFormElement. `new HTMLFormElement()` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/HTMLFormElement) | ⬜ Not yet |
 | `HTMLFormElement.acceptCharset` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/acceptCharset) | ⬜ Not yet |
 | `HTMLFormElement.action` | Property of type `USVString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/action) | ⬜ Not yet |
@@ -1403,19 +1403,19 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `HTMLFormElement.enctype` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/enctype) | ⬜ Not yet |
 | `HTMLFormElement.encoding` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/encoding) | ⬜ Not yet |
 | `HTMLFormElement.method` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/method) | ⬜ Not yet |
-| `HTMLFormElement.name` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/name) | ⬜ Not yet |
+| `HTMLFormElement.name` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/name) | 🟡 Partial: read only |
 | `HTMLFormElement.noValidate` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/noValidate) | ⬜ Not yet |
 | `HTMLFormElement.target` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/target) | ⬜ Not yet |
 | `HTMLFormElement.windowFeatures` | Property of type `DOMString`. _(behind flag `WindowOpenSplitTab` (experimental))_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/windowFeatures) | ⬜ Not yet |
 | `HTMLFormElement.rel` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/rel) | ⬜ Not yet |
 | `HTMLFormElement.relList` | Read-only property of type `DOMTokenList`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/relList) | ⬜ Not yet |
-| `HTMLFormElement.elements` | The form's controls. `HTMLFormControlsCollection`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/elements) | ⬜ Not yet |
-| `HTMLFormElement.length` | Number of items. `long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/length) | ⬜ Not yet |
-| `HTMLFormElement.submit()` | Submits the form without validation or submit event. `submit() → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit) | ⬜ Not yet |
-| `HTMLFormElement.requestSubmit()` | Submits the form like a submit button would. `requestSubmit(optional HTMLElement? submitter) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/requestSubmit) | ⬜ Not yet |
-| `HTMLFormElement.reset()` | Resets all fields. `reset() → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/reset) | ⬜ Not yet |
-| `HTMLFormElement.checkValidity()` | Whether the value is valid; fires invalid if not. `checkValidity() → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/checkValidity) | ⬜ Not yet |
-| `HTMLFormElement.reportValidity()` | Like checkValidity, and shows the problem to the user. `reportValidity() → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/reportValidity) | ⬜ Not yet |
+| `HTMLFormElement.elements` | The form's controls. `HTMLFormControlsCollection`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/elements) | 🟡 Partial: a snapshot (std::vector), not live |
+| `HTMLFormElement.length` | Number of items. `long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/length) | ✅ Supported |
+| `HTMLFormElement.submit()` | Submits the form without validation or submit event. `submit() → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit) | ✅ Supported |
+| `HTMLFormElement.requestSubmit()` | Submits the form like a submit button would. `requestSubmit(optional HTMLElement? submitter) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/requestSubmit) | ✅ Supported |
+| `HTMLFormElement.reset()` | Resets all fields. `reset() → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/reset) | ✅ Supported |
+| `HTMLFormElement.checkValidity()` | Whether the value is valid; fires invalid if not. `checkValidity() → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/checkValidity) | ✅ Supported |
+| `HTMLFormElement.reportValidity()` | Like checkValidity, and shows the problem to the user. `reportValidity() → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/reportValidity) | ✅ Supported |
 | **HTMLFrameElement** | The `<frame>` element. Inherits from HTMLElement. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFrameElement) | 0/11 supported |
 | `new HTMLFrameElement()` | Creates a HTMLFrameElement. `new HTMLFrameElement()` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFrameElement/HTMLFrameElement) | ⬜ Not yet |
 | `HTMLFrameElement.name` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFrameElement/name) | ⬜ Not yet |
@@ -1531,7 +1531,7 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `HTMLImageElement.onuareplacestart` | Event handler property for the `uareplacestart` event. _(behind flag `UAImageReplacementAPI`)_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/uareplacestart_event) | ⬜ Not yet |
 | `HTMLImageElement.onuareplaceend` | Event handler property for the `uareplaceend` event. _(behind flag `UAImageReplacementAPI`)_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/uareplaceend_event) | ⬜ Not yet |
 | `HTMLImageElement.decode()` | Waits until the image is decoded and ready. `decode() → Promise&lt;undefined&gt;` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/decode) | ⬜ Not yet |
-| **HTMLInputElement** | The `<input>` element. Inherits from HTMLElement. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement) | 0/63 supported |
+| **HTMLInputElement** | The `<input>` element. Inherits from HTMLElement. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement) | 24/63 supported, 3 partial |
 | `new HTMLInputElement()` | Creates a HTMLInputElement. `new HTMLInputElement()` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/HTMLInputElement) | ⬜ Not yet |
 | `HTMLInputElement.accept` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/accept) | ⬜ Not yet |
 | `HTMLInputElement.alpha` | Property of type `boolean`. _(behind flag `InputTypeColorEnhancements` (experimental))_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/alpha) | ⬜ Not yet |
@@ -1539,10 +1539,10 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `HTMLInputElement.colorSpace` | Property of type `DOMString`. _(behind flag `InputTypeColorEnhancements` (experimental))_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/colorSpace) | ⬜ Not yet |
 | `HTMLInputElement.autocomplete` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/autocomplete) | ⬜ Not yet |
 | `HTMLInputElement.defaultChecked` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/defaultChecked) | ⬜ Not yet |
-| `HTMLInputElement.checked` | Whether a checkbox or radio is checked. `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/checked) | ⬜ Not yet |
+| `HTMLInputElement.checked` | Whether a checkbox or radio is checked. `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/checked) | ✅ Supported |
 | `HTMLInputElement.dirName` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/dirName) | ⬜ Not yet |
-| `HTMLInputElement.disabled` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/disabled) | ⬜ Not yet |
-| `HTMLInputElement.form` | Read-only property of type `HTMLElement?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/form) | ⬜ Not yet |
+| `HTMLInputElement.disabled` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/disabled) | ✅ Supported |
+| `HTMLInputElement.form` | Read-only property of type `HTMLElement?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/form) | ✅ Supported |
 | `HTMLInputElement.files` | Files chosen in a file input. `FileList?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/files) | ⬜ Not yet |
 | `HTMLInputElement.formAction` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/formAction) | ⬜ Not yet |
 | `HTMLInputElement.formEnctype` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/formEnctype) | ⬜ Not yet |
@@ -1551,48 +1551,48 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `HTMLInputElement.formTarget` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/formTarget) | ⬜ Not yet |
 | `HTMLInputElement.height` | Property of type `unsigned long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/height) | ⬜ Not yet |
 | `HTMLInputElement.defaultIndeterminate` | Property of type `boolean`. _(behind flag `InputDefaultIndeterminateAttribute` (test))_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/defaultIndeterminate) | ⬜ Not yet |
-| `HTMLInputElement.indeterminate` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/indeterminate) | ⬜ Not yet |
+| `HTMLInputElement.indeterminate` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/indeterminate) | ✅ Supported |
 | `HTMLInputElement.list` | Read-only property of type `HTMLElement?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/list) | ⬜ Not yet |
-| `HTMLInputElement.max` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/max) | ⬜ Not yet |
+| `HTMLInputElement.max` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/max) | ✅ Supported |
 | `HTMLInputElement.maxLength` | Property of type `long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/maxLength) | ⬜ Not yet |
-| `HTMLInputElement.min` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/min) | ⬜ Not yet |
+| `HTMLInputElement.min` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/min) | ✅ Supported |
 | `HTMLInputElement.minLength` | Property of type `long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/minLength) | ⬜ Not yet |
 | `HTMLInputElement.multiple` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/multiple) | ⬜ Not yet |
-| `HTMLInputElement.name` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/name) | ⬜ Not yet |
+| `HTMLInputElement.name` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/name) | ✅ Supported |
 | `HTMLInputElement.pattern` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/pattern) | ⬜ Not yet |
-| `HTMLInputElement.placeholder` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/placeholder) | ⬜ Not yet |
-| `HTMLInputElement.readOnly` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/readOnly) | ⬜ Not yet |
-| `HTMLInputElement.required` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/required) | ⬜ Not yet |
+| `HTMLInputElement.placeholder` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/placeholder) | ✅ Supported |
+| `HTMLInputElement.readOnly` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/readOnly) | ✅ Supported |
+| `HTMLInputElement.required` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/required) | ✅ Supported |
 | `HTMLInputElement.size` | Property of type `unsigned long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/size) | ⬜ Not yet |
 | `HTMLInputElement.src` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/src) | ⬜ Not yet |
-| `HTMLInputElement.step` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/step) | ⬜ Not yet |
+| `HTMLInputElement.step` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/step) | ✅ Supported |
 | `HTMLInputElement.switch` | Property of type `boolean`. _(behind flag `HTMLSwitchAttribute` (experimental))_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/switch) | ⬜ Not yet |
-| `HTMLInputElement.type` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/type) | ⬜ Not yet |
-| `HTMLInputElement.defaultValue` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/defaultValue) | ⬜ Not yet |
-| `HTMLInputElement.value` | The current value. `[LegacyNullToEmptyString] DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/value) | ⬜ Not yet |
+| `HTMLInputElement.type` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/type) | ✅ Supported |
+| `HTMLInputElement.defaultValue` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/defaultValue) | ✅ Supported |
+| `HTMLInputElement.value` | The current value. `[LegacyNullToEmptyString] DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/value) | ✅ Supported |
 | `HTMLInputElement.valueAsDate` | The value as a date. `object?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/valueAsDate) | ⬜ Not yet |
-| `HTMLInputElement.valueAsNumber` | The value as a number. `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/valueAsNumber) | ⬜ Not yet |
+| `HTMLInputElement.valueAsNumber` | The value as a number. `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/valueAsNumber) | ✅ Supported |
 | `HTMLInputElement.width` | Property of type `unsigned long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/width) | ⬜ Not yet |
-| `HTMLInputElement.willValidate` | Whether the control takes part in validation. `boolean`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/willValidate) | ⬜ Not yet |
+| `HTMLInputElement.willValidate` | Whether the control takes part in validation. `boolean`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/willValidate) | ✅ Supported |
 | `HTMLInputElement.validity` | Why the value is valid or invalid. `ValidityState`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/validity) | ⬜ Not yet |
-| `HTMLInputElement.validationMessage` | The message the browser would show. `DOMString`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/validationMessage) | ⬜ Not yet |
+| `HTMLInputElement.validationMessage` | The message the browser would show. `DOMString`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/validationMessage) | ✅ Supported |
 | `HTMLInputElement.labels` | Read-only property of type `NodeList`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/labels) | ⬜ Not yet |
-| `HTMLInputElement.selectionStart` | Property of type `unsigned long?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/selectionStart) | ⬜ Not yet |
-| `HTMLInputElement.selectionEnd` | Property of type `unsigned long?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/selectionEnd) | ⬜ Not yet |
+| `HTMLInputElement.selectionStart` | Property of type `unsigned long?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/selectionStart) | 🟡 Partial: read only; use setSelectionRange |
+| `HTMLInputElement.selectionEnd` | Property of type `unsigned long?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/selectionEnd) | 🟡 Partial: read only; use setSelectionRange |
 | `HTMLInputElement.selectionDirection` | Property of type `DOMString?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/selectionDirection) | ⬜ Not yet |
 | `HTMLInputElement.align` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/align) | ⬜ Not yet |
 | `HTMLInputElement.useMap` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/useMap) | ⬜ Not yet |
 | `HTMLInputElement.capture` | Property of type `DOMString`. _(behind flag `MediaCapture`)_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/capture) | ⬜ Not yet |
 | `HTMLInputElement.webkitdirectory` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/webkitdirectory) | ⬜ Not yet |
 | `HTMLInputElement.incremental` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/incremental) | ⬜ Not yet |
-| `HTMLInputElement.stepUp()` | `stepUp(optional long n) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/stepUp) | ⬜ Not yet |
-| `HTMLInputElement.stepDown()` | `stepDown(optional long n) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/stepDown) | ⬜ Not yet |
-| `HTMLInputElement.checkValidity()` | Whether the value is valid; fires invalid if not. `checkValidity() → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/checkValidity) | ⬜ Not yet |
-| `HTMLInputElement.reportValidity()` | Like checkValidity, and shows the problem to the user. `reportValidity() → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/reportValidity) | ⬜ Not yet |
-| `HTMLInputElement.setCustomValidity()` | Sets a custom error message (empty = valid). `setCustomValidity(DOMString error) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/setCustomValidity) | ⬜ Not yet |
-| `HTMLInputElement.select()` | Selects all text in the field. `select() → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/select) | ⬜ Not yet |
-| `HTMLInputElement.setRangeText()` | `setRangeText(DOMString replacement) → void`; `setRangeText(DOMString replacement, unsigned long start, unsigned long end, optional SelectionMode selectionMode) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/setRangeText) | ⬜ Not yet |
-| `HTMLInputElement.setSelectionRange()` | Selects part of the text. `setSelectionRange(unsigned long start, unsigned long end, optional DOMString direction) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/setSelectionRange) | ⬜ Not yet |
+| `HTMLInputElement.stepUp()` | `stepUp(optional long n) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/stepUp) | ✅ Supported |
+| `HTMLInputElement.stepDown()` | `stepDown(optional long n) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/stepDown) | ✅ Supported |
+| `HTMLInputElement.checkValidity()` | Whether the value is valid; fires invalid if not. `checkValidity() → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/checkValidity) | ✅ Supported |
+| `HTMLInputElement.reportValidity()` | Like checkValidity, and shows the problem to the user. `reportValidity() → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/reportValidity) | ✅ Supported |
+| `HTMLInputElement.setCustomValidity()` | Sets a custom error message (empty = valid). `setCustomValidity(DOMString error) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/setCustomValidity) | ✅ Supported |
+| `HTMLInputElement.select()` | Selects all text in the field. `select() → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/select) | ✅ Supported |
+| `HTMLInputElement.setRangeText()` | `setRangeText(DOMString replacement) → void`; `setRangeText(DOMString replacement, unsigned long start, unsigned long end, optional SelectionMode selectionMode) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/setRangeText) | 🟡 Partial: replaces the selection; no range arguments |
+| `HTMLInputElement.setSelectionRange()` | Selects part of the text. `setSelectionRange(unsigned long start, unsigned long end, optional DOMString direction) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/setSelectionRange) | ✅ Supported |
 | `HTMLInputElement.showPicker()` | Opens the browser's picker, e.g. a date picker. `showPicker() → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/showPicker) | ⬜ Not yet |
 | `createValueRange()` | `createValueRange(unsigned long start, unsigned long end) → OpaqueRange` On HTMLInputElement, HTMLTextAreaElement (from `OpaqueRangeCreation`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/createValueRange) | ⬜ Not yet |
 | **HTMLInstallElement** | The `<install>` element. Inherits from HTMLElement. _(behind flag `InstallElement`)_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInstallElement) | 0/6 supported |
@@ -1776,16 +1776,16 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `new HTMLOptGroupElement()` | Creates a HTMLOptGroupElement. `new HTMLOptGroupElement()` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLOptGroupElement/HTMLOptGroupElement) | ⬜ Not yet |
 | `HTMLOptGroupElement.disabled` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLOptGroupElement/disabled) | ⬜ Not yet |
 | `HTMLOptGroupElement.label` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLOptGroupElement/label) | ⬜ Not yet |
-| **HTMLOptionElement** | The `<option>` element. Inherits from HTMLElement. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLOptionElement) | 0/9 supported |
+| **HTMLOptionElement** | The `<option>` element. Inherits from HTMLElement. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLOptionElement) | 5/9 supported, 1 partial |
 | `new HTMLOptionElement()` | Creates a HTMLOptionElement. `new HTMLOptionElement()` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLOptionElement/HTMLOptionElement) | ⬜ Not yet |
-| `HTMLOptionElement.disabled` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLOptionElement/disabled) | ⬜ Not yet |
+| `HTMLOptionElement.disabled` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLOptionElement/disabled) | ✅ Supported |
 | `HTMLOptionElement.form` | Read-only property of type `HTMLElement?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLOptionElement/form) | ⬜ Not yet |
-| `HTMLOptionElement.label` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLOptionElement/label) | ⬜ Not yet |
+| `HTMLOptionElement.label` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLOptionElement/label) | 🟡 Partial: read only |
 | `HTMLOptionElement.defaultSelected` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLOptionElement/defaultSelected) | ⬜ Not yet |
-| `HTMLOptionElement.selected` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLOptionElement/selected) | ⬜ Not yet |
-| `HTMLOptionElement.value` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLOptionElement/value) | ⬜ Not yet |
-| `HTMLOptionElement.text` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLOptionElement/text) | ⬜ Not yet |
-| `HTMLOptionElement.index` | Read-only property of type `long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLOptionElement/index) | ⬜ Not yet |
+| `HTMLOptionElement.selected` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLOptionElement/selected) | ✅ Supported |
+| `HTMLOptionElement.value` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLOptionElement/value) | ✅ Supported |
+| `HTMLOptionElement.text` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLOptionElement/text) | ✅ Supported |
+| `HTMLOptionElement.index` | Read-only property of type `long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLOptionElement/index) | ✅ Supported |
 | **HTMLOptionsCollection** | The options of a `<select>`. Inherits from HTMLCollection. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLOptionsCollection) | 0/4 supported |
 | `HTMLOptionsCollection.length` | Number of items. `unsigned long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLOptionsCollection/length) | ⬜ Not yet |
 | `HTMLOptionsCollection.selectedIndex` | Property of type `long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLOptionsCollection/selectedIndex) | ⬜ Not yet |
@@ -1866,33 +1866,33 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `HTMLScriptElement.supports()` | Static. `supports(DOMString type) → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLScriptElement/supports_static) | ⬜ Not yet |
 | **HTMLSelectedContentElement** | The `<selectedcontent>` element. Inherits from HTMLElement. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectedContentElement) | 0/1 supported |
 | `new HTMLSelectedContentElement()` | Creates a HTMLSelectedContentElement. `new HTMLSelectedContentElement()` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectedContentElement/HTMLSelectedContentElement) | ⬜ Not yet |
-| **HTMLSelectElement** | The `<select>` element. Inherits from HTMLElement. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement) | 0/27 supported |
+| **HTMLSelectElement** | The `<select>` element. Inherits from HTMLElement. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement) | 13/27 supported, 3 partial |
 | `new HTMLSelectElement()` | Creates a HTMLSelectElement. `new HTMLSelectElement()` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/HTMLSelectElement) | ⬜ Not yet |
 | `HTMLSelectElement.autocomplete` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/autocomplete) | ⬜ Not yet |
-| `HTMLSelectElement.disabled` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/disabled) | ⬜ Not yet |
-| `HTMLSelectElement.form` | Read-only property of type `HTMLElement?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/form) | ⬜ Not yet |
-| `HTMLSelectElement.multiple` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/multiple) | ⬜ Not yet |
-| `HTMLSelectElement.name` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/name) | ⬜ Not yet |
-| `HTMLSelectElement.required` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/required) | ⬜ Not yet |
+| `HTMLSelectElement.disabled` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/disabled) | ✅ Supported |
+| `HTMLSelectElement.form` | Read-only property of type `HTMLElement?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/form) | ✅ Supported |
+| `HTMLSelectElement.multiple` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/multiple) | ✅ Supported |
+| `HTMLSelectElement.name` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/name) | ✅ Supported |
+| `HTMLSelectElement.required` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/required) | ✅ Supported |
 | `HTMLSelectElement.size` | Property of type `unsigned long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/size) | ⬜ Not yet |
-| `HTMLSelectElement.type` | Read-only property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/type) | ⬜ Not yet |
-| `HTMLSelectElement.options` | The options. `HTMLOptionsCollection`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/options) | ⬜ Not yet |
-| `HTMLSelectElement.length` | Number of items. `unsigned long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/length) | ⬜ Not yet |
-| `HTMLSelectElement.selectedOptions` | Read-only property of type `HTMLCollection`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/selectedOptions) | ⬜ Not yet |
-| `HTMLSelectElement.selectedIndex` | Index of the selected option. `long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/selectedIndex) | ⬜ Not yet |
-| `HTMLSelectElement.value` | The value of the selected option. `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/value) | ⬜ Not yet |
-| `HTMLSelectElement.willValidate` | Whether the control takes part in validation. `boolean`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/willValidate) | ⬜ Not yet |
+| `HTMLSelectElement.type` | Read-only property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/type) | ✅ Supported |
+| `HTMLSelectElement.options` | The options. `HTMLOptionsCollection`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/options) | 🟡 Partial: a snapshot (std::vector), not live |
+| `HTMLSelectElement.length` | Number of items. `unsigned long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/length) | 🟡 Partial: read only |
+| `HTMLSelectElement.selectedOptions` | Read-only property of type `HTMLCollection`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/selectedOptions) | 🟡 Partial: a snapshot (std::vector), not live |
+| `HTMLSelectElement.selectedIndex` | Index of the selected option. `long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/selectedIndex) | ✅ Supported |
+| `HTMLSelectElement.value` | The value of the selected option. `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/value) | ✅ Supported |
+| `HTMLSelectElement.willValidate` | Whether the control takes part in validation. `boolean`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/willValidate) | ✅ Supported |
 | `HTMLSelectElement.validity` | Why the value is valid or invalid. `ValidityState`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/validity) | ⬜ Not yet |
-| `HTMLSelectElement.validationMessage` | The message the browser would show. `DOMString`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/validationMessage) | ⬜ Not yet |
+| `HTMLSelectElement.validationMessage` | The message the browser would show. `DOMString`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/validationMessage) | ✅ Supported |
 | `HTMLSelectElement.labels` | Read-only property of type `NodeList`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/labels) | ⬜ Not yet |
 | `HTMLSelectElement.selectedContentElement` | Property of type `HTMLSelectedContentElement?`. _(behind flag `SelectedcontentelementAttribute` (experimental))_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/selectedContentElement) | ⬜ Not yet |
 | `HTMLSelectElement.item()` | The item at an index. `item(unsigned long index) → Element?` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/item) | ⬜ Not yet |
 | `HTMLSelectElement.namedItem()` | The item with a name or id. `namedItem(DOMString name) → HTMLOptionElement?` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/namedItem) | ⬜ Not yet |
 | `HTMLSelectElement.add()` | `add((HTMLOptionElement or HTMLOptGroupElement) element, optional (HTMLElement or long)? before) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/add) | ⬜ Not yet |
 | `HTMLSelectElement.remove()` | Removes this node from its parent. `remove() → void`; `remove(long index) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/remove) | ⬜ Not yet |
-| `HTMLSelectElement.checkValidity()` | Whether the value is valid; fires invalid if not. `checkValidity() → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/checkValidity) | ⬜ Not yet |
-| `HTMLSelectElement.reportValidity()` | Like checkValidity, and shows the problem to the user. `reportValidity() → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/reportValidity) | ⬜ Not yet |
-| `HTMLSelectElement.setCustomValidity()` | Sets a custom error message (empty = valid). `setCustomValidity(DOMString error) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/setCustomValidity) | ⬜ Not yet |
+| `HTMLSelectElement.checkValidity()` | Whether the value is valid; fires invalid if not. `checkValidity() → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/checkValidity) | ✅ Supported |
+| `HTMLSelectElement.reportValidity()` | Like checkValidity, and shows the problem to the user. `reportValidity() → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/reportValidity) | ✅ Supported |
+| `HTMLSelectElement.setCustomValidity()` | Sets a custom error message (empty = valid). `setCustomValidity(DOMString error) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/setCustomValidity) | ✅ Supported |
 | `HTMLSelectElement.showPicker()` | `showPicker() → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/showPicker) | ⬜ Not yet |
 | **HTMLSlotElement** | The `<slot>` element. Inherits from HTMLElement. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSlotElement) | 0/5 supported |
 | `new HTMLSlotElement()` | Creates a HTMLSlotElement. `new HTMLSlotElement()` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLSlotElement/HTMLSlotElement) | ⬜ Not yet |
@@ -2023,38 +2023,38 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `HTMLTemplateElement.crossOrigin` | Property of type `DOMString?`. _(behind flag `DeclarativeFragment` (experimental))_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTemplateElement/crossOrigin) | ⬜ Not yet |
 | `HTMLTemplateElement.referrerPolicy` | Property of type `DOMString?`. _(behind flag `DeclarativeFragment` (experimental))_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTemplateElement/referrerPolicy) | ⬜ Not yet |
 | `HTMLTemplateElement.integrity` | Property of type `DOMString`. _(behind flag `DeclarativeFragment` (experimental))_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTemplateElement/integrity) | ⬜ Not yet |
-| **HTMLTextAreaElement** | The `<textarea>` element. Inherits from HTMLElement. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement) | 0/31 supported |
+| **HTMLTextAreaElement** | The `<textarea>` element. Inherits from HTMLElement. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement) | 17/31 supported, 3 partial |
 | `new HTMLTextAreaElement()` | Creates a HTMLTextAreaElement. `new HTMLTextAreaElement()` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/HTMLTextAreaElement) | ⬜ Not yet |
 | `HTMLTextAreaElement.autocomplete` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/autocomplete) | ⬜ Not yet |
 | `HTMLTextAreaElement.cols` | Property of type `unsigned long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/cols) | ⬜ Not yet |
 | `HTMLTextAreaElement.dirName` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/dirName) | ⬜ Not yet |
-| `HTMLTextAreaElement.disabled` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/disabled) | ⬜ Not yet |
-| `HTMLTextAreaElement.form` | Read-only property of type `HTMLElement?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/form) | ⬜ Not yet |
+| `HTMLTextAreaElement.disabled` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/disabled) | ✅ Supported |
+| `HTMLTextAreaElement.form` | Read-only property of type `HTMLElement?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/form) | ✅ Supported |
 | `HTMLTextAreaElement.maxLength` | Property of type `long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/maxLength) | ⬜ Not yet |
 | `HTMLTextAreaElement.minLength` | Property of type `long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/minLength) | ⬜ Not yet |
-| `HTMLTextAreaElement.name` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/name) | ⬜ Not yet |
-| `HTMLTextAreaElement.placeholder` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/placeholder) | ⬜ Not yet |
-| `HTMLTextAreaElement.readOnly` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/readOnly) | ⬜ Not yet |
-| `HTMLTextAreaElement.required` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/required) | ⬜ Not yet |
+| `HTMLTextAreaElement.name` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/name) | ✅ Supported |
+| `HTMLTextAreaElement.placeholder` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/placeholder) | ✅ Supported |
+| `HTMLTextAreaElement.readOnly` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/readOnly) | ✅ Supported |
+| `HTMLTextAreaElement.required` | Property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/required) | ✅ Supported |
 | `HTMLTextAreaElement.rows` | Property of type `unsigned long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/rows) | ⬜ Not yet |
 | `HTMLTextAreaElement.wrap` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/wrap) | ⬜ Not yet |
-| `HTMLTextAreaElement.type` | Read-only property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/type) | ⬜ Not yet |
-| `HTMLTextAreaElement.defaultValue` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/defaultValue) | ⬜ Not yet |
-| `HTMLTextAreaElement.value` | The current text. `[LegacyNullToEmptyString] DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/value) | ⬜ Not yet |
-| `HTMLTextAreaElement.textLength` | Read-only property of type `unsigned long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/textLength) | ⬜ Not yet |
-| `HTMLTextAreaElement.willValidate` | Whether the control takes part in validation. `boolean`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/willValidate) | ⬜ Not yet |
+| `HTMLTextAreaElement.type` | Read-only property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/type) | ✅ Supported |
+| `HTMLTextAreaElement.defaultValue` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/defaultValue) | ✅ Supported |
+| `HTMLTextAreaElement.value` | The current text. `[LegacyNullToEmptyString] DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/value) | ✅ Supported |
+| `HTMLTextAreaElement.textLength` | Read-only property of type `unsigned long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/textLength) | ✅ Supported |
+| `HTMLTextAreaElement.willValidate` | Whether the control takes part in validation. `boolean`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/willValidate) | ✅ Supported |
 | `HTMLTextAreaElement.validity` | Why the value is valid or invalid. `ValidityState`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/validity) | ⬜ Not yet |
-| `HTMLTextAreaElement.validationMessage` | The message the browser would show. `DOMString`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/validationMessage) | ⬜ Not yet |
+| `HTMLTextAreaElement.validationMessage` | The message the browser would show. `DOMString`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/validationMessage) | ✅ Supported |
 | `HTMLTextAreaElement.labels` | Read-only property of type `NodeList`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/labels) | ⬜ Not yet |
-| `HTMLTextAreaElement.selectionStart` | Property of type `unsigned long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/selectionStart) | ⬜ Not yet |
-| `HTMLTextAreaElement.selectionEnd` | Property of type `unsigned long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/selectionEnd) | ⬜ Not yet |
+| `HTMLTextAreaElement.selectionStart` | Property of type `unsigned long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/selectionStart) | 🟡 Partial: read only; use setSelectionRange |
+| `HTMLTextAreaElement.selectionEnd` | Property of type `unsigned long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/selectionEnd) | 🟡 Partial: read only; use setSelectionRange |
 | `HTMLTextAreaElement.selectionDirection` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/selectionDirection) | ⬜ Not yet |
-| `HTMLTextAreaElement.checkValidity()` | Whether the value is valid; fires invalid if not. `checkValidity() → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/checkValidity) | ⬜ Not yet |
-| `HTMLTextAreaElement.reportValidity()` | Like checkValidity, and shows the problem to the user. `reportValidity() → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/reportValidity) | ⬜ Not yet |
-| `HTMLTextAreaElement.setCustomValidity()` | Sets a custom error message (empty = valid). `setCustomValidity(DOMString error) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/setCustomValidity) | ⬜ Not yet |
-| `HTMLTextAreaElement.select()` | `select() → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/select) | ⬜ Not yet |
-| `HTMLTextAreaElement.setRangeText()` | `setRangeText(DOMString replacement) → void`; `setRangeText(DOMString replacement, unsigned long start, unsigned long end, optional SelectionMode selectionMode) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/setRangeText) | ⬜ Not yet |
-| `HTMLTextAreaElement.setSelectionRange()` | `setSelectionRange(unsigned long start, unsigned long end, optional DOMString direction) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/setSelectionRange) | ⬜ Not yet |
+| `HTMLTextAreaElement.checkValidity()` | Whether the value is valid; fires invalid if not. `checkValidity() → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/checkValidity) | ✅ Supported |
+| `HTMLTextAreaElement.reportValidity()` | Like checkValidity, and shows the problem to the user. `reportValidity() → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/reportValidity) | ✅ Supported |
+| `HTMLTextAreaElement.setCustomValidity()` | Sets a custom error message (empty = valid). `setCustomValidity(DOMString error) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/setCustomValidity) | ✅ Supported |
+| `HTMLTextAreaElement.select()` | `select() → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/select) | ✅ Supported |
+| `HTMLTextAreaElement.setRangeText()` | `setRangeText(DOMString replacement) → void`; `setRangeText(DOMString replacement, unsigned long start, unsigned long end, optional SelectionMode selectionMode) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/setRangeText) | 🟡 Partial: replaces the selection; no range arguments |
+| `HTMLTextAreaElement.setSelectionRange()` | `setSelectionRange(unsigned long start, unsigned long end, optional DOMString direction) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/setSelectionRange) | ✅ Supported |
 | **HTMLTimeElement** | The `<time>` element. Inherits from HTMLElement. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTimeElement) | 0/2 supported |
 | `new HTMLTimeElement()` | Creates a HTMLTimeElement. `new HTMLTimeElement()` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTimeElement/HTMLTimeElement) | ⬜ Not yet |
 | `HTMLTimeElement.dateTime` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTimeElement/dateTime) | ⬜ Not yet |
@@ -2124,9 +2124,9 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `ShapedText.actualBoundingBox()` | `actualBoundingBox([EnforceRange] unsigned long start, [EnforceRange] unsigned long end) → DOMRectReadOnly` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ShapedText/actualBoundingBox) | ⬜ Not yet |
 | `ShapedText.advanceToPosition()` | `advanceToPosition(double advance) → unsigned long` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ShapedText/advanceToPosition) | ⬜ Not yet |
 | `ShapedText.positionToAdvance()` | `positionToAdvance([EnforceRange] unsigned long position) → double` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ShapedText/positionToAdvance) | ⬜ Not yet |
-| **SubmitEvent** | Interface. Inherits from Event. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/SubmitEvent) | 0/5 supported |
+| **SubmitEvent** | Interface. Inherits from Event. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/SubmitEvent) | 1/5 supported |
 | `new SubmitEvent()` | Creates a SubmitEvent. `new SubmitEvent(DOMString type, optional SubmitEventInit eventInitDict)` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/SubmitEvent/SubmitEvent) | ⬜ Not yet |
-| `SubmitEvent.submitter` | Read-only property of type `HTMLElement?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/SubmitEvent/submitter) | ⬜ Not yet |
+| `SubmitEvent.submitter` | Read-only property of type `HTMLElement?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/SubmitEvent/submitter) | ✅ Supported |
 | `SubmitEvent.agentInvoked` | Read-only property of type `boolean`. _(behind flag `DeclarativeWebMCP` (experimental))_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/SubmitEvent/agentInvoked) | ⬜ Not yet |
 | `SubmitEvent.isTrusted` | Read-only property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/SubmitEvent/isTrusted) | ⬜ Not yet |
 | `SubmitEvent.respondWith()` | `respondWith(Promise&lt;any&gt; agentResponse) → void` _(behind flag `DeclarativeWebMCP` (experimental))_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/SubmitEvent/respondWith) | ⬜ Not yet |
@@ -2243,14 +2243,14 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 
 | Feature | Description | MDN | Status |
 |---|---|---|---|
-| **CSSStyleDeclaration** | A set of CSS properties: an element's inline style, a rule's style, or a computed style. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration) | 3/9 supported |
-| `CSSStyleDeclaration.cssText` | All declarations as text. `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration/cssText) | ⬜ Not yet |
-| `CSSStyleDeclaration.length` | Number of items. `unsigned long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration/length) | ⬜ Not yet |
+| **CSSStyleDeclaration** | A set of CSS properties: an element's inline style, a rule's style, or a computed style. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration) | 7/9 supported |
+| `CSSStyleDeclaration.cssText` | All declarations as text. `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration/cssText) | ✅ Supported |
+| `CSSStyleDeclaration.length` | Number of items. `unsigned long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration/length) | ✅ Supported |
 | `CSSStyleDeclaration.parentRule` | Read-only property of type `CSSRule?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration/parentRule) | ⬜ Not yet |
 | `CSSStyleDeclaration.cssFloat` | Property of type `[LegacyNullToEmptyString] DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration/cssFloat) | ⬜ Not yet |
-| `CSSStyleDeclaration.item()` | The item at an index. `item(unsigned long index) → DOMString` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration/item) | ⬜ Not yet |
+| `CSSStyleDeclaration.item()` | The item at an index. `item(unsigned long index) → DOMString` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration/item) | ✅ Supported |
 | `CSSStyleDeclaration.getPropertyValue()` | The value of a CSS property. `getPropertyValue(DOMString property) → DOMString` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration/getPropertyValue) | ✅ Supported |
-| `CSSStyleDeclaration.getPropertyPriority()` | "important" if the property is !important. `getPropertyPriority(DOMString property) → DOMString` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration/getPropertyPriority) | ⬜ Not yet |
+| `CSSStyleDeclaration.getPropertyPriority()` | "important" if the property is !important. `getPropertyPriority(DOMString property) → DOMString` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration/getPropertyPriority) | ✅ Supported |
 | `CSSStyleDeclaration.setProperty()` | Sets a CSS property, optionally !important. `setProperty(DOMString property, [LegacyNullToEmptyString] DOMString value, optional [LegacyNullToEmptyString] DOMString priority) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration/setProperty) | ✅ Supported |
 | `CSSStyleDeclaration.removeProperty()` | Removes a CSS property. `removeProperty(DOMString property) → DOMString` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration/removeProperty) | ✅ Supported |
 | **CaretPosition** | Interface. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CaretPosition) | 0/3 supported |
@@ -2702,16 +2702,16 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `MediaList.item()` | The item at an index. `item(unsigned long index) → DOMString?` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaList/item) | ⬜ Not yet |
 | `MediaList.appendMedium()` | `appendMedium(DOMString medium) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaList/appendMedium) | ⬜ Not yet |
 | `MediaList.deleteMedium()` | `deleteMedium(DOMString medium) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaList/deleteMedium) | ⬜ Not yet |
-| **MediaQueryList** | A media query and whether it matches (matchMedia). Inherits from EventTarget. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList) | 0/5 supported |
-| `MediaQueryList.media` | Read-only property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/media) | ⬜ Not yet |
-| `MediaQueryList.matches` | Read-only property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/matches) | ⬜ Not yet |
+| **MediaQueryList** | A media query and whether it matches (matchMedia). Inherits from EventTarget. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList) | 2/5 supported |
+| `MediaQueryList.media` | Read-only property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/media) | ✅ Supported |
+| `MediaQueryList.matches` | Read-only property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/matches) | ✅ Supported |
 | `MediaQueryList.onchange` | Event handler property for the `change` event. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/change_event) | ⬜ Not yet |
 | `MediaQueryList.addListener()` | `addListener(EventListener? listener) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/addListener) | ⬜ Not yet |
 | `MediaQueryList.removeListener()` | `removeListener(EventListener? listener) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/removeListener) | ⬜ Not yet |
-| **MediaQueryListEvent** | Interface. Inherits from Event. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryListEvent) | 0/4 supported |
+| **MediaQueryListEvent** | Interface. Inherits from Event. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryListEvent) | 2/4 supported |
 | `new MediaQueryListEvent()` | Creates a MediaQueryListEvent. `new MediaQueryListEvent(DOMString type, optional MediaQueryListEventInit eventInitDict)` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryListEvent/MediaQueryListEvent) | ⬜ Not yet |
-| `MediaQueryListEvent.media` | Read-only property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryListEvent/media) | ⬜ Not yet |
-| `MediaQueryListEvent.matches` | Read-only property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryListEvent/matches) | ⬜ Not yet |
+| `MediaQueryListEvent.media` | Read-only property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryListEvent/media) | ✅ Supported |
+| `MediaQueryListEvent.matches` | Read-only property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryListEvent/matches) | ✅ Supported |
 | `MediaQueryListEvent.isTrusted` | Read-only property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryListEvent/isTrusted) | ⬜ Not yet |
 | **StylePropertyMap** | Typed OM: an element's styles as typed values. Inherits from StylePropertyMapReadOnly. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/StylePropertyMap) | 0/4 supported |
 | `StylePropertyMap.set()` | `set(CSSOMString property, (CSSStyleValue or DOMString)... values) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/StylePropertyMap/set) | ⬜ Not yet |
@@ -3379,26 +3379,26 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `DOMQuad.fromQuad()` | Static. `fromQuad(optional DOMQuadInit other) → DOMQuad` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMQuad/fromQuad_static) | ⬜ Not yet |
 | `DOMQuad.getBounds()` | `getBounds() → DOMRect` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMQuad/getBounds) | ⬜ Not yet |
 | `DOMQuad.toJSON()` | `toJSON() → object` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMQuad/toJSON) | ⬜ Not yet |
-| **DOMRect** | A rectangle: x, y, width, height. Inherits from DOMRectReadOnly. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRect) | 0/6 supported |
-| `new DOMRect()` | Creates a DOMRect. `new DOMRect(optional unrestricted double x, optional unrestricted double y, optional unrestricted double width, optional unrestricted double height)` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRect/DOMRect) | ⬜ Not yet |
-| `DOMRect.x` | Property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRect/x) | ⬜ Not yet |
-| `DOMRect.y` | Property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRect/y) | ⬜ Not yet |
-| `DOMRect.width` | Property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRect/width) | ⬜ Not yet |
-| `DOMRect.height` | Property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRect/height) | ⬜ Not yet |
+| **DOMRect** | A rectangle: x, y, width, height. Inherits from DOMRectReadOnly. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRect) | 1/6 supported, 4 partial |
+| `new DOMRect()` | Creates a DOMRect. `new DOMRect(optional unrestricted double x, optional unrestricted double y, optional unrestricted double width, optional unrestricted double height)` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRect/DOMRect) | ✅ Supported |
+| `DOMRect.x` | Property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRect/x) | 🟡 Partial: read only |
+| `DOMRect.y` | Property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRect/y) | 🟡 Partial: read only |
+| `DOMRect.width` | Property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRect/width) | 🟡 Partial: read only |
+| `DOMRect.height` | Property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRect/height) | 🟡 Partial: read only |
 | `DOMRect.fromRect()` | Static. `fromRect(optional DOMRectInit other) → DOMRect` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRect/fromRect_static) | ⬜ Not yet |
 | **DOMRectList** | Interface. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRectList) | 0/2 supported |
 | `DOMRectList.length` | Number of items. `unsigned long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRectList/length) | ⬜ Not yet |
 | `DOMRectList.item()` | The item at an index. `item(unsigned long index) → DOMRect?` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRectList/item) | ⬜ Not yet |
-| **DOMRectReadOnly** | A read-only rectangle. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly) | 0/11 supported |
+| **DOMRectReadOnly** | A read-only rectangle. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly) | 8/11 supported |
 | `new DOMRectReadOnly()` | Creates a DOMRectReadOnly. `new DOMRectReadOnly(optional unrestricted double x, optional unrestricted double y, optional unrestricted double width, optional unrestricted double height)` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly/DOMRectReadOnly) | ⬜ Not yet |
-| `DOMRectReadOnly.x` | Read-only property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly/x) | ⬜ Not yet |
-| `DOMRectReadOnly.y` | Read-only property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly/y) | ⬜ Not yet |
-| `DOMRectReadOnly.width` | Read-only property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly/width) | ⬜ Not yet |
-| `DOMRectReadOnly.height` | Read-only property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly/height) | ⬜ Not yet |
-| `DOMRectReadOnly.top` | Read-only property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly/top) | ⬜ Not yet |
-| `DOMRectReadOnly.right` | Read-only property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly/right) | ⬜ Not yet |
-| `DOMRectReadOnly.bottom` | Read-only property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly/bottom) | ⬜ Not yet |
-| `DOMRectReadOnly.left` | Read-only property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly/left) | ⬜ Not yet |
+| `DOMRectReadOnly.x` | Read-only property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly/x) | ✅ Supported |
+| `DOMRectReadOnly.y` | Read-only property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly/y) | ✅ Supported |
+| `DOMRectReadOnly.width` | Read-only property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly/width) | ✅ Supported |
+| `DOMRectReadOnly.height` | Read-only property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly/height) | ✅ Supported |
+| `DOMRectReadOnly.top` | Read-only property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly/top) | ✅ Supported |
+| `DOMRectReadOnly.right` | Read-only property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly/right) | ✅ Supported |
+| `DOMRectReadOnly.bottom` | Read-only property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly/bottom) | ✅ Supported |
+| `DOMRectReadOnly.left` | Read-only property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly/left) | ✅ Supported |
 | `DOMRectReadOnly.fromRect()` | Static. `fromRect(optional DOMRectInit other) → DOMRectReadOnly` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly/fromRect_static) | ⬜ Not yet |
 | `DOMRectReadOnly.toJSON()` | `toJSON() → object` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly/toJSON) | ⬜ Not yet |
 
@@ -3588,41 +3588,41 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 
 | Feature | Description | MDN | Status |
 |---|---|---|---|
-| **IntersectionObserver** | Calls back when an element enters or leaves the viewport or another element. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver) | 0/11 supported |
-| `new IntersectionObserver()` | Creates a IntersectionObserver. `new IntersectionObserver(IntersectionObserverCallback callback, optional IntersectionObserverInit options)` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/IntersectionObserver) | ⬜ Not yet |
+| **IntersectionObserver** | Calls back when an element enters or leaves the viewport or another element. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver) | 4/11 supported, 1 partial |
+| `new IntersectionObserver()` | Creates a IntersectionObserver. `new IntersectionObserver(IntersectionObserverCallback callback, optional IntersectionObserverInit options)` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/IntersectionObserver) | 🟡 Partial: root, rootMargin and threshold options |
 | `IntersectionObserver.root` | Read-only property of type `Node?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/root) | ⬜ Not yet |
 | `IntersectionObserver.rootMargin` | Read-only property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/rootMargin) | ⬜ Not yet |
 | `IntersectionObserver.scrollMargin` | Read-only property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/scrollMargin) | ⬜ Not yet |
 | `IntersectionObserver.thresholds` | Read-only property of type `FrozenArray&lt;double&gt;`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/thresholds) | ⬜ Not yet |
 | `IntersectionObserver.delay` | Read-only property of type `DOMHighResTimeStamp`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/delay) | ⬜ Not yet |
 | `IntersectionObserver.trackVisibility` | Read-only property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/trackVisibility) | ⬜ Not yet |
-| `IntersectionObserver.observe()` | Starts watching. `observe(Element target) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/observe) | ⬜ Not yet |
-| `IntersectionObserver.unobserve()` | Stops watching one target. `unobserve(Element target) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/unobserve) | ⬜ Not yet |
-| `IntersectionObserver.disconnect()` | Stops watching everything. `disconnect() → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/disconnect) | ⬜ Not yet |
-| `IntersectionObserver.takeRecords()` | Returns and clears the pending records. `takeRecords() → sequence&lt;IntersectionObserverEntry&gt;` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/takeRecords) | ⬜ Not yet |
-| **IntersectionObserverEntry** | Interface. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry) | 0/8 supported |
-| `IntersectionObserverEntry.time` | Read-only property of type `DOMHighResTimeStamp`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry/time) | ⬜ Not yet |
-| `IntersectionObserverEntry.rootBounds` | Read-only property of type `DOMRectReadOnly?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry/rootBounds) | ⬜ Not yet |
-| `IntersectionObserverEntry.boundingClientRect` | Read-only property of type `DOMRectReadOnly`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry/boundingClientRect) | ⬜ Not yet |
-| `IntersectionObserverEntry.intersectionRect` | Read-only property of type `DOMRectReadOnly`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry/intersectionRect) | ⬜ Not yet |
-| `IntersectionObserverEntry.isIntersecting` | Read-only property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry/isIntersecting) | ⬜ Not yet |
+| `IntersectionObserver.observe()` | Starts watching. `observe(Element target) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/observe) | ✅ Supported |
+| `IntersectionObserver.unobserve()` | Stops watching one target. `unobserve(Element target) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/unobserve) | ✅ Supported |
+| `IntersectionObserver.disconnect()` | Stops watching everything. `disconnect() → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/disconnect) | ✅ Supported |
+| `IntersectionObserver.takeRecords()` | Returns and clears the pending records. `takeRecords() → sequence&lt;IntersectionObserverEntry&gt;` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/takeRecords) | ✅ Supported |
+| **IntersectionObserverEntry** | Interface. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry) | 7/8 supported |
+| `IntersectionObserverEntry.time` | Read-only property of type `DOMHighResTimeStamp`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry/time) | ✅ Supported |
+| `IntersectionObserverEntry.rootBounds` | Read-only property of type `DOMRectReadOnly?`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry/rootBounds) | ✅ Supported |
+| `IntersectionObserverEntry.boundingClientRect` | Read-only property of type `DOMRectReadOnly`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry/boundingClientRect) | ✅ Supported |
+| `IntersectionObserverEntry.intersectionRect` | Read-only property of type `DOMRectReadOnly`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry/intersectionRect) | ✅ Supported |
+| `IntersectionObserverEntry.isIntersecting` | Read-only property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry/isIntersecting) | ✅ Supported |
 | `IntersectionObserverEntry.isVisible` | Read-only property of type `boolean`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry/isVisible) | ⬜ Not yet |
-| `IntersectionObserverEntry.intersectionRatio` | Read-only property of type `double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry/intersectionRatio) | ⬜ Not yet |
-| `IntersectionObserverEntry.target` | Read-only property of type `Element`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry/target) | ⬜ Not yet |
-| **ResizeObserver** | Calls back when an element's size changes. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver) | 0/4 supported |
-| `new ResizeObserver()` | Creates a ResizeObserver. `new ResizeObserver(ResizeObserverCallback callback)` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver/ResizeObserver) | ⬜ Not yet |
-| `ResizeObserver.observe()` | Starts watching. `observe(Element target, ResizeObserverOptions options) → void`; `observe(Element target) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver/observe) | ⬜ Not yet |
-| `ResizeObserver.unobserve()` | Stops watching one target. `unobserve(Element target) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver/unobserve) | ⬜ Not yet |
-| `ResizeObserver.disconnect()` | Stops watching everything. `disconnect() → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver/disconnect) | ⬜ Not yet |
-| **ResizeObserverEntry** | Interface. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry) | 0/5 supported |
-| `ResizeObserverEntry.target` | Read-only property of type `Element`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry/target) | ⬜ Not yet |
-| `ResizeObserverEntry.contentRect` | Read-only property of type `DOMRectReadOnly`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry/contentRect) | ⬜ Not yet |
-| `ResizeObserverEntry.contentBoxSize` | Read-only property of type `FrozenArray&lt;ResizeObserverSize&gt;`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry/contentBoxSize) | ⬜ Not yet |
-| `ResizeObserverEntry.borderBoxSize` | Read-only property of type `FrozenArray&lt;ResizeObserverSize&gt;`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry/borderBoxSize) | ⬜ Not yet |
+| `IntersectionObserverEntry.intersectionRatio` | Read-only property of type `double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry/intersectionRatio) | ✅ Supported |
+| `IntersectionObserverEntry.target` | Read-only property of type `Element`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry/target) | ✅ Supported |
+| **ResizeObserver** | Calls back when an element's size changes. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver) | 4/4 supported |
+| `new ResizeObserver()` | Creates a ResizeObserver. `new ResizeObserver(ResizeObserverCallback callback)` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver/ResizeObserver) | ✅ Supported |
+| `ResizeObserver.observe()` | Starts watching. `observe(Element target, ResizeObserverOptions options) → void`; `observe(Element target) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver/observe) | ✅ Supported |
+| `ResizeObserver.unobserve()` | Stops watching one target. `unobserve(Element target) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver/unobserve) | ✅ Supported |
+| `ResizeObserver.disconnect()` | Stops watching everything. `disconnect() → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver/disconnect) | ✅ Supported |
+| **ResizeObserverEntry** | Interface. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry) | 4/5 supported |
+| `ResizeObserverEntry.target` | Read-only property of type `Element`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry/target) | ✅ Supported |
+| `ResizeObserverEntry.contentRect` | Read-only property of type `DOMRectReadOnly`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry/contentRect) | ✅ Supported |
+| `ResizeObserverEntry.contentBoxSize` | Read-only property of type `FrozenArray&lt;ResizeObserverSize&gt;`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry/contentBoxSize) | ✅ Supported |
+| `ResizeObserverEntry.borderBoxSize` | Read-only property of type `FrozenArray&lt;ResizeObserverSize&gt;`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry/borderBoxSize) | ✅ Supported |
 | `ResizeObserverEntry.devicePixelContentBoxSize` | Read-only property of type `FrozenArray&lt;ResizeObserverSize&gt;`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry/devicePixelContentBoxSize) | ⬜ Not yet |
-| **ResizeObserverSize** | Interface. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverSize) | 0/2 supported |
-| `ResizeObserverSize.inlineSize` | Read-only property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverSize/inlineSize) | ⬜ Not yet |
-| `ResizeObserverSize.blockSize` | Read-only property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverSize/blockSize) | ⬜ Not yet |
+| **ResizeObserverSize** | Interface. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverSize) | 2/2 supported |
+| `ResizeObserverSize.inlineSize` | Read-only property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverSize/inlineSize) | ✅ Supported |
+| `ResizeObserverSize.blockSize` | Read-only property of type `unrestricted double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverSize/blockSize) | ✅ Supported |
 
 ## Fullscreen and view transitions
 
@@ -3692,10 +3692,10 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 
 | Feature | Description | MDN | Status |
 |---|---|---|---|
-| **Window** | The global object: the window, timers, styles, scrolling, selection. Inherits from WindowProperties. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window) | 0/107 supported |
-| `Window.window` | Read-only property of type `Window`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/window) | ⬜ Not yet |
+| **Window** | The global object: the window, timers, styles, scrolling, selection. Inherits from WindowProperties. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window) | 17/107 supported, 2 partial |
+| `Window.window` | Read-only property of type `Window`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/window) | ✅ Supported |
 | `Window.self` | Read-only property of type `Window`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/self) | ⬜ Not yet |
-| `Window.document` | The window's document. `Document`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/document) | ⬜ Not yet |
+| `Window.document` | The window's document. `Document`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/document) | ✅ Supported |
 | `Window.name` | Property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/name) | ⬜ Not yet |
 | `Window.location` | Read-only property of type `Location`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/location) | ⬜ Not yet |
 | `Window.customElements` | The registry for defining custom elements. `CustomElementRegistry`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/customElements) | ⬜ Not yet |
@@ -3721,19 +3721,19 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `Window.origin` | Read-only property of type `DOMString`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/origin) | ⬜ Not yet |
 | `Window.external` | Read-only property of type `External`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/external) | ⬜ Not yet |
 | `Window.screen` | Read-only property of type `Screen`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/screen) | ⬜ Not yet |
-| `Window.innerWidth` | Viewport width. `long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/innerWidth) | ⬜ Not yet |
-| `Window.innerHeight` | Viewport height. `long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/innerHeight) | ⬜ Not yet |
-| `Window.scrollX` | How far the page is scrolled horizontally. `double`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/scrollX) | ⬜ Not yet |
+| `Window.innerWidth` | Viewport width. `long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/innerWidth) | ✅ Supported |
+| `Window.innerHeight` | Viewport height. `long`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/innerHeight) | ✅ Supported |
+| `Window.scrollX` | How far the page is scrolled horizontally. `double`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/scrollX) | ✅ Supported |
 | `Window.pageXOffset` | Read-only property of type `double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/pageXOffset) | ⬜ Not yet |
-| `Window.scrollY` | How far the page is scrolled vertically. `double`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/scrollY) | ⬜ Not yet |
+| `Window.scrollY` | How far the page is scrolled vertically. `double`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/scrollY) | ✅ Supported |
 | `Window.pageYOffset` | Read-only property of type `double`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/pageYOffset) | ⬜ Not yet |
 | `Window.visualViewport` | Read-only property of type `VisualViewport`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/visualViewport) | ⬜ Not yet |
 | `Window.viewport` | Read-only property of type `Viewport`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/viewport) | ⬜ Not yet |
 | `Window.screenX` | Read-only property of type `long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/screenX) | ⬜ Not yet |
 | `Window.screenY` | Read-only property of type `long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/screenY) | ⬜ Not yet |
-| `Window.outerWidth` | Read-only property of type `long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/outerWidth) | ⬜ Not yet |
-| `Window.outerHeight` | Read-only property of type `long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/outerHeight) | ⬜ Not yet |
-| `Window.devicePixelRatio` | Physical pixels per CSS pixel. `double`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio) | ⬜ Not yet |
+| `Window.outerWidth` | Read-only property of type `long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/outerWidth) | ✅ Supported |
+| `Window.outerHeight` | Read-only property of type `long`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/outerHeight) | ✅ Supported |
+| `Window.devicePixelRatio` | Physical pixels per CSS pixel. `double`, read-only. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio) | ✅ Supported |
 | `Window.onorientationchange` | Event handler property for the `orientationchange` event. _(behind flag `OrientationEvent`)_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/orientationchange_event) | ⬜ Not yet |
 | `Window.orientation` | Read-only property of type `long`. _(behind flag `OrientationEvent`)_ | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/orientation) | ⬜ Not yet |
 | `Window.onpageswap` | Event handler property for the `pageswap` event. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/pageswap_event) | ⬜ Not yet |
@@ -3768,19 +3768,19 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `Window.prompt()` | Shows a box asking for text. `prompt(optional DOMString message, optional DOMString defaultValue) → DOMString?` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/prompt) | ⬜ Not yet |
 | `Window.print()` | `print() → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/print) | ⬜ Not yet |
 | `Window.postMessage()` | `postMessage(any message, USVString targetOrigin, optional sequence&lt;object&gt; transfer) → void`; `postMessage(any message, optional WindowPostMessageOptions options) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage) | ⬜ Not yet |
-| `Window.requestAnimationFrame()` | Calls a function before the next repaint. `requestAnimationFrame(FrameRequestCallback callback) → long` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame) | ⬜ Not yet |
-| `Window.cancelAnimationFrame()` | Cancels a requestAnimationFrame callback. `cancelAnimationFrame(long handle) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/cancelAnimationFrame) | ⬜ Not yet |
+| `Window.requestAnimationFrame()` | Calls a function before the next repaint. `requestAnimationFrame(FrameRequestCallback callback) → long` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame) | ✅ Supported |
+| `Window.cancelAnimationFrame()` | Cancels a requestAnimationFrame callback. `cancelAnimationFrame(long handle) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/cancelAnimationFrame) | ✅ Supported |
 | `Window.captureEvents()` | `captureEvents() → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/captureEvents) | ⬜ Not yet |
 | `Window.releaseEvents()` | `releaseEvents() → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/releaseEvents) | ⬜ Not yet |
-| `Window.getComputedStyle()` | The styles actually applied to an element. `getComputedStyle(Element elt, optional DOMString? pseudoElt) → CSSStyleDeclaration` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/getComputedStyle) | ⬜ Not yet |
-| `Window.matchMedia()` | Tests a media query and lets you listen for changes. `matchMedia(DOMString query) → MediaQueryList` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/matchMedia) | ⬜ Not yet |
+| `Window.getComputedStyle()` | The styles actually applied to an element. `getComputedStyle(Element elt, optional DOMString? pseudoElt) → CSSStyleDeclaration` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/getComputedStyle) | ✅ Supported |
+| `Window.matchMedia()` | Tests a media query and lets you listen for changes. `matchMedia(DOMString query) → MediaQueryList` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/matchMedia) | ✅ Supported |
 | `Window.moveTo()` | `moveTo(long x, long y) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/moveTo) | ⬜ Not yet |
 | `Window.moveBy()` | `moveBy(long x, long y) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/moveBy) | ⬜ Not yet |
 | `Window.resizeTo()` | `resizeTo(long x, long y) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/resizeTo) | ⬜ Not yet |
 | `Window.resizeBy()` | `resizeBy(long x, long y) → void` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/resizeBy) | ⬜ Not yet |
 | `Window.scroll()` | Scrolls the page to a position. `scroll(optional ScrollToOptions options) → Promise&lt;ScrollResult&gt;`; `scroll(unrestricted double x, unrestricted double y) → Promise&lt;ScrollResult&gt;` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/scroll) | ⬜ Not yet |
-| `Window.scrollTo()` | Scrolls the page to a position. `scrollTo(optional ScrollToOptions options) → Promise&lt;ScrollResult&gt;`; `scrollTo(unrestricted double x, unrestricted double y) → Promise&lt;ScrollResult&gt;` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/scrollTo) | ⬜ Not yet |
-| `Window.scrollBy()` | Scrolls the page by an amount. `scrollBy(optional ScrollToOptions options) → Promise&lt;ScrollResult&gt;`; `scrollBy(unrestricted double x, unrestricted double y) → Promise&lt;ScrollResult&gt;` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/scrollBy) | ⬜ Not yet |
+| `Window.scrollTo()` | Scrolls the page to a position. `scrollTo(optional ScrollToOptions options) → Promise&lt;ScrollResult&gt;`; `scrollTo(unrestricted double x, unrestricted double y) → Promise&lt;ScrollResult&gt;` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/scrollTo) | 🟡 Partial: no promise |
+| `Window.scrollBy()` | Scrolls the page by an amount. `scrollBy(optional ScrollToOptions options) → Promise&lt;ScrollResult&gt;`; `scrollBy(unrestricted double x, unrestricted double y) → Promise&lt;ScrollResult&gt;` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/scrollBy) | 🟡 Partial: no promise |
 | `Window.getSelection()` | The user's text selection. `getSelection() → Selection?` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/getSelection) | ⬜ Not yet |
 | `Window.find()` | `find(optional DOMString string, optional boolean caseSensitive, optional boolean backwards, optional boolean wrap, optional boolean wholeWord, optional boolean searchInFrames, optional boolean showDialog) → boolean` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/find) | ⬜ Not yet |
 | `Window.webkitRequestAnimationFrame()` | `webkitRequestAnimationFrame(FrameRequestCallback callback) → long` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/webkitRequestAnimationFrame) | ⬜ Not yet |
@@ -3795,8 +3795,8 @@ matches the engine version kenochrome builds. Do not edit by hand: change
 | `queueMicrotask()` | Runs a function as soon as the current task finishes. `queueMicrotask(VoidFunction callback) → void` On Window (from `UniversalGlobalScope`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/queueMicrotask) | ⬜ Not yet |
 | `structuredClone()` | Deep-copies a value. `structuredClone(any value, optional StructuredSerializeOptions options) → any` On Window (from `UniversalGlobalScope`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone) | ⬜ Not yet |
 | `fetch()` | `fetch(RequestInfo input, optional RequestInit init) → Promise&lt;Response&gt;` On Window (from `WindowOrWorkerGlobalScope`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch) | ⬜ Not yet |
-| `setTimeout()` | Calls a function after a delay. `setTimeout(Function handler, optional long timeout, any... arguments) → long`; `setTimeout((DOMString or TrustedScript) handler, optional long timeout, any... arguments) → long` On Window (from `WindowOrWorkerGlobalScope`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout) | ⬜ Not yet |
-| `clearTimeout()` | Cancels a setTimeout. `clearTimeout(optional long handle) → void` On Window (from `WindowOrWorkerGlobalScope`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/clearTimeout) | ⬜ Not yet |
-| `setInterval()` | Calls a function repeatedly. `setInterval(Function handler, optional long timeout, any... arguments) → long`; `setInterval((DOMString or TrustedScript) handler, optional long timeout, any... arguments) → long` On Window (from `WindowOrWorkerGlobalScope`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval) | ⬜ Not yet |
-| `clearInterval()` | Cancels a setInterval. `clearInterval(optional long handle) → void` On Window (from `WindowOrWorkerGlobalScope`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/clearInterval) | ⬜ Not yet |
+| `setTimeout()` | Calls a function after a delay. `setTimeout(Function handler, optional long timeout, any... arguments) → long`; `setTimeout((DOMString or TrustedScript) handler, optional long timeout, any... arguments) → long` On Window (from `WindowOrWorkerGlobalScope`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout) | ✅ Supported |
+| `clearTimeout()` | Cancels a setTimeout. `clearTimeout(optional long handle) → void` On Window (from `WindowOrWorkerGlobalScope`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/clearTimeout) | ✅ Supported |
+| `setInterval()` | Calls a function repeatedly. `setInterval(Function handler, optional long timeout, any... arguments) → long`; `setInterval((DOMString or TrustedScript) handler, optional long timeout, any... arguments) → long` On Window (from `WindowOrWorkerGlobalScope`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval) | ✅ Supported |
+| `clearInterval()` | Cancels a setInterval. `clearInterval(optional long handle) → void` On Window (from `WindowOrWorkerGlobalScope`). | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/clearInterval) | ✅ Supported |
 | `Window` constants | Numeric constants: `TEMPORARY`, `PERSISTENT`. | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window#constants) | ⬜ Not yet |

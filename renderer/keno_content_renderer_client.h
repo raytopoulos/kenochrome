@@ -21,6 +21,7 @@ class KenoContentRendererClient : public content::ShellContentRendererClient {
 
   // content::ContentRendererClient:
   void RenderFrameCreated(content::RenderFrame* render_frame) override;
+  void RunScriptsAtDocumentEnd(content::RenderFrame* render_frame) override;
 };
 
 }  // namespace kenochrome

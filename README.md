@@ -103,13 +103,30 @@ void kenoMain(Document document) {
 }
 ```
 
+Timers, animation frames and observers work as in JavaScript: `setTimeout`,
+`requestAnimationFrame`, `new MutationObserver(...)` becomes
+`MutationObserver observer(...)`. Form fields have their own classes:
+`element.as<HTMLInputElement>().value()`.
+
+The DOM belongs to the main thread. Other threads send data to it through a
+`Channel`, like a JavaScript worker's `postMessage()`:
+
+```cpp
+Channel<int> progress([bar](int percent) {  // runs on the main thread
+  bar.style().setProperty("width", std::to_string(percent) + "%");
+});
+std::thread([progress] {                    // runs in its own thread
+  for (int i = 0; i <= 100 && progress.postMessage(i); ++i) work();
+}).detach();
+```
+
 kenoMain() runs on the page's main thread once the document is parsed (when
 JavaScript's DOMContentLoaded would fire). How the JavaScript API maps to C++
 (properties, null, lists, options, errors) is described at the top of
 `KenoApi.h`; `FEATURE_CHECKLIST.md` lists which DOM features are supported.
 
 The program's files are set with `keno_program` in `args.gn`. The default is
-the test program in `test/`, which handles two pages:
+the test program in `test/`, which handles three pages:
 
 ```powershell
 ..\out\Default\kenochrome.exe test\button.html
@@ -118,8 +135,13 @@ the test program in `test/`, which handles two pages:
 ..\out\Default\kenochrome.exe test\dom.html
 ```
 
-`test/dom.html` runs 58 checks of the API and lists the results; the
-window title shows how many passed.
+```powershell
+..\out\Default\kenochrome.exe test\window.html
+```
+
+`test/dom.html` (the tree, classes and events) and `test/window.html` (timers,
+threads, forms, measuring and observers) check the API and list the results;
+the window title shows how many passed.
 
 ## Debugging
 

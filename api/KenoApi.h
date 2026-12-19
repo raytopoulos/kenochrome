@@ -29,10 +29,11 @@
 //
 // Rules for now:
 // - Use the API only on the page's main thread: inside kenoMain() and inside
-//   event listeners.
-// - Don't keep handles in global or static variables. Handles captured in
-//   event listeners are fine: kenochrome releases all listeners when the page
-//   goes away.
+//   the functions you give to the API (listeners, timers, observers...). To
+//   reach the page from another thread, use a Channel.
+// - Don't keep handles in global or static variables. Handles captured in the
+//   functions you give to the API are fine: kenochrome releases all of them
+//   when the page goes away.
 
 #ifndef KENOCHROME_API_KENOAPI_H_
 #define KENOCHROME_API_KENOAPI_H_
@@ -44,6 +45,7 @@
 #include <optional>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 namespace keno {
@@ -52,6 +54,11 @@ namespace internal {
 struct TargetRef;
 struct EventRef;
 struct ListenerRef;
+struct StyleRef;
+struct MutationObserverRef;
+struct ResizeObserverRef;
+struct IntersectionObserverRef;
+struct ChannelRef;
 struct Access;
 }  // namespace internal
 
@@ -63,6 +70,10 @@ class Text;
 class Element;
 class DocumentFragment;
 class Document;
+class HTMLFormElement;
+class HTMLOptionElement;
+class Window;
+class MediaQueryList;
 class CSSStyleDeclaration;
 class DOMTokenList;
 class DOMStringMap;
@@ -105,7 +116,7 @@ class Event {
   void stopImmediatePropagation() const;
 
   // Checked downcast, like `instanceof`: an empty handle if this event is not
-  // a T. T is MouseEvent, KeyboardEvent, InputEvent or CustomEvent.
+  // a T. T is any event class below: MouseEvent, KeyboardEvent, CustomEvent...
   template <typename T>
   T as() const;
 
@@ -153,6 +164,55 @@ class MouseEvent : public Event {
   bool shiftKey() const;
   bool altKey() const;
   bool metaKey() const;
+  // mouseover, mouseout...: the element the pointer came from or went to.
+  EventTarget relatedTarget() const;
+};
+
+// https://developer.mozilla.org/docs/Web/API/PointerEvent
+// Mouse, pen and touch input: pointerdown, pointermove, pointerup, click...
+class PointerEvent : public MouseEvent {
+ public:
+  int pointerId() const;
+  std::string pointerType() const;  // "mouse", "pen" or "touch"
+  bool isPrimary() const;
+  double pressure() const;  // 0 to 1
+  double width() const;     // contact size
+  double height() const;
+  int tiltX() const;  // pen tilt, in degrees
+  int tiltY() const;
+  int twist() const;
+};
+
+// https://developer.mozilla.org/docs/Web/API/WheelEvent
+class WheelEvent : public MouseEvent {
+ public:
+  double deltaX() const;
+  double deltaY() const;
+  double deltaZ() const;
+  unsigned deltaMode() const;  // unit of the deltas: 0 pixels, 1 lines, 2 pages
+};
+
+// https://developer.mozilla.org/docs/Web/API/FocusEvent
+// focus, blur, focusin, focusout.
+class FocusEvent : public Event {
+ public:
+  EventTarget relatedTarget() const;  // the other element, losing or gaining focus
+};
+
+// https://developer.mozilla.org/docs/Web/API/SubmitEvent
+// A form's submit event. Call preventDefault() to handle the form yourself;
+// otherwise the engine navigates to the form's action.
+class SubmitEvent : public Event {
+ public:
+  Element submitter() const;  // the button used, if any
+};
+
+// https://developer.mozilla.org/docs/Web/API/MediaQueryListEvent
+// The change event of a MediaQueryList.
+class MediaQueryListEvent : public Event {
+ public:
+  bool matches() const;
+  std::string media() const;
 };
 
 // https://developer.mozilla.org/docs/Web/API/KeyboardEvent
@@ -184,6 +244,16 @@ template <>
 KeyboardEvent Event::as<KeyboardEvent>() const;
 template <>
 InputEvent Event::as<InputEvent>() const;
+template <>
+PointerEvent Event::as<PointerEvent>() const;
+template <>
+WheelEvent Event::as<WheelEvent>() const;
+template <>
+FocusEvent Event::as<FocusEvent>() const;
+template <>
+SubmitEvent Event::as<SubmitEvent>() const;
+template <>
+MediaQueryListEvent Event::as<MediaQueryListEvent>() const;
 
 // https://developer.mozilla.org/docs/Web/API/EventTarget/addEventListener#options
 struct AddEventListenerOptions {
@@ -246,8 +316,8 @@ class EventTarget {
   bool dispatchEvent(const Event& event) const;
 
   // Checked downcast, like `instanceof`: an empty handle if this object is
-  // not a T. T is Node, CharacterData, Text, Element, DocumentFragment or
-  // Document.
+  // not a T. T is Node or any class below that derives from it, Window or
+  // MediaQueryList: el.as<HTMLInputElement>().
   template <typename T>
   T as() const;
 
@@ -412,7 +482,8 @@ class Text : public CharacterData {};
 // Helpers of Element ---------------------------------------------------------
 
 // https://developer.mozilla.org/docs/Web/API/CSSStyleDeclaration
-// The inline style of one element: element.style in JavaScript.
+// A set of CSS properties: an element's inline style (element.style()) or its
+// computed style (getComputedStyle(element)), which is read-only.
 class CSSStyleDeclaration {
  public:
   CSSStyleDeclaration();
@@ -428,10 +499,15 @@ class CSSStyleDeclaration {
                    std::string_view value,
                    std::string_view priority = "") const;
   std::string removeProperty(std::string_view property) const;
+  std::string getPropertyPriority(std::string_view property) const;
+  unsigned length() const;
+  std::string item(unsigned index) const;  // a property's name; "" past the end
+  std::string cssText() const;
+  bool setCssText(std::string_view cssText) const;
 
  private:
-  friend class Element;
-  std::shared_ptr<internal::TargetRef> element_;
+  friend struct internal::Access;
+  std::shared_ptr<internal::StyleRef> ref_;
 };
 
 // https://developer.mozilla.org/docs/Web/API/DOMTokenList
@@ -494,6 +570,50 @@ class DOMStringMap {
   std::shared_ptr<internal::TargetRef> element_;
 };
 
+// https://developer.mozilla.org/docs/Web/API/DOMRect
+// A rectangle in CSS pixels.
+class DOMRect {
+ public:
+  DOMRect() = default;
+  DOMRect(double x, double y, double width, double height)
+      : x_(x), y_(y), width_(width), height_(height) {}
+
+  double x() const { return x_; }
+  double y() const { return y_; }
+  double width() const { return width_; }
+  double height() const { return height_; }
+  double left() const { return width_ < 0 ? x_ + width_ : x_; }
+  double top() const { return height_ < 0 ? y_ + height_ : y_; }
+  double right() const { return width_ < 0 ? x_ : x_ + width_; }
+  double bottom() const { return height_ < 0 ? y_ : y_ + height_; }
+
+ private:
+  double x_ = 0;
+  double y_ = 0;
+  double width_ = 0;
+  double height_ = 0;
+};
+
+// https://developer.mozilla.org/docs/Web/API/HTMLElement/focus#options
+struct FocusOptions {
+  bool preventScroll = false;
+  std::optional<bool> focusVisible;  // force the focus ring on or off
+};
+
+// https://developer.mozilla.org/docs/Web/API/Element/scrollTo#options
+struct ScrollToOptions {
+  std::optional<double> left;  // unset: don't scroll in that direction
+  std::optional<double> top;
+  std::string_view behavior = "auto";  // "auto", "instant" or "smooth"
+};
+
+// https://developer.mozilla.org/docs/Web/API/Element/scrollIntoView#options
+struct ScrollIntoViewOptions {
+  std::string_view behavior = "auto";  // "auto", "instant" or "smooth"
+  std::string_view block = "start";    // "start", "center", "end", "nearest"
+  std::string_view inlinePosition = "nearest";  // JavaScript: `inline`
+};
+
 // Element, DocumentFragment, Document ----------------------------------------
 
 // https://developer.mozilla.org/docs/Web/API/Element
@@ -537,6 +657,54 @@ class Element : public Node,
   // engine refused it.
   bool setInnerHTML(std::string_view html) const;
   std::string outerHTML() const;
+
+  // Focus and activation. JavaScript has these on HTMLElement (some also on
+  // SVGElement); here every element has them, and they do nothing on elements
+  // that don't support them.
+  void focus(const FocusOptions& options = {}) const;
+  void blur() const;
+  void click() const;  // simulates a mouse click
+  int tabIndex() const;
+  void setTabIndex(int index) const;
+  bool hidden() const;
+  void setHidden(bool hidden) const;
+  std::string innerText() const;  // the text as rendered
+  void setInnerText(std::string_view text) const;
+
+  // Sends all of a pointer's events to this element until released, e.g.
+  // while dragging. Return false if the pointer isn't active.
+  bool setPointerCapture(int pointerId) const;
+  bool releasePointerCapture(int pointerId) const;
+  bool hasPointerCapture(int pointerId) const;
+
+  // Measuring, in CSS pixels. These update the layout first if needed.
+  DOMRect getBoundingClientRect() const;  // relative to the viewport
+  std::vector<DOMRect> getClientRects() const;  // one per line or fragment
+  int clientLeft() const;  // border widths
+  int clientTop() const;
+  int clientWidth() const;  // content and padding
+  int clientHeight() const;
+  int offsetLeft() const;  // relative to offsetParent()
+  int offsetTop() const;
+  int offsetWidth() const;  // with borders
+  int offsetHeight() const;
+  Element offsetParent() const;
+
+  // Scrolling this element's content.
+  int scrollWidth() const;  // full size of the content
+  int scrollHeight() const;
+  double scrollLeft() const;
+  double scrollTop() const;
+  void setScrollLeft(double left) const;
+  void setScrollTop(double top) const;
+  // Return false for an unknown behavior or position.
+  bool scrollTo(double x, double y) const;
+  bool scrollTo(const ScrollToOptions& options) const;
+  bool scrollBy(double x, double y) const;
+  bool scrollBy(const ScrollToOptions& options) const;
+  // Scrolls the page (and other scrollers) until this element is visible.
+  bool scrollIntoView(bool alignToTop = true) const;
+  bool scrollIntoView(const ScrollIntoViewOptions& options) const;
 };
 
 // https://developer.mozilla.org/docs/Web/API/DocumentFragment
@@ -571,6 +739,477 @@ class Document : public Node,
   Element body() const;
   std::string title() const;
   void setTitle(std::string_view title) const;
+
+  Window defaultView() const;  // the document's window
+  Element activeElement() const;  // the element with keyboard focus, or <body>
+  bool hasFocus() const;
+  // The topmost element at a point of the viewport.
+  Element elementFromPoint(double x, double y) const;
+  std::vector<Element> elementsFromPoint(double x, double y) const;
+};
+
+// Forms ----------------------------------------------------------------------
+//
+// Get one with as<T>(): document.getElementById("name").as<HTMLInputElement>().
+// Setting a value from code fires no input or change event, as in JavaScript.
+
+// What all form controls share: HTMLInputElement, HTMLTextAreaElement,
+// HTMLSelectElement and HTMLButtonElement.
+template <typename Self>
+class FormControl {
+ public:
+  std::string name() const;
+  void setName(std::string_view name) const;
+  std::string type() const;  // "text", "checkbox", "select-one", "submit"...
+  bool disabled() const;
+  void setDisabled(bool disabled) const;
+  HTMLFormElement form() const;
+
+  // https://developer.mozilla.org/docs/Web/HTML/Guides/Constraint_validation
+  bool willValidate() const;
+  bool checkValidity() const;   // fires `invalid` if not valid
+  bool reportValidity() const;  // also shows the problem to the user
+  std::string validationMessage() const;
+  void setCustomValidity(std::string_view message) const;  // "" clears it
+};
+
+// What text fields share: HTMLInputElement and HTMLTextAreaElement.
+template <typename Self>
+class TextControl {
+ public:
+  std::string value() const;
+  bool setValue(std::string_view value) const;
+  std::string defaultValue() const;
+  void setDefaultValue(std::string_view value) const;
+  std::string placeholder() const;
+  void setPlaceholder(std::string_view text) const;
+  bool readOnly() const;
+  void setReadOnly(bool readOnly) const;
+  bool required() const;
+  void setRequired(bool required) const;
+
+  void select() const;  // selects all the text
+  // In UTF-16 code units. Empty for input types without a text selection.
+  std::optional<unsigned> selectionStart() const;
+  std::optional<unsigned> selectionEnd() const;
+  // `direction` is "forward", "backward" or "none".
+  bool setSelectionRange(unsigned start,
+                         unsigned end,
+                         std::string_view direction = "none") const;
+  // Replaces the selected text.
+  bool setRangeText(std::string_view replacement) const;
+};
+
+// https://developer.mozilla.org/docs/Web/API/HTMLInputElement
+class HTMLInputElement : public Element,
+                         public FormControl<HTMLInputElement>,
+                         public TextControl<HTMLInputElement> {
+ public:
+  HTMLInputElement();
+  ~HTMLInputElement();
+  HTMLInputElement(const HTMLInputElement&);
+  HTMLInputElement& operator=(const HTMLInputElement&);
+
+  void setType(std::string_view type) const;
+  bool checked() const;
+  void setChecked(bool checked) const;
+  bool indeterminate() const;
+  void setIndeterminate(bool indeterminate) const;
+  // Number, range and date types. NaN if the value isn't a number.
+  double valueAsNumber() const;
+  bool setValueAsNumber(double value) const;
+  std::string min() const;
+  void setMin(std::string_view min) const;
+  std::string max() const;
+  void setMax(std::string_view max) const;
+  std::string step() const;
+  void setStep(std::string_view step) const;
+  bool stepUp(int n = 1) const;
+  bool stepDown(int n = 1) const;
+};
+
+// https://developer.mozilla.org/docs/Web/API/HTMLTextAreaElement
+class HTMLTextAreaElement : public Element,
+                            public FormControl<HTMLTextAreaElement>,
+                            public TextControl<HTMLTextAreaElement> {
+ public:
+  HTMLTextAreaElement();
+  ~HTMLTextAreaElement();
+  HTMLTextAreaElement(const HTMLTextAreaElement&);
+  HTMLTextAreaElement& operator=(const HTMLTextAreaElement&);
+
+  unsigned textLength() const;
+};
+
+// https://developer.mozilla.org/docs/Web/API/HTMLButtonElement
+class HTMLButtonElement : public Element,
+                          public FormControl<HTMLButtonElement> {
+ public:
+  HTMLButtonElement();
+  ~HTMLButtonElement();
+  HTMLButtonElement(const HTMLButtonElement&);
+  HTMLButtonElement& operator=(const HTMLButtonElement&);
+
+  void setType(std::string_view type) const;  // "submit", "reset", "button"
+  std::string value() const;
+  void setValue(std::string_view value) const;
+};
+
+// https://developer.mozilla.org/docs/Web/API/HTMLSelectElement
+class HTMLSelectElement : public Element,
+                          public FormControl<HTMLSelectElement> {
+ public:
+  HTMLSelectElement();
+  ~HTMLSelectElement();
+  HTMLSelectElement(const HTMLSelectElement&);
+  HTMLSelectElement& operator=(const HTMLSelectElement&);
+
+  std::string value() const;
+  void setValue(std::string_view value) const;
+  int selectedIndex() const;  // -1 if none
+  void setSelectedIndex(int index) const;
+  std::vector<HTMLOptionElement> options() const;
+  std::vector<HTMLOptionElement> selectedOptions() const;
+  unsigned length() const;
+  bool multiple() const;
+  void setMultiple(bool multiple) const;
+  bool required() const;
+  void setRequired(bool required) const;
+};
+
+// https://developer.mozilla.org/docs/Web/API/HTMLOptionElement
+class HTMLOptionElement : public Element {
+ public:
+  std::string value() const;
+  void setValue(std::string_view value) const;
+  std::string text() const;
+  void setText(std::string_view text) const;
+  std::string label() const;
+  int index() const;
+  bool selected() const;
+  void setSelected(bool selected) const;
+  bool disabled() const;
+  void setDisabled(bool disabled) const;
+};
+
+// https://developer.mozilla.org/docs/Web/API/HTMLFormElement
+class HTMLFormElement : public Element {
+ public:
+  std::string name() const;
+  std::vector<Element> elements() const;
+  unsigned length() const;
+  // Submits as if the user did: checks validity and fires `submit`. Returns
+  // false if `submitter` isn't a submit button of this form.
+  bool requestSubmit() const;
+  bool requestSubmit(const Element& submitter) const;
+  void submit() const;  // skips validation and the submit event
+  void reset() const;
+  bool checkValidity() const;
+  bool reportValidity() const;
+};
+
+// Window ----------------------------------------------------------------------
+
+// https://developer.mozilla.org/docs/Web/API/MediaQueryList
+// Fires `change` when the result changes.
+class MediaQueryList : public EventTarget {
+ public:
+  bool matches() const;
+  std::string media() const;
+};
+
+// https://developer.mozilla.org/docs/Web/API/Window
+class Window : public EventTarget {
+ public:
+  Document document() const;
+
+  // Sizes in CSS pixels.
+  int innerWidth() const;
+  int innerHeight() const;
+  int outerWidth() const;
+  int outerHeight() const;
+  double devicePixelRatio() const;
+
+  double scrollX() const;
+  double scrollY() const;
+  bool scrollTo(double x, double y) const;
+  bool scrollTo(const ScrollToOptions& options) const;
+  bool scrollBy(double x, double y) const;
+  bool scrollBy(const ScrollToOptions& options) const;
+
+  // The styles actually applied to an element; `pseudoElement` can be
+  // "::before", "::after"...
+  CSSStyleDeclaration getComputedStyle(const Element& element,
+                                       std::string_view pseudoElement = "") const;
+  MediaQueryList matchMedia(std::string_view query) const;
+
+  // Return an id for the matching clear or cancel function; 0 if the page is
+  // gone. Delays are in milliseconds.
+  int setTimeout(std::function<void()> callback, double delay = 0) const;
+  int setInterval(std::function<void()> callback, double delay = 0) const;
+  void clearTimeout(int id) const;
+  void clearInterval(int id) const;
+  // Runs `callback` before the next repaint, with the frame's time in
+  // milliseconds.
+  int requestAnimationFrame(std::function<void(double time)> callback) const;
+  void cancelAnimationFrame(int id) const;
+};
+
+// The window of the page whose code is running, like JavaScript's global
+// `window`. Empty outside kenoMain() and the functions given to the API.
+Window window();
+
+// Global functions, as in JavaScript: short for window().setTimeout()...
+int setTimeout(std::function<void()> callback, double delay = 0);
+int setInterval(std::function<void()> callback, double delay = 0);
+void clearTimeout(int id);
+void clearInterval(int id);
+int requestAnimationFrame(std::function<void(double time)> callback);
+void cancelAnimationFrame(int id);
+CSSStyleDeclaration getComputedStyle(const Element& element,
+                                     std::string_view pseudoElement = "");
+MediaQueryList matchMedia(std::string_view query);
+
+// Threads ---------------------------------------------------------------------
+
+namespace internal {
+std::shared_ptr<ChannelRef> OpenChannel(std::function<void(void*)> receive);
+bool PostToChannel(const std::shared_ptr<ChannelRef>& channel,
+                   std::shared_ptr<void> message);
+void CloseChannel(const std::shared_ptr<ChannelRef>& channel);
+}  // namespace internal
+
+// A pipe from any thread to the page, like a JavaScript worker's
+// postMessage(). Create it on the main thread with the function that receives
+// the messages, then copy it into your threads:
+//
+//   Channel<int> progress([bar](int percent) {       // main thread
+//     bar.style().setProperty("width", std::to_string(percent) + "%");
+//   });
+//   std::thread([progress] {                         // any other thread
+//     for (int i = 0; i <= 100 && progress.postMessage(i); ++i) work();
+//   }).detach();
+//
+// Messages arrive in order, one at a time, on the main thread. Send plain
+// data: DOM handles must never be in a message or captured by the other
+// thread. To run code instead, send functions: Channel<std::function<void()>>.
+template <typename T>
+class Channel {
+ public:
+  Channel() = default;
+  explicit Channel(std::function<void(T message)> onMessage)
+      : ref_(internal::OpenChannel(
+            [onMessage = std::move(onMessage)](void* message) {
+              onMessage(std::move(*static_cast<T*>(message)));
+            })) {}
+
+  // Callable from any thread. Returns false once the channel is closed, which
+  // also happens when the page goes away: a good moment to stop the thread.
+  bool postMessage(T message) const {
+    return internal::PostToChannel(ref_,
+                                   std::make_shared<T>(std::move(message)));
+  }
+  // Callable from any thread. Messages that haven't arrived yet are dropped.
+  void close() const { internal::CloseChannel(ref_); }
+
+ private:
+  std::shared_ptr<internal::ChannelRef> ref_;
+};
+
+// Observers -------------------------------------------------------------------
+//
+// Create them with the function to call. Like in JavaScript, an observer that
+// is watching something stays alive without a handle, until disconnect() or
+// until the page goes away.
+
+// https://developer.mozilla.org/docs/Web/API/MutationObserver/observe#options
+struct MutationObserverInit {
+  bool childList = false;  // children added or removed
+  bool subtree = false;    // also watch all descendants
+  // Unset: on if the matching options below are used.
+  std::optional<bool> attributes;
+  std::optional<bool> characterData;  // text changes
+  bool attributeOldValue = false;
+  bool characterDataOldValue = false;
+  std::vector<std::string> attributeFilter;  // only these; empty: all
+};
+
+// https://developer.mozilla.org/docs/Web/API/MutationRecord
+class MutationRecord {
+ public:
+  MutationRecord();
+  ~MutationRecord();
+  MutationRecord(const MutationRecord&);
+  MutationRecord& operator=(const MutationRecord&);
+
+  const std::string& type() const { return type_; }  // "childList", "attributes"
+                                                     // or "characterData"
+  const Node& target() const { return target_; }
+  const std::vector<Node>& addedNodes() const { return added_nodes_; }
+  const std::vector<Node>& removedNodes() const { return removed_nodes_; }
+  const Node& previousSibling() const { return previous_sibling_; }
+  const Node& nextSibling() const { return next_sibling_; }
+  const std::string& attributeName() const { return attribute_name_; }
+  const std::optional<std::string>& oldValue() const { return old_value_; }
+
+ private:
+  friend struct internal::Access;
+  std::string type_;
+  Node target_;
+  std::vector<Node> added_nodes_;
+  std::vector<Node> removed_nodes_;
+  Node previous_sibling_;
+  Node next_sibling_;
+  std::string attribute_name_;
+  std::optional<std::string> old_value_;
+};
+
+// https://developer.mozilla.org/docs/Web/API/MutationObserver
+// Reports changes to the DOM tree, after the code that made them has finished.
+class MutationObserver {
+ public:
+  using Callback = std::function<void(const std::vector<MutationRecord>& records,
+                                      const MutationObserver& observer)>;
+  MutationObserver();  // an empty handle
+  explicit MutationObserver(Callback callback);
+  ~MutationObserver();
+  MutationObserver(const MutationObserver&);
+  MutationObserver& operator=(const MutationObserver&);
+  explicit operator bool() const;
+
+  // Returns false for options JavaScript rejects (e.g. nothing to watch).
+  bool observe(const Node& target, const MutationObserverInit& options) const;
+  void disconnect() const;
+  // The changes not reported yet; they won't be reported again.
+  std::vector<MutationRecord> takeRecords() const;
+
+ private:
+  friend struct internal::Access;
+  std::shared_ptr<internal::MutationObserverRef> ref_;
+};
+
+// https://developer.mozilla.org/docs/Web/API/ResizeObserver/observe#options
+struct ResizeObserverOptions {
+  // "content-box", "border-box" or "device-pixel-content-box".
+  std::string_view box = "content-box";
+};
+
+// https://developer.mozilla.org/docs/Web/API/ResizeObserverSize
+struct ResizeObserverSize {
+  double inlineSize = 0;  // width, in horizontal writing modes
+  double blockSize = 0;   // height, in horizontal writing modes
+};
+
+// https://developer.mozilla.org/docs/Web/API/ResizeObserverEntry
+class ResizeObserverEntry {
+ public:
+  ResizeObserverEntry();
+  ~ResizeObserverEntry();
+  ResizeObserverEntry(const ResizeObserverEntry&);
+  ResizeObserverEntry& operator=(const ResizeObserverEntry&);
+
+  const Element& target() const { return target_; }
+  const DOMRect& contentRect() const { return content_rect_; }
+  // One per fragment; almost always exactly one.
+  const std::vector<ResizeObserverSize>& contentBoxSize() const {
+    return content_box_size_;
+  }
+  const std::vector<ResizeObserverSize>& borderBoxSize() const {
+    return border_box_size_;
+  }
+
+ private:
+  friend struct internal::Access;
+  Element target_;
+  DOMRect content_rect_;
+  std::vector<ResizeObserverSize> content_box_size_;
+  std::vector<ResizeObserverSize> border_box_size_;
+};
+
+// https://developer.mozilla.org/docs/Web/API/ResizeObserver
+// Reports elements whose size changed, and once when you start watching.
+class ResizeObserver {
+ public:
+  using Callback =
+      std::function<void(const std::vector<ResizeObserverEntry>& entries,
+                         const ResizeObserver& observer)>;
+  ResizeObserver();  // an empty handle
+  explicit ResizeObserver(Callback callback);
+  ~ResizeObserver();
+  ResizeObserver(const ResizeObserver&);
+  ResizeObserver& operator=(const ResizeObserver&);
+  explicit operator bool() const;
+
+  // Returns false for an empty target or an unknown box.
+  bool observe(const Element& target,
+               const ResizeObserverOptions& options = {}) const;
+  void unobserve(const Element& target) const;
+  void disconnect() const;
+
+ private:
+  friend struct internal::Access;
+  std::shared_ptr<internal::ResizeObserverRef> ref_;
+};
+
+// https://developer.mozilla.org/docs/Web/API/IntersectionObserver/IntersectionObserver#options
+struct IntersectionObserverInit {
+  Element root;  // a scrolling ancestor; empty: the viewport
+  std::string_view rootMargin = "0px";
+  std::vector<double> threshold;  // visible parts to report at, 0 to 1; empty: 0
+};
+
+// https://developer.mozilla.org/docs/Web/API/IntersectionObserverEntry
+class IntersectionObserverEntry {
+ public:
+  IntersectionObserverEntry();
+  ~IntersectionObserverEntry();
+  IntersectionObserverEntry(const IntersectionObserverEntry&);
+  IntersectionObserverEntry& operator=(const IntersectionObserverEntry&);
+
+  const Element& target() const { return target_; }
+  bool isIntersecting() const { return is_intersecting_; }
+  double intersectionRatio() const { return intersection_ratio_; }
+  const DOMRect& boundingClientRect() const { return bounding_client_rect_; }
+  const DOMRect& intersectionRect() const { return intersection_rect_; }
+  const std::optional<DOMRect>& rootBounds() const { return root_bounds_; }
+  double time() const { return time_; }
+
+ private:
+  friend struct internal::Access;
+  Element target_;
+  bool is_intersecting_ = false;
+  double intersection_ratio_ = 0;
+  DOMRect bounding_client_rect_;
+  DOMRect intersection_rect_;
+  std::optional<DOMRect> root_bounds_;
+  double time_ = 0;
+};
+
+// https://developer.mozilla.org/docs/Web/API/IntersectionObserver
+// Reports elements that become visible or hidden by scrolling, and once when
+// you start watching.
+class IntersectionObserver {
+ public:
+  using Callback =
+      std::function<void(const std::vector<IntersectionObserverEntry>& entries,
+                         const IntersectionObserver& observer)>;
+  IntersectionObserver();  // an empty handle
+  // Creates an empty handle for an invalid margin or threshold.
+  explicit IntersectionObserver(Callback callback,
+                                const IntersectionObserverInit& options = {});
+  ~IntersectionObserver();
+  IntersectionObserver(const IntersectionObserver&);
+  IntersectionObserver& operator=(const IntersectionObserver&);
+  explicit operator bool() const;
+
+  bool observe(const Element& target) const;
+  void unobserve(const Element& target) const;
+  void disconnect() const;
+  std::vector<IntersectionObserverEntry> takeRecords() const;
+
+ private:
+  friend struct internal::Access;
+  std::shared_ptr<internal::IntersectionObserverRef> ref_;
 };
 
 template <>
@@ -585,6 +1224,22 @@ template <>
 DocumentFragment EventTarget::as<DocumentFragment>() const;
 template <>
 Document EventTarget::as<Document>() const;
+template <>
+HTMLInputElement EventTarget::as<HTMLInputElement>() const;
+template <>
+HTMLTextAreaElement EventTarget::as<HTMLTextAreaElement>() const;
+template <>
+HTMLButtonElement EventTarget::as<HTMLButtonElement>() const;
+template <>
+HTMLSelectElement EventTarget::as<HTMLSelectElement>() const;
+template <>
+HTMLOptionElement EventTarget::as<HTMLOptionElement>() const;
+template <>
+HTMLFormElement EventTarget::as<HTMLFormElement>() const;
+template <>
+Window EventTarget::as<Window>() const;
+template <>
+MediaQueryList EventTarget::as<MediaQueryList>() const;
 
 }  // namespace keno
 

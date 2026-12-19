@@ -10,11 +10,12 @@
 namespace kenochrome {
 
 KenoFrameObserver::KenoFrameObserver(content::RenderFrame* render_frame)
-    : content::RenderFrameObserver(render_frame) {}
+    : content::RenderFrameObserver(render_frame),
+      content::RenderFrameObserverTracker<KenoFrameObserver>(render_frame) {}
 
 KenoFrameObserver::~KenoFrameObserver() = default;
 
-void KenoFrameObserver::DidDispatchDOMContentLoadedEvent() {
+void KenoFrameObserver::RunProgram() {
   // Frames inside the page (iframes) don't run kenoMain() for now.
   if (!render_frame()->IsMainFrame()) {
     return;
@@ -24,12 +25,12 @@ void KenoFrameObserver::DidDispatchDOMContentLoadedEvent() {
 
 void KenoFrameObserver::DidCommitProvisionalLoad(
     ui::PageTransition transition) {
-  // A new document replaced the old one: the old page's listeners go.
-  keno::internal::ReleaseListeners(this);
+  // A new document replaced the old one: the old page's functions go.
+  keno::internal::ReleasePage(this);
 }
 
 void KenoFrameObserver::OnDestruct() {
-  keno::internal::ReleaseListeners(this);
+  keno::internal::ReleasePage(this);
   delete this;
 }
 

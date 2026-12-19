@@ -16,6 +16,7 @@ declare_args() {
     "test/dom_test.cc",
     "test/test_main.cc",
     "test/test_pages.h",
+    "test/window_test.cc",
   ]
 }
 
@@ -36,7 +37,12 @@ source_set("keno_api") {
   sources = [
     "api/KenoApi.h",
     "api/keno_api.cc",
+    "api/keno_api_access.h",
     "api/keno_api_internal.h",
+    "api/keno_forms.cc",
+    "api/keno_observers.cc",
+    "api/keno_page.h",
+    "api/keno_window.cc",
   ]
   public = [
     "api/KenoApi.h",

@@ -13,4 +13,5 @@ using namespace keno;
 void kenoMain(Document document) {
   RunButtonTest(document);
   RunDomTest(document);
+  RunWindowTest(document);
 }
