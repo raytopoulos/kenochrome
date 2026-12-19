@@ -23,6 +23,7 @@
 #include "third_party/blink/renderer/core/dom/node.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context.h"
 #include "third_party/blink/renderer/platform/bindings/exception_state.h"
+#include "third_party/blink/renderer/platform/bindings/script_wrappable.h"
 #include "third_party/blink/renderer/platform/heap/collection_support/heap_vector.h"
 #include "third_party/blink/renderer/platform/heap/garbage_collected.h"
 #include "third_party/blink/renderer/platform/heap/member.h"
@@ -82,7 +83,31 @@ struct StyleRef {
   blink::Persistent<blink::ExecutionContext> context;
 };
 
+// For ObjectHandle. The handle's class says which Blink class this is.
+struct ObjectRef {
+  explicit ObjectRef(blink::ScriptWrappable* o);
+  ~ObjectRef();
+  blink::Persistent<blink::ScriptWrappable> object;
+};
+
 struct Access {
+  template <typename T>
+  static T WrapObject(blink::ScriptWrappable* object) {
+    T handle;
+    if (object) {
+      static_cast<ObjectHandle&>(handle).ref_ =
+          std::make_shared<ObjectRef>(object);
+    }
+    return handle;
+  }
+
+  // BlinkT must be the class that the handle's class always wraps.
+  template <typename BlinkT = blink::ScriptWrappable>
+  static BlinkT* GetObject(const ObjectHandle& handle) {
+    const auto& ref = handle.ref_;
+    return ref ? static_cast<BlinkT*>(ref->object.Get()) : nullptr;
+  }
+
   template <typename T>
   static T Wrap(blink::EventTarget* target) {
     T handle;

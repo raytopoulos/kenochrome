@@ -19,6 +19,7 @@
 #include "third_party/blink/public/platform/task_type.h"
 #include "third_party/blink/renderer/bindings/core/v8/v8_scroll_result.h"
 #include "third_party/blink/renderer/bindings/core/v8/v8_scroll_to_options.h"
+#include "third_party/blink/renderer/core/animation/animation.h"
 #include "third_party/blink/renderer/core/css/media_query_list.h"
 #include "third_party/blink/renderer/core/dom/document.h"
 #include "third_party/blink/renderer/core/dom/frame_request_callback_collection.h"
@@ -90,6 +91,13 @@ Page* Page::ForWindow(const blink::LocalDOMWindow* window) {
 }
 
 void Page::Keep(blink::EventTarget* target) {
+  // Animations only need it until they end: programs may start many.
+  std::erase_if(kept_, [](const auto& kept) {
+    if (kept->InterfaceName() != blink::event_target_names::kAnimation) {
+      return false;
+    }
+    return !static_cast<blink::Animation*>(kept.Get())->HasPendingActivity();
+  });
   for (const auto& kept : kept_) {
     if (kept.Get() == target) {
       return;

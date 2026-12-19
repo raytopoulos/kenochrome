@@ -14,6 +14,9 @@ declare_args() {
   keno_program = [
     "test/button_test.cc",
     "test/dom_test.cc",
+    "test/results.cc",
+    "test/results.h",
+    "test/rich_test.cc",
     "test/test_main.cc",
     "test/test_pages.h",
     "test/window_test.cc",
@@ -36,9 +39,12 @@ config("inside_blink") {
 source_set("keno_api") {
   sources = [
     "api/KenoApi.h",
+    "api/keno_animation.cc",
     "api/keno_api.cc",
     "api/keno_api_access.h",
     "api/keno_api_internal.h",
+    "api/keno_components.cc",
+    "api/keno_editing.cc",
     "api/keno_forms.cc",
     "api/keno_observers.cc",
     "api/keno_page.h",

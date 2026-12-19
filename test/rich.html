@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!-- Copyright 2026 George Raftopoulos Use of this source code is governed by a BSD-style license that can be found in the LICENSE file. -->
+<html>
+<head>
+<title>rich test: kenoMain did not run</title>
+<style>
+  body { font-family: sans-serif; margin: 2em 3em; }
+  h2 { margin-top: 1.5em; }
+  #results li.pass::marker { content: "✔ "; color: seagreen; }
+  #results li.fail { color: crimson; }
+  #results li.fail::marker { content: "✘ "; }
+  .demo { margin: 1em 0; }
+  button, input { font-size: 1em; padding: 0.3em 0.6em; }
+
+  #cards { display: flex; gap: 1em; margin: 0.5em 0; }
+  #ball { width: 40px; height: 40px; border-radius: 50%; background: tomato;
+          margin: 0.5em 0; }
+  #ask::backdrop { background: rgb(0 0 0 / 0.5); }
+  #menu { padding: 1em; border: 1px solid gray; border-radius: 8px; }
+  #tasks { list-style: none; padding: 0; width: 300px; }
+  #tasks li { padding: 0.5em; margin: 0.3em 0; background: #e6eef6;
+              cursor: grab; }
+  #tasks li.dragged { opacity: 0.4; }
+  #files { width: 400px; padding: 1em; border: 2px dashed gray;
+           white-space: pre-line; }
+  #files.over { background: #e6f6e6; }
+
+  /* Used by the checks: keep in step with rich_test.cc. */
+  @keyframes appear { from { opacity: 0; } }
+  #css-animated.go { animation: appear 50ms; }
+  #css-transition { width: 10px; transition: width 50ms linear; }
+</style>
+</head>
+<body>
+<h1>kenochrome rich UI test</h1>
+<p>kenoMain() (test/rich_test.cc) checks the components, style sheets,
+animations, dialogs, popovers, ranges and selection of the C++ API, then starts
+the demos. Drag and drop and the clipboard need you: try them here.</p>
+
+<h2>Try it</h2>
+<div class="demo">
+  Components: each card is a copy of a template in its own shadow tree. They
+  share one style sheet, built in C++.
+  <div id="cards">
+    <div class="card"><span slot="title">First</span>One slotted text.</div>
+    <div class="card"><span slot="title">Second</span>Another one.</div>
+  </div>
+  <button id="theme">Change the theme</button>
+</div>
+<div class="demo">
+  element.animate():
+  <div id="ball"></div>
+  <button id="bounce">Roll</button>
+  <button id="pause">Pause / resume</button>
+  <b id="roll-state"></b>
+</div>
+<div class="demo">
+  <button id="open-dialog">Open a dialog</button>
+  <button id="open-menu">Open a popover</button>
+  <b id="answer"></b>
+</div>
+<dialog id="ask">
+  <form method="dialog">
+    <p>Do you like dialogs?</p>
+    <button value="yes">Yes</button>
+    <button value="no">No</button>
+  </form>
+</dialog>
+<div id="menu" popover>Click outside or press Esc to close me.</div>
+<div class="demo">
+  Drag the rows to reorder them:
+  <ul id="tasks">
+    <li draggable="true">Eat</li>
+    <li draggable="true">Sleep</li>
+    <li draggable="true">Code</li>
+    <li draggable="true">Repeat</li>
+  </ul>
+</div>
+<div id="files" class="demo">Drop files from the desktop here.</div>
+<div class="demo">
+  <input id="clip" value="Text for the clipboard">
+  <button id="copy">Copy</button>
+  <button id="paste">Paste</button>
+  <p id="stamped">Select some of this sentence and press Ctrl+C: the copy event
+  changes it to capitals, which Paste then shows.</p>
+</div>
+<div class="demo">
+  Selected text: <b id="selected"></b><br>
+  <button id="mark">Highlight the selection</button>
+</div>
+
+<h2>Checks</h2>
+<ul id="results"></ul>
+
+<h2>Used by the checks</h2>
+<template id="card-template">
+  <h3><slot name="title">No title</slot></h3>
+  <p><slot></slot></p>
+</template>
+<div id="host"><span id="host-title" slot="title">Title</span>Body</div>
+<div id="styled">styled</div>
+<div id="animated">animated</div>
+<div id="css-animated">CSS animation</div>
+<div id="css-transition">x</div>
+<dialog id="test-dialog">dialog</dialog>
+<div id="test-popover">popover</div>
+<div id="test-popover-2" popover="manual">popover</div>
+<p id="para">Hello <b>big</b> world</p>
+</body>
+</html>

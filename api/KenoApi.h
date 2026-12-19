@@ -41,6 +41,7 @@
 #include <any>
 #include <cstdint>
 #include <functional>
+#include <initializer_list>
 #include <memory>
 #include <optional>
 #include <string>
@@ -55,6 +56,7 @@ struct TargetRef;
 struct EventRef;
 struct ListenerRef;
 struct StyleRef;
+struct ObjectRef;
 struct MutationObserverRef;
 struct ResizeObserverRef;
 struct IntersectionObserverRef;
@@ -69,7 +71,14 @@ class CharacterData;
 class Text;
 class Element;
 class DocumentFragment;
+class ShadowRoot;
+class HTMLSlotElement;
 class Document;
+class Animation;
+class Selection;
+class Range;
+class DataTransfer;
+class CSSStyleSheet;
 class HTMLFormElement;
 class HTMLOptionElement;
 class Window;
@@ -236,6 +245,48 @@ class InputEvent : public Event {
   bool isComposing() const;
 };
 
+// https://developer.mozilla.org/docs/Web/API/DragEvent
+// dragstart, dragenter, dragover, dragleave, drop, dragend. An element accepts
+// drops if its dragover listener calls preventDefault().
+class DragEvent : public MouseEvent {
+ public:
+  DataTransfer dataTransfer() const;
+};
+
+// https://developer.mozilla.org/docs/Web/API/ClipboardEvent
+// copy, cut and paste. To put your own data on the clipboard, listen for copy,
+// call clipboardData().setData() and then preventDefault().
+class ClipboardEvent : public Event {
+ public:
+  DataTransfer clipboardData() const;
+};
+
+// https://developer.mozilla.org/docs/Web/API/ToggleEvent
+// beforetoggle and toggle, of popovers and dialogs.
+class ToggleEvent : public Event {
+ public:
+  std::string oldState() const;  // "open" or "closed"
+  std::string newState() const;
+};
+
+// https://developer.mozilla.org/docs/Web/API/AnimationEvent
+// animationstart, animationend...: animations that come from CSS.
+class AnimationEvent : public Event {
+ public:
+  std::string animationName() const;  // the @keyframes name
+  double elapsedTime() const;         // in seconds
+  std::string pseudoElement() const;  // "::before"..., or ""
+};
+
+// https://developer.mozilla.org/docs/Web/API/TransitionEvent
+// transitionstart, transitionend...
+class TransitionEvent : public Event {
+ public:
+  std::string propertyName() const;
+  double elapsedTime() const;  // in seconds
+  std::string pseudoElement() const;
+};
+
 template <>
 CustomEvent Event::as<CustomEvent>() const;
 template <>
@@ -254,6 +305,16 @@ template <>
 SubmitEvent Event::as<SubmitEvent>() const;
 template <>
 MediaQueryListEvent Event::as<MediaQueryListEvent>() const;
+template <>
+DragEvent Event::as<DragEvent>() const;
+template <>
+ClipboardEvent Event::as<ClipboardEvent>() const;
+template <>
+ToggleEvent Event::as<ToggleEvent>() const;
+template <>
+AnimationEvent Event::as<AnimationEvent>() const;
+template <>
+TransitionEvent Event::as<TransitionEvent>() const;
 
 // https://developer.mozilla.org/docs/Web/API/EventTarget/addEventListener#options
 struct AddEventListenerOptions {
@@ -316,8 +377,8 @@ class EventTarget {
   bool dispatchEvent(const Event& event) const;
 
   // Checked downcast, like `instanceof`: an empty handle if this object is
-  // not a T. T is Node or any class below that derives from it, Window or
-  // MediaQueryList: el.as<HTMLInputElement>().
+  // not a T. T is Node or any class below that derives from it, Window,
+  // MediaQueryList or Animation: el.as<HTMLInputElement>().
   template <typename T>
   T as() const;
 
@@ -614,6 +675,151 @@ struct ScrollIntoViewOptions {
   std::string_view inlinePosition = "nearest";  // JavaScript: `inline`
 };
 
+// Style sheets ---------------------------------------------------------------
+
+namespace internal {
+// The base of handles to engine objects that aren't event targets: style
+// sheets, ranges, the selection...
+class ObjectHandle {
+ public:
+  ObjectHandle();
+  ~ObjectHandle();
+  ObjectHandle(const ObjectHandle&);
+  ObjectHandle& operator=(const ObjectHandle&);
+
+  // False for an empty handle, like null in JavaScript.
+  explicit operator bool() const;
+  bool operator==(const ObjectHandle& other) const;
+
+ protected:
+  friend struct Access;
+  std::shared_ptr<ObjectRef> ref_;
+};
+}  // namespace internal
+
+// https://developer.mozilla.org/docs/Web/API/CSSRule
+class CSSRule : public internal::ObjectHandle {
+ public:
+  // CSSRule.type values.
+  static constexpr int STYLE_RULE = 1;
+  static constexpr int IMPORT_RULE = 3;
+  static constexpr int MEDIA_RULE = 4;
+  static constexpr int FONT_FACE_RULE = 5;
+  static constexpr int KEYFRAMES_RULE = 7;
+  static constexpr int KEYFRAME_RULE = 8;
+  static constexpr int SUPPORTS_RULE = 12;
+
+  int type() const;  // 0 for the newer kinds of rules
+  std::string cssText() const;
+  CSSRule parentRule() const;
+  CSSStyleSheet parentStyleSheet() const;
+  // The rules inside this one (@media, nesting...). JavaScript has this only
+  // on the rules that can contain others.
+  std::vector<CSSRule> cssRules() const;
+
+  // Checked downcast; T is CSSStyleRule.
+  template <typename T>
+  T as() const;
+};
+
+// https://developer.mozilla.org/docs/Web/API/CSSStyleRule
+// A selector and its declarations: `button { color: red }`.
+class CSSStyleRule : public CSSRule {
+ public:
+  std::string selectorText() const;
+  void setSelectorText(std::string_view selector) const;  // ignored if invalid
+  CSSStyleDeclaration style() const;
+};
+
+template <>
+CSSStyleRule CSSRule::as<CSSStyleRule>() const;
+
+// https://developer.mozilla.org/docs/Web/API/CSSStyleSheet/CSSStyleSheet#options
+struct CSSStyleSheetInit {
+  std::string_view media = "";  // e.g. "(min-width: 600px)"; empty: always
+  bool disabled = false;
+};
+
+// https://developer.mozilla.org/docs/Web/API/CSSStyleSheet
+// A style sheet: built in code, or one of the page's (document.styleSheets()).
+// To use one you built, give it to setAdoptedStyleSheets(). Changing the sheet
+// later restyles everything that uses it, so one sheet can be a theme.
+class CSSStyleSheet : public internal::ObjectHandle {
+ public:
+  CSSStyleSheet();  // an empty handle
+  // JavaScript: new CSSStyleSheet() and then replaceSync(cssText).
+  explicit CSSStyleSheet(std::string_view cssText,
+                         const CSSStyleSheetInit& options = {});
+
+  std::vector<CSSRule> cssRules() const;
+  // These return false where JavaScript throws: an invalid rule or index.
+  bool insertRule(std::string_view rule, unsigned index = 0) const;
+  bool deleteRule(unsigned index) const;
+  // Replaces all the rules. Only for sheets built in code.
+  bool replaceSync(std::string_view cssText) const;
+  bool disabled() const;
+  void setDisabled(bool disabled) const;
+  Node ownerNode() const;  // the <style> or <link>, if any
+};
+
+// Animation inputs -----------------------------------------------------------
+
+// The options of one keyframe.
+struct KeyframeOptions {
+  std::optional<double> offset;  // 0 to 1; unset: evenly spaced
+  std::string_view easing = "linear";  // until the next keyframe
+  std::string_view composite = "auto";  // "replace", "add", "accumulate"
+};
+
+// One step of an animation: CSS properties and their values, written as
+// {{"opacity", "0"}, {"transform", "scale(0.5)"}}. Names may be written as in
+// CSS (background-color) or as in JavaScript (backgroundColor).
+class Keyframe {
+ public:
+  using Properties = std::vector<std::pair<std::string, std::string>>;
+  Keyframe(std::initializer_list<Properties::value_type> properties,
+           const KeyframeOptions& options = {});
+  Keyframe(Properties properties, const KeyframeOptions& options = {});
+  ~Keyframe();
+  Keyframe(const Keyframe&);
+  Keyframe& operator=(const Keyframe&);
+
+  const Properties& properties() const { return properties_; }
+  const std::optional<double>& offset() const { return offset_; }
+  const std::string& easing() const { return easing_; }
+  const std::string& composite() const { return composite_; }
+
+ private:
+  Properties properties_;
+  std::optional<double> offset_;
+  std::string easing_;
+  std::string composite_;
+};
+
+// https://developer.mozilla.org/docs/Web/API/Element/animate#options
+struct KeyframeAnimationOptions {
+  double duration = 0;  // of one iteration, in milliseconds
+  double delay = 0;
+  double endDelay = 0;
+  double iterations = 1;  // INFINITY: forever
+  double iterationStart = 0;
+  std::string_view easing = "linear";     // "ease-in", "cubic-bezier(...)"...
+  std::string_view direction = "normal";  // "reverse", "alternate"...
+  // What applies before and after: "none", "forwards", "backwards", "both".
+  std::string_view fill = "auto";
+  std::string_view composite = "replace";  // "add", "accumulate"
+  std::string_view id = "";
+};
+
+// https://developer.mozilla.org/docs/Web/API/Element/attachShadow#options
+struct ShadowRootInit {
+  std::string_view mode = "open";  // "closed": element.shadowRoot() is empty
+  bool delegatesFocus = false;
+  std::string_view slotAssignment = "named";  // "manual": use slot.assign()
+  bool clonable = false;
+  bool serializable = false;
+};
+
 // Element, DocumentFragment, Document ----------------------------------------
 
 // https://developer.mozilla.org/docs/Web/API/Element
@@ -705,6 +911,58 @@ class Element : public Node,
   // Scrolls the page (and other scrollers) until this element is visible.
   bool scrollIntoView(bool alignToTop = true) const;
   bool scrollIntoView(const ScrollIntoViewOptions& options) const;
+
+  // Gives this element a shadow tree. An empty handle if it has one already
+  // or can't have one (e.g. <input>).
+  ShadowRoot attachShadow(const ShadowRootInit& options = {}) const;
+  ShadowRoot shadowRoot() const;  // empty if there is none or it's closed
+  std::string slot() const;  // the name of the slot this element goes to
+  void setSlot(std::string_view name) const;
+  HTMLSlotElement assignedSlot() const;
+
+  // Animates CSS properties; returns the running animation, or an empty handle
+  // for invalid input:
+  //   el.animate({{{"opacity", "0"}}, {{"opacity", "1"}}}, {.duration = 300});
+  Animation animate(const std::vector<Keyframe>& keyframes,
+                    const KeyframeAnimationOptions& options) const;
+  Animation animate(const std::vector<Keyframe>& keyframes,
+                    double duration) const;
+  // The animations running here, also those from CSS; with `subtree`, also in
+  // the descendants.
+  std::vector<Animation> getAnimations(bool subtree = false) const;
+
+  // Popovers show above the rest of the page. They fire beforetoggle and
+  // toggle. `popover` is "auto" (clicking outside closes it), "hint" or
+  // "manual"; "" if this element isn't one. JavaScript has these on
+  // HTMLElement.
+  std::string popover() const;
+  void setPopover(std::string_view popover) const;
+  // False where JavaScript throws, e.g. not a popover. `source` is the button
+  // that opens it.
+  bool showPopover() const;
+  bool showPopover(const Element& source) const;
+  bool hidePopover() const;
+  // Returns whether it is now open.
+  bool togglePopover(std::optional<bool> force = std::nullopt) const;
+};
+
+// (DocumentOrShadowRoot): Document and ShadowRoot.
+template <typename Self>
+class DocumentOrShadowRoot {
+ public:
+  // The element with keyboard focus, or <body>; in a shadow root, empty if
+  // the focus is elsewhere.
+  Element activeElement() const;
+  // The topmost element at a point of the viewport.
+  Element elementFromPoint(double x, double y) const;
+  std::vector<Element> elementsFromPoint(double x, double y) const;
+
+  std::vector<CSSStyleSheet> styleSheets() const;  // from <style> and <link>
+  // Sheets built in code. The document and its shadow roots can share them.
+  std::vector<CSSStyleSheet> adoptedStyleSheets() const;
+  // Replaces the list. Returns false, changing nothing, if a sheet wasn't built
+  // in code or belongs to another document.
+  bool setAdoptedStyleSheets(const std::vector<CSSStyleSheet>& sheets) const;
 };
 
 // https://developer.mozilla.org/docs/Web/API/DocumentFragment
@@ -722,7 +980,8 @@ class DocumentFragment : public Node,
 // https://developer.mozilla.org/docs/Web/API/Document
 class Document : public Node,
                  public ParentNode<Document>,
-                 public NonElementParentNode<Document> {
+                 public NonElementParentNode<Document>,
+                 public DocumentOrShadowRoot<Document> {
  public:
   Document();
   ~Document();
@@ -741,11 +1000,225 @@ class Document : public Node,
   void setTitle(std::string_view title) const;
 
   Window defaultView() const;  // the document's window
-  Element activeElement() const;  // the element with keyboard focus, or <body>
   bool hasFocus() const;
-  // The topmost element at a point of the viewport.
-  Element elementFromPoint(double x, double y) const;
-  std::vector<Element> elementsFromPoint(double x, double y) const;
+  Range createRange() const;  // JavaScript: also new Range()
+  Selection getSelection() const;
+};
+
+// Components -----------------------------------------------------------------
+
+// https://developer.mozilla.org/docs/Web/API/ShadowRoot
+// An element's private tree: styles and ids don't cross its border.
+class ShadowRoot : public DocumentFragment,
+                   public DocumentOrShadowRoot<ShadowRoot> {
+ public:
+  ShadowRoot();
+  ~ShadowRoot();
+  ShadowRoot(const ShadowRoot&);
+  ShadowRoot& operator=(const ShadowRoot&);
+
+  Element host() const;
+  std::string mode() const;  // "open" or "closed"
+  bool delegatesFocus() const;
+  std::string slotAssignment() const;  // "named" or "manual"
+  std::string innerHTML() const;
+  bool setInnerHTML(std::string_view html) const;
+};
+
+// https://developer.mozilla.org/docs/Web/API/HTMLTemplateElement
+// Markup to copy: content().cloneNode(true), then append the copy.
+class HTMLTemplateElement : public Element {
+ public:
+  DocumentFragment content() const;
+};
+
+// https://developer.mozilla.org/docs/Web/API/HTMLSlotElement
+// Where a shadow tree shows its host's children. Fires slotchange.
+class HTMLSlotElement : public Element {
+ public:
+  std::string name() const;
+  void setName(std::string_view name) const;
+  // `flatten`: look through nested slots, and include fallback content.
+  std::vector<Node> assignedNodes(bool flatten = false) const;
+  std::vector<Element> assignedElements(bool flatten = false) const;
+  // For shadow roots with slotAssignment "manual": elements and text nodes.
+  bool assign(const std::vector<Node>& nodes) const;
+};
+
+// https://developer.mozilla.org/docs/Web/API/HTMLDialogElement
+// Fires close, cancel (the user pressed Esc) and toggle.
+class HTMLDialogElement : public Element {
+ public:
+  bool open() const;
+  bool show() const;
+  // Also blocks the rest of the page. False if it can't open now (it isn't in
+  // the document, or is already open without showModal()).
+  bool showModal() const;
+  void close() const;
+  void close(std::string_view returnValue) const;
+  // Closes it as Esc does: a cancel listener can prevent it.
+  void requestClose() const;
+  std::string returnValue() const;
+  void setReturnValue(std::string_view value) const;
+  // How the user can close it: "any" (also by clicking outside),
+  // "closerequest" (Esc) or "none".
+  std::string closedBy() const;
+  void setClosedBy(std::string_view closedBy) const;
+};
+
+// Animations -----------------------------------------------------------------
+
+// https://developer.mozilla.org/docs/Web/API/Animation
+// Created by element.animate(), or by the page's CSS (getAnimations()).
+// Instead of JavaScript's `finished` promise, listen for the finish event:
+// animation.addEventListener("finish", ...). It also fires cancel and remove.
+class Animation : public EventTarget {
+ public:
+  std::string id() const;
+  void setId(std::string_view id) const;
+  std::string playState() const;  // "idle", "running", "paused" or "finished"
+  bool pending() const;
+  std::optional<double> currentTime() const;  // in milliseconds
+  bool setCurrentTime(double time) const;
+  double playbackRate() const;  // 1 normal, 2 twice as fast, -1 backwards
+  bool setPlaybackRate(double rate) const;
+  bool updatePlaybackRate(double rate) const;  // changes it without a jump
+
+  // These return false where JavaScript throws.
+  bool play() const;
+  bool pause() const;
+  bool reverse() const;
+  bool finish() const;  // jumps to the end
+  void cancel() const;  // removes the effect
+  // Writes the current look into the element's inline style.
+  bool commitStyles() const;
+  void persist() const;
+  std::string replaceState() const;  // "active", "removed" or "persisted"
+};
+
+// Ranges and selection -------------------------------------------------------
+
+// https://developer.mozilla.org/docs/Web/API/Range
+// A part of the document between two points. It follows changes to the tree.
+// Offsets count children, or UTF-16 code units inside text. Methods that throw
+// in JavaScript return false or an empty handle.
+class Range : public internal::ObjectHandle {
+ public:
+  static constexpr int START_TO_START = 0;
+  static constexpr int START_TO_END = 1;
+  static constexpr int END_TO_END = 2;
+  static constexpr int END_TO_START = 3;
+
+  Node startContainer() const;
+  unsigned startOffset() const;
+  Node endContainer() const;
+  unsigned endOffset() const;
+  bool collapsed() const;  // whether it's empty
+  Node commonAncestorContainer() const;
+
+  bool setStart(const Node& node, unsigned offset) const;
+  bool setEnd(const Node& node, unsigned offset) const;
+  bool setStartBefore(const Node& node) const;
+  bool setStartAfter(const Node& node) const;
+  bool setEndBefore(const Node& node) const;
+  bool setEndAfter(const Node& node) const;
+  void collapse(bool toStart = false) const;
+  bool selectNode(const Node& node) const;
+  bool selectNodeContents(const Node& node) const;
+
+  // -1, 0 or 1; empty if the ranges are in different trees.
+  std::optional<int> compareBoundaryPoints(int how, const Range& other) const;
+  std::optional<int> comparePoint(const Node& node, unsigned offset) const;
+  bool isPointInRange(const Node& node, unsigned offset) const;
+  bool intersectsNode(const Node& node) const;
+
+  bool deleteContents() const;
+  DocumentFragment extractContents() const;  // moves them out of the document
+  DocumentFragment cloneContents() const;
+  bool insertNode(const Node& node) const;
+  bool surroundContents(const Node& newParent) const;
+  DocumentFragment createContextualFragment(std::string_view html) const;
+  Range cloneRange() const;
+
+  std::string toString() const;  // the text inside
+  DOMRect getBoundingClientRect() const;
+  std::vector<DOMRect> getClientRects() const;
+};
+
+// https://developer.mozilla.org/docs/Web/API/Selection
+// What the user has selected, or the text cursor (document.getSelection()).
+// The document fires selectionchange when it changes.
+class Selection : public internal::ObjectHandle {
+ public:
+  Node anchorNode() const;  // where the selection began
+  unsigned anchorOffset() const;
+  Node focusNode() const;  // where it ends, maybe before the anchor
+  unsigned focusOffset() const;
+  bool isCollapsed() const;
+  unsigned rangeCount() const;  // 0 or 1
+  std::string type() const;       // "None", "Caret" or "Range"
+  std::string direction() const;  // "forward", "backward" or "none"
+  std::string toString() const;   // the selected text
+
+  Range getRangeAt(unsigned index) const;
+  void addRange(const Range& range) const;  // ignored if there is one already
+  bool removeRange(const Range& range) const;
+  void removeAllRanges() const;
+
+  bool collapse(const Node& node, unsigned offset = 0) const;  // sets the cursor
+  bool collapseToStart() const;
+  bool collapseToEnd() const;
+  bool extend(const Node& node, unsigned offset = 0) const;
+  bool setBaseAndExtent(const Node& anchor,
+                        unsigned anchorOffset,
+                        const Node& focus,
+                        unsigned focusOffset) const;
+  bool selectAllChildren(const Node& node) const;
+  bool containsNode(const Node& node, bool allowPartial = false) const;
+  void deleteFromDocument() const;
+  // E.g. modify("extend", "forward", "word").
+  void modify(std::string_view alter,
+              std::string_view direction,
+              std::string_view granularity) const;
+};
+
+// Drag and drop, clipboard ---------------------------------------------------
+
+// https://developer.mozilla.org/docs/Web/API/File
+// A file the user dropped or pasted.
+class File : public internal::ObjectHandle {
+ public:
+  std::string name() const;
+  // Where it is on disk. JavaScript doesn't tell pages this.
+  std::string path() const;
+  std::string type() const;  // MIME type, guessed from the name; may be ""
+  uint64_t size() const;
+  double lastModified() const;  // milliseconds since 1970
+};
+
+// https://developer.mozilla.org/docs/Web/API/DataTransfer
+// The data of a drag, copy, cut or paste. Use an event's one only inside its
+// listener. The data can be read in drop and paste, and written in dragstart,
+// copy and cut.
+class DataTransfer : public internal::ObjectHandle {
+ public:
+  DataTransfer();  // an empty handle
+  // JavaScript: new DataTransfer().
+  static DataTransfer create();
+
+  std::string dropEffect() const;  // "none", "copy", "move" or "link"
+  void setDropEffect(std::string_view effect) const;
+  std::string effectAllowed() const;  // "all", "copyMove"...
+  void setEffectAllowed(std::string_view effect) const;
+  std::vector<std::string> types() const;  // "text/plain", "Files"...
+  // `format` is a MIME type; "text" means text/plain.
+  std::string getData(std::string_view format) const;
+  void setData(std::string_view format, std::string_view data) const;
+  void clearData() const;
+  void clearData(std::string_view format) const;
+  // The picture that follows the pointer; x, y: where the pointer holds it.
+  void setDragImage(const Element& image, int x, int y) const;
+  std::vector<File> files() const;
 };
 
 // Forms ----------------------------------------------------------------------
@@ -918,6 +1391,39 @@ class MediaQueryList : public EventTarget {
   std::string media() const;
 };
 
+// https://developer.mozilla.org/docs/Web/API/Clipboard
+// The system clipboard. JavaScript's methods return promises and may ask the
+// user; these work at once.
+class Clipboard {
+ public:
+  Clipboard();
+  ~Clipboard();
+  Clipboard(const Clipboard&);
+  Clipboard& operator=(const Clipboard&);
+
+  std::string readText() const;
+  bool writeText(std::string_view text) const;
+
+ private:
+  friend class Navigator;
+  EventTarget window_;
+};
+
+// https://developer.mozilla.org/docs/Web/API/Navigator
+class Navigator {
+ public:
+  Navigator();
+  ~Navigator();
+  Navigator(const Navigator&);
+  Navigator& operator=(const Navigator&);
+
+  Clipboard clipboard() const;
+
+ private:
+  friend class Window;
+  EventTarget window_;
+};
+
 // https://developer.mozilla.org/docs/Web/API/Window
 class Window : public EventTarget {
  public:
@@ -942,6 +1448,8 @@ class Window : public EventTarget {
   CSSStyleDeclaration getComputedStyle(const Element& element,
                                        std::string_view pseudoElement = "") const;
   MediaQueryList matchMedia(std::string_view query) const;
+  Selection getSelection() const;
+  Navigator navigator() const;
 
   // Return an id for the matching clear or cancel function; 0 if the page is
   // gone. Delays are in milliseconds.
@@ -969,6 +1477,8 @@ void cancelAnimationFrame(int id);
 CSSStyleDeclaration getComputedStyle(const Element& element,
                                      std::string_view pseudoElement = "");
 MediaQueryList matchMedia(std::string_view query);
+Selection getSelection();
+Navigator navigator();
 
 // Threads ---------------------------------------------------------------------
 
@@ -1240,6 +1750,16 @@ template <>
 Window EventTarget::as<Window>() const;
 template <>
 MediaQueryList EventTarget::as<MediaQueryList>() const;
+template <>
+ShadowRoot EventTarget::as<ShadowRoot>() const;
+template <>
+HTMLTemplateElement EventTarget::as<HTMLTemplateElement>() const;
+template <>
+HTMLSlotElement EventTarget::as<HTMLSlotElement>() const;
+template <>
+HTMLDialogElement EventTarget::as<HTMLDialogElement>() const;
+template <>
+Animation EventTarget::as<Animation>() const;
 
 }  // namespace keno
 

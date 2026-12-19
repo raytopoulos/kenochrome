@@ -147,6 +147,22 @@ StyleRef::StyleRef(blink::CSSStyleDeclaration* s, blink::ExecutionContext* c)
     : style(s), context(c) {}
 StyleRef::~StyleRef() = default;
 
+ObjectRef::ObjectRef(blink::ScriptWrappable* o) : object(o) {}
+ObjectRef::~ObjectRef() = default;
+
+ObjectHandle::ObjectHandle() = default;
+ObjectHandle::~ObjectHandle() = default;
+ObjectHandle::ObjectHandle(const ObjectHandle&) = default;
+ObjectHandle& ObjectHandle::operator=(const ObjectHandle&) = default;
+
+ObjectHandle::operator bool() const {
+  return Access::GetObject(*this) != nullptr;
+}
+
+bool ObjectHandle::operator==(const ObjectHandle& other) const {
+  return Access::GetObject(*this) == Access::GetObject(other);
+}
+
 struct ListenerRef {
   explicit ListenerRef(KenoEventListener* l) : listener(l) {}
   blink::Persistent<KenoEventListener> listener;
@@ -1694,29 +1710,9 @@ Window Document::defaultView() const {
   return Access::Wrap<Window>(d ? d->domWindow() : nullptr);
 }
 
-Element Document::activeElement() const {
-  auto* d = GetAs<blink::Document>(*this);
-  return Access::Wrap<Element>(d ? d->activeElement() : nullptr);
-}
-
 bool Document::hasFocus() const {
   auto* d = GetAs<blink::Document>(*this);
   return d && d->hasFocus();
-}
-
-Element Document::elementFromPoint(double x, double y) const {
-  auto* d = GetAs<blink::Document>(*this);
-  return Access::Wrap<Element>(d ? d->elementFromPoint(x, y) : nullptr);
-}
-
-std::vector<Element> Document::elementsFromPoint(double x, double y) const {
-  std::vector<Element> result;
-  if (auto* d = GetAs<blink::Document>(*this)) {
-    for (const auto& element : d->elementsFromPoint(x, y)) {
-      result.push_back(Access::Wrap<Element>(element.Get()));
-    }
-  }
-  return result;
 }
 
 // Entry point and page lifetime ------------------------------------------------

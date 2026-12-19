@@ -14,4 +14,5 @@ void kenoMain(Document document) {
   RunButtonTest(document);
   RunDomTest(document);
   RunWindowTest(document);
+  RunRichTest(document);
 }

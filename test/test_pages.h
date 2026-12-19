@@ -12,5 +12,6 @@
 void RunButtonTest(keno::Document document);  // test/button.html
 void RunDomTest(keno::Document document);     // test/dom.html
 void RunWindowTest(keno::Document document);  // test/window.html
+void RunRichTest(keno::Document document);    // test/rich.html
 
 #endif  // KENOCHROME_TEST_TEST_PAGES_H_

@@ -54,3 +54,19 @@ index 2b891ab39f..aec4c3203c 100644
  
    sources = [
      "core_initializer.cc",
+diff --git a/third_party/blink/renderer/core/dom/text.cc b/third_party/blink/renderer/core/dom/text.cc
+index 070160d636..4df60c2adf 100644
+--- a/third_party/blink/renderer/core/dom/text.cc
++++ b/third_party/blink/renderer/core/dom/text.cc
+@@ -157,7 +157,10 @@ Text* Text::splitText(unsigned offset, ExceptionState& exception_state) {
+ 
+   // [NewObject] must always create a new wrapper.  Check that a wrapper
+   // does not exist yet.
+-  DCHECK(DOMDataStore::GetWrapper(GetDocument().GetAgent().isolate(), new_text)
++  // kenochrome: only when JavaScript is running. The check needs its context,
++  // and kenochrome's C++ API also gets here without one.
++  DCHECK(!GetDocument().GetAgent().isolate()->InContext() ||
++         DOMDataStore::GetWrapper(GetDocument().GetAgent().isolate(), new_text)
+              .IsEmpty());
+ 
+   return new_text;

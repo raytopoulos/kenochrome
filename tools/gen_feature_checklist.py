@@ -285,6 +285,96 @@ SUPPORTED = {
        for m in ("target", "isIntersecting", "intersectionRatio",
                  "boundingClientRect", "intersectionRect", "rootBounds",
                  "time")},
+    # Events, Tier 3
+    "DragEvent.dataTransfer": None,
+    "ClipboardEvent.clipboardData": None,
+    "ToggleEvent.oldState": None,
+    "ToggleEvent.newState": None,
+    "AnimationEvent.animationName": None,
+    "TransitionEvent.propertyName": None,
+    **{f"{i}.{m}": None
+       for i in ("AnimationEvent", "TransitionEvent")
+       for m in ("elapsedTime", "pseudoElement")},
+    # Components: templates, shadow trees, slots
+    "HTMLTemplateElement.content": None,
+    "Element.attachShadow":
+        "no customElementRegistry and referenceTarget options",
+    "Element.shadowRoot": None,
+    "Element.slot": None,
+    "Element.assignedSlot": None,
+    **{f"ShadowRoot.{m}": None
+       for m in ("mode", "host", "innerHTML", "delegatesFocus",
+                 "slotAssignment", "firstElementChild", "lastElementChild",
+                 "childElementCount", "querySelector", "querySelectorAll",
+                 "append", "prepend", "replaceChildren", "getElementById",
+                 "activeElement", "elementFromPoint", "elementsFromPoint")},
+    "ShadowRoot.children": "a snapshot (std::vector), not live",
+    **{f"HTMLSlotElement.{m}": None
+       for m in ("name", "assignedNodes", "assignedElements", "assign")},
+    # Dialogs and popovers
+    "HTMLDialogElement.open": "read only",
+    "HTMLDialogElement.requestClose": "no returnValue argument",
+    **{f"HTMLDialogElement.{m}": None
+       for m in ("returnValue", "closedBy", "show", "showModal", "close")},
+    **{f"HTMLElement.{m}": None
+       for m in ("popover", "showPopover", "hidePopover")},
+    "HTMLElement.togglePopover": "no source option",
+    # Style sheets
+    **{f"{i}.{m}": "a snapshot (std::vector), not live"
+       for i in ("Document", "ShadowRoot")
+       for m in ("styleSheets", "adoptedStyleSheets")},
+    "CSSStyleSheet.constructor": "takes the CSS text; no baseURL option",
+    "CSSStyleSheet.cssRules": "a snapshot (std::vector), not live",
+    **{f"CSSStyleSheet.{m}": None
+       for m in ("insertRule", "deleteRule", "replaceSync")},
+    "StyleSheet.ownerNode": None,
+    "StyleSheet.disabled": None,
+    "CSSRule.cssText": "read only",
+    **{f"CSSRule.{m}": None for m in ("type", "parentRule", "parentStyleSheet")},
+    **{f"{i}.cssRules": "a snapshot (std::vector), not live"
+       for i in ("CSSGroupingRule", "CSSStyleRule")},
+    "CSSStyleRule.selectorText": None,
+    "CSSStyleRule.style": None,
+    # Animations
+    "Element.animate": "keyframes as a list; no timeline and range options",
+    "Element.getAnimations": None,
+    "Animation.currentTime": "in milliseconds; can't be set to null",
+    **{f"Animation.{m}": None
+       for m in ("playbackRate", "playState", "replaceState", "pending", "id",
+                 "commitStyles", "finish", "play", "pause", "reverse",
+                 "updatePlaybackRate", "persist", "cancel")},
+    # Ranges and selection
+    "Document.createRange": None,
+    "Document.getSelection": None,
+    "Window.getSelection": None,
+    **{f"AbstractRange.{m}": "on Range"
+       for m in ("startContainer", "endContainer", "startOffset", "endOffset",
+                 "collapsed")},
+    **{f"Range.{m}": None
+       for m in ("commonAncestorContainer", "setStart", "setEnd",
+                 "setStartBefore", "setStartAfter", "setEndBefore",
+                 "setEndAfter", "collapse", "selectNode", "selectNodeContents",
+                 "compareBoundaryPoints", "deleteContents", "extractContents",
+                 "cloneContents", "insertNode", "surroundContents",
+                 "cloneRange", "isPointInRange", "comparePoint",
+                 "intersectsNode", "getBoundingClientRect",
+                 "createContextualFragment")},
+    "Range.getClientRects": "a std::vector",
+    **{f"Selection.{m}": None
+       for m in ("anchorNode", "anchorOffset", "focusNode", "focusOffset",
+                 "isCollapsed", "rangeCount", "type", "direction",
+                 "getRangeAt", "addRange", "removeRange", "removeAllRanges",
+                 "collapse", "collapseToStart", "collapseToEnd", "extend",
+                 "setBaseAndExtent", "selectAllChildren", "deleteFromDocument",
+                 "containsNode", "modify")},
+    # Drag and drop, clipboard (navigator.clipboard is outside this list)
+    "Window.navigator": "clipboard().readText() and writeText() only",
+    "DataTransfer.constructor": "DataTransfer::create()",
+    "DataTransfer.types": "a std::vector",
+    "DataTransfer.files": "a std::vector",
+    **{f"DataTransfer.{m}": None
+       for m in ("dropEffect", "effectAllowed", "setDragImage", "getData",
+                 "setData", "clearData")},
 }
 
 IFACE_DESC = {

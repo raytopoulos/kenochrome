@@ -108,6 +108,22 @@ Timers, animation frames and observers work as in JavaScript: `setTimeout`,
 `MutationObserver observer(...)`. Form fields have their own classes:
 `element.as<HTMLInputElement>().value()`.
 
+A component is a template, a shadow tree and a style sheet:
+
+```cpp
+CSSStyleSheet theme("h3 { color: steelblue }");
+ShadowRoot root = element.attachShadow();
+root.setAdoptedStyleSheets({theme});
+root.append(document.getElementById("card")
+                .as<HTMLTemplateElement>().content().cloneNode(true));
+
+element.animate({{{"opacity", "0"}}, {{"opacity", "1"}}}, {.duration = 300});
+```
+
+Where JavaScript returns a promise, the C++ API has an event
+(`animation.addEventListener("finish", ...)`) or returns the value at once
+(`navigator().clipboard().readText()`).
+
 The DOM belongs to the main thread. Other threads send data to it through a
 `Channel`, like a JavaScript worker's `postMessage()`:
 
@@ -126,7 +142,7 @@ JavaScript's DOMContentLoaded would fire). How the JavaScript API maps to C++
 `KenoApi.h`; `FEATURE_CHECKLIST.md` lists which DOM features are supported.
 
 The program's files are set with `keno_program` in `args.gn`. The default is
-the test program in `test/`, which handles three pages:
+the test program in `test/`, which handles four pages:
 
 ```powershell
 ..\out\Default\kenochrome.exe test\button.html
@@ -139,9 +155,14 @@ the test program in `test/`, which handles three pages:
 ..\out\Default\kenochrome.exe test\window.html
 ```
 
-`test/dom.html` (the tree, classes and events) and `test/window.html` (timers,
-threads, forms, measuring and observers) check the API and list the results;
-the window title shows how many passed.
+```powershell
+..\out\Default\kenochrome.exe test\rich.html
+```
+
+`test/dom.html` (the tree, classes and events), `test/window.html` (timers,
+threads, forms, measuring and observers) and `test/rich.html` (components, style
+sheets, animations, dialogs, drag and drop, clipboard and selection) check the
+API and list the results; the window title shows how many passed.
 
 ## Debugging
 

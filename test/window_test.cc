@@ -19,61 +19,10 @@ using namespace keno;
 #include <thread>
 #include <vector>
 
+#include "kenochrome/test/results.h"
 #include "kenochrome/test/test_pages.h"
 
 namespace {
-
-// Shared by the functions that report results. They are all released with the
-// page, and this with them.
-class Results {
- public:
-  explicit Results(Document document)
-      : document_(document), list_(document.getElementById("results")) {}
-
-  void check(bool ok, const std::string& what) {
-    ++total_;
-    passed_ += ok;
-    Element item = document_.createElement("li");
-    item.classList().add(ok ? "pass" : "fail");
-    item.setTextContent(what);
-    list_.append(item);
-  }
-
-  // Announces a result that comes later.
-  void expect(const std::string& what) { waiting_.push_back(what); }
-
-  // Reports one; repeated reports are ignored.
-  void arrive(const std::string& what, bool ok) {
-    auto it = std::find(waiting_.begin(), waiting_.end(), what);
-    if (it == waiting_.end()) {
-      return;
-    }
-    waiting_.erase(it);
-    check(ok, what);
-    if (waiting_.empty()) {
-      showTitle();
-    }
-  }
-
-  // Whatever hasn't arrived by now failed.
-  void giveUp() {
-    for (const std::string& what : std::vector<std::string>(waiting_)) {
-      arrive(what, false);
-    }
-  }
-
- private:
-  void showTitle() {
-    document_.setTitle("window test: " + std::to_string(passed_) + "/" +
-                       std::to_string(total_) + " passed");
-  }
-
-  Document document_;
-  Element list_;
-  std::vector<std::string> waiting_;
-  int passed_ = 0;
-  int total_ = 0;
-};
 
 using SharedResults = std::shared_ptr<Results>;
 
@@ -527,7 +476,7 @@ void RunWindowTest(Document document) {
   if (!document.getElementById("greet")) {
     return;  // Another page: nothing to do.
   }
-  auto results = std::make_shared<Results>(document);
+  auto results = std::make_shared<Results>(document, "window test");
   CheckWindow(document, *results);
   CheckMeasuring(document, *results);
   CheckStyles(document, *results);
