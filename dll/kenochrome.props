@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 George Raftopoulos
+     Use of this source code is governed by a BSD-style license that can be
+     found in the LICENSE file. -->
+
+<!-- Everything a Visual Studio project needs to use kenochrome.dll. Add it in
+     Property Manager (Add Existing Property Sheet), or import it in the .vcxproj
+     like examples/visual_studio does. 64-bit (x64) projects only. -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <KenoDir>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\'))</KenoDir>
+    <!-- Where kenochrome.dll was built. -->
+    <KenoEngineDir Condition="'$(KenoEngineDir)' == ''">$([System.IO.Path]::GetFullPath('$(KenoDir)..\out\Default\'))</KenoEngineDir>
+    <!-- F5 and Ctrl+F5: find kenochrome.dll without copying it. -->
+    <LocalDebuggerEnvironment>PATH=$(KenoEngineDir);%PATH%</LocalDebuggerEnvironment>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(KenoDir)api;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <!-- Texts given to the API are UTF-8. -->
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>$(KenoEngineDir);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <!-- The page's thread gets the program's stack size. Chromium needs 8 MB
+           for deeply nested pages; the usual 1 MB can overflow. -->
+      <StackReserveSize>8388608</StackReserveSize>
+      <!-- No console window, but still start at main(). -->
+      <SubSystem>Windows</SubSystem>
+      <EntryPointSymbol>mainCRTStartup</EntryPointSymbol>
+    </Link>
+    <Manifest>
+      <AdditionalManifestFiles>$(MSBuildThisFileDirectory)kenochrome.manifest;%(AdditionalManifestFiles)</AdditionalManifestFiles>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <!-- Windows has a different icuuc.dll in System32, which it finds before the
+         ones in PATH. The program's own folder comes first, so put Chromium's
+         there. -->
+    <CopyFileToFolders Include="$(KenoEngineDir)icuuc.dll" Condition="Exists('$(KenoEngineDir)icuuc.dll')">
+      <DestinationFolders>$(OutDir)</DestinationFolders>
+      <Visible>false</Visible>
+    </CopyFileToFolders>
+  </ItemGroup>
+</Project>

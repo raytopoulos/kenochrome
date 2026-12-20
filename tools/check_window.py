@@ -14,12 +14,17 @@ Run it after updating Chromium, with the test program built:
 
   py tools/check_window.py [path to kenochrome.exe]
 
+Or check kenochrome.dll, with the dll_test program built in Visual Studio:
+
+  py tools/check_window.py --dll examples/visual_studio/dll_test/build/Release/dll_test.exe
+
 Windows only for now. Windows open and close by themselves; leave them alone
 while it runs. Exits with 1 if anything failed.
 """
 
 import ctypes
 import ctypes.wintypes as wt
+import os
 import pathlib
 import socket
 import subprocess
@@ -148,14 +153,14 @@ p {{ font-family: f; background: url({url}/background.png) }}</style>
 <div style="background: tomato; width: 300px; height: 100px"></div>'''
 
 
-def check(exe, page, switches, settle=0):
+def check(exe, page, switches, env, settle=0):
     """Opens |page| and returns what went wrong, or None."""
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
         process = subprocess.Popen(
             # Chromium doesn't draw pages in windows that others cover.
             [exe, '--disable-backgrounding-occluded-windows',
              f'--user-data-dir={profile}', *switches, page],
-            stderr=subprocess.DEVNULL)
+            env=env, stderr=subprocess.DEVNULL)
         try:
             window, pixels = None, 0
             deadline = time.monotonic() + TIMEOUT
@@ -186,8 +191,18 @@ def check(exe, page, switches, settle=0):
 def main():
     if sys.platform != 'win32':
         sys.exit('check_window.py only works on Windows for now.')
-    exe = (sys.argv[1] if len(sys.argv) > 1 else
-           str(REPO.parent / 'out' / 'Default' / 'kenochrome.exe'))
+    out_dir = REPO.parent / 'out' / 'Default'
+    arguments = sys.argv[1:]
+    modes, env = MODES, None
+    if arguments[:1] == ['--dll']:
+        arguments = arguments[1:]
+        if not arguments:
+            sys.exit(__doc__)
+        # The DLL only works in one process. Let the program find it.
+        modes = {m: s for m, s in MODES.items() if m.startswith('one process')}
+        env = dict(os.environ, PATH=f'{out_dir};{os.environ["PATH"]}')
+    exe = os.path.abspath(arguments[0] if arguments else
+                          out_dir / 'kenochrome.exe')
     failed = 0
 
     def report(name, problem):
@@ -196,16 +211,18 @@ def main():
         print(f'FAIL  {name}: {problem}' if problem else f'ok    {name}',
               flush=True)
 
-    for mode, switches in MODES.items():
+    for mode, switches in modes.items():
         report(f'shows the page ({mode})',
-               check(exe, str(REPO / 'test' / 'button.html'), switches))
+               check(exe, str(REPO / 'test' / 'button.html'), switches, env))
 
-    for mode in ['several processes, GPU', 'one process, GPU']:
+    for mode in modes:
+        if 'GPU' not in mode:
+            continue
         server = Server()
         with tempfile.TemporaryDirectory() as folder:
             page = pathlib.Path(folder) / 'network.html'
             page.write_text(network_page(server.url), encoding='utf-8')
-            problem = check(exe, str(page), MODES[mode], settle=SETTLE)
+            problem = check(exe, str(page), modes[mode], env, settle=SETTLE)
         if not problem and server.connections:
             problem = f'the page made {server.connections} connections'
         report(f'stays off the network ({mode})', problem)

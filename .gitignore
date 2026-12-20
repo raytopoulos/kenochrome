@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 siso_result.json
+examples/visual_studio/*/build/
+.vs/
+*.vcxproj.user

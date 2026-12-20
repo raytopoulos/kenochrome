@@ -18,6 +18,7 @@
 #include "url/gurl.h"
 
 #if BUILDFLAG(IS_WIN)
+#include "gpu/config/gpu_switches.h"
 #include "ui/gl/gl_switches.h"
 #endif
 
@@ -72,6 +73,14 @@ std::optional<int> KenoMainDelegate::BasicStartupComplete() {
          command_line->HasSwitch(switches::kInProcessGPU)) &&
         !command_line->HasSwitch(switches::kDisableGpu)) {
       command_line->AppendSwitch(switches::kDisableDirectComposition);
+      // Without DirectComposition, Graphite (Skia's newer GPU backend) draws to
+      // the window in a way that sometimes fails when the window is resized
+      // while the page changes: "ResizeBuffers failed", and the GPU context has
+      // to be created again. Skia's older backend, Ganesh, doesn't have this
+      // problem. --enable-skia-graphite still turns Graphite on.
+      if (!command_line->HasSwitch(switches::kEnableSkiaGraphite)) {
+        command_line->AppendSwitch(switches::kDisableSkiaGraphite);
+      }
     }
 #endif
 

@@ -146,6 +146,46 @@ struct Access {
     return handle;
   }
 
+  // For dll/: the reference inside a handle, and a handle of class T around a
+  // reference.
+  static const std::shared_ptr<TargetRef>& RefOf(const EventTarget& handle) {
+    return handle.ref_;
+  }
+  static const std::shared_ptr<EventRef>& RefOf(const Event& handle) {
+    return handle.ref_;
+  }
+  static const std::shared_ptr<ObjectRef>& RefOf(const ObjectHandle& handle) {
+    return handle.ref_;
+  }
+  static const std::shared_ptr<StyleRef>& RefOf(
+      const CSSStyleDeclaration& handle) {
+    return handle.ref_;
+  }
+  template <typename T>
+  static T WithRef(const std::shared_ptr<TargetRef>& ref) {
+    T handle;
+    static_cast<EventTarget&>(handle).ref_ = ref;
+    return handle;
+  }
+  template <typename T>
+  static T WithRef(const std::shared_ptr<EventRef>& ref) {
+    T handle;
+    static_cast<Event&>(handle).ref_ = ref;
+    return handle;
+  }
+  template <typename T>
+  static T WithRef(const std::shared_ptr<ObjectRef>& ref) {
+    T handle;
+    static_cast<ObjectHandle&>(handle).ref_ = ref;
+    return handle;
+  }
+  template <typename T>
+  static T WithRef(const std::shared_ptr<StyleRef>& ref) {
+    T handle;
+    handle.ref_ = ref;
+    return handle;
+  }
+
   static blink::EventTarget* Get(const EventTarget& handle) {
     const auto& ref = handle.ref_;
     return ref ? ref->target.Get() : nullptr;

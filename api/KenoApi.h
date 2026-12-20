@@ -8,7 +8,16 @@
 // so that MDN's documentation applies. This header includes nothing from
 // Chromium: the classes are small handles to the engine's own objects.
 //
-// Prototype: written by hand in the shape the IDL generator will produce.
+// Programs use it in one of two ways, with the same code:
+// - With kenochrome.dll: any C++20 compiler, such as a Visual Studio project.
+//   Include this header and link kenochrome.dll.lib; see "Using the DLL" in
+//   README.md. The classes are then inline code over the DLL's C functions
+//   (dll/keno_client.h, included at the end of this file).
+// - Built together with the engine, by Chromium's build: see keno_program in
+//   BUILD.gn, which defines KENO_WITH_ENGINE.
+//
+// Prototype: written by hand in the shape the IDL generator will produce. After
+// changing it, run tools/gen_c_api.py, which updates the DLL's C functions.
 //
 // How JavaScript maps to C++ here:
 // - Classes and inheritance follow the WebIDL: Element and Document both
@@ -1774,7 +1783,12 @@ struct LaunchOptions {
   // false: Chromium's usual separate processes. Each one starts your program
   // again, so main() should do nothing before run(), and kenoMain() runs in a
   // different process than your main().
+  // kenochrome.dll only supports true, which is its default.
+#if defined(KENO_WITH_ENGINE)
   bool singleProcess = false;
+#else
+  bool singleProcess = true;
+#endif
 
   // true: draw with the GPU. false: draw on the CPU, which uses less memory.
   bool gpu = true;
@@ -1798,5 +1812,9 @@ int run(int argc, char** argv, const LaunchOptions& options = {});
 // once the main frame's document is parsed (when JavaScript's DOMContentLoaded
 // fires), for every page loaded in the main frame.
 void kenoMain(keno::Document document);
+
+#if !defined(KENO_WITH_ENGINE)
+#include "../dll/keno_client.h"
+#endif
 
 #endif  // KENOCHROME_API_KENOAPI_H_

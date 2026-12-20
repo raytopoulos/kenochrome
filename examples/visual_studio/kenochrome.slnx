@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="hello/hello.vcxproj" />
+  <Project Path="dll_test/dll_test.vcxproj" />
+</Solution>

@@ -195,6 +195,53 @@ can't reach the network (Windows only for now):
 py tools\check_window.py
 ```
 
+## Using the DLL (Visual Studio)
+
+`kenochrome.dll` is the engine as a library, so a program can be an ordinary
+Visual Studio project with the same code as above. Build the DLL once:
+
+```powershell
+autoninja -C out/Default kenochrome_dll
+```
+
+(in a full Chromium checkout, from `src\`; with bootstrap's engine it is
+`.\build.ps1 kenochrome_dll`). Then open
+`examples/visual_studio/kenochrome.slnx` and run `hello`, or set up your own
+x64 C++ project:
+
+1. Add `dll/kenochrome.props` to it in **View > Other Windows > Property
+   Manager**. It sets the include and library folders, C++20, and what Chromium
+   needs from a program (an 8 MB stack and the application manifest).
+2. `#include "KenoApi.h"`, and define `main()` and `kenoMain()`.
+
+Debug and Release, and any recent Microsoft compiler, work with the same DLL.
+C++ types can't cross between compilers, so the classes in `KenoApi.h` are
+compiled into your program and call the DLL through plain C functions
+(`dll/keno_c_api.h`), which other languages can use as well. Rebuild your program
+when the DLL's API changes: `run()` refuses to start if the two differ.
+
+Limits for now:
+
+- Everything runs in your program's process (`singleProcess` is always `true`).
+- The DLL needs the hundreds of other DLLs next to it in `out\Default`. Running
+  from Visual Studio finds them there. To start the program outside of it, add
+  `out\Default` to `PATH`.
+- `kenochrome.props` copies Chromium's `icuuc.dll` next to your program. Without
+  it, Windows finds its own `icuuc.dll` in `System32` first, and the program
+  stops with "entry point not found".
+
+`examples/visual_studio/dll_test` is the test program described above, using the
+DLL. Give it a test page in **Debugging > Command Arguments**, and check its
+window with:
+
+```powershell
+py tools\check_window.py --dll examples\visual_studio\dll_test\build\Release\dll_test.exe
+```
+
+After changing `KenoApi.h`, run `py tools\gen_c_api.py`. It writes the C function
+and the inline code of each ordinary method, and stops with an error at one it
+can't translate.
+
 ## Debugging
 
 Pages have no JavaScript, but DevTools still works from a normal Chrome:
@@ -211,6 +258,8 @@ Open `chrome://inspect` in Chrome and click **inspect**.
 |---|---|
 | `api/KenoApi.h` | the C++ DOM API programs use |
 | `app/`, `browser/`, `renderer/` | kenochrome's C++ code |
+| `dll/` | `kenochrome.dll`'s C functions, and what programs need to use it |
+| `examples/visual_studio/` | Visual Studio projects that use the DLL |
 | `test/` | test pages and the test program |
 | `BUILD.gn` | kenochrome's build targets |
 | `engine/manifest.json` | pinned Chromium subset: repos, directories, tools |
@@ -220,6 +269,7 @@ Open `chrome://inspect` in Chrome and click **inspect**.
 | `tools/bootstrap.py` | sets up the engine |
 | `tools/build.py` | builds without depot_tools |
 | `tools/check_window.py` | checks that the window shows the page |
+| `tools/gen_c_api.py` | writes the repetitive part of `dll/` from `KenoApi.h` |
 | `tools/export_manifest.py` | maintainers: regenerates `engine/` |
 
 ## Updating Chromium (maintainers)

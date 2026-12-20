@@ -24,9 +24,11 @@ declare_args() {
   ]
 }
 
-# Lets programs write #include "KenoApi.h".
+# Lets programs write #include "KenoApi.h". KENO_WITH_ENGINE: the program is
+# linked with the engine, so KenoApi.h's classes don't go through the DLL.
 config("keno_api_include") {
   include_dirs = [ "api" ]
+  defines = [ "KENO_WITH_ENGINE" ]
 }
 
 # The API's implementation uses Blink's internal classes, the way Blink's own
@@ -95,7 +97,8 @@ source_set("keno_program") {
   public_deps = [ ":keno_api" ]
 }
 
-executable("kenochrome") {
+# Starts the engine: keno::run() and kenochrome's browser code.
+source_set("keno_app") {
   testonly = true
 
   sources = [
@@ -108,12 +111,11 @@ executable("kenochrome") {
     "browser/keno_content_browser_client.h",
   ]
 
-  # An executable exports no headers; keep them all private.
+  # Programs only need KenoApi.h.
   public = []
 
   deps = [
     ":keno_api",
-    ":keno_program",
     ":keno_renderer",
     "//base",
     "//content/public/app",
@@ -140,11 +142,25 @@ executable("kenochrome") {
 
   if (is_win) {
     deps += [
-      "//build/win:default_exe_manifest",
+      "//gpu/config",
       "//sandbox",
       "//sandbox/win:common",
       "//ui/gl",
     ]
+  }
+}
+
+# keno_program linked with the engine.
+executable("kenochrome") {
+  testonly = true
+
+  deps = [
+    ":keno_app",
+    ":keno_program",
+  ]
+
+  if (is_win) {
+    deps += [ "//build/win:default_exe_manifest" ]
     configs -= [ "//build/config/win:console" ]
     configs += [
       "//build/config/win:windowed",
@@ -157,5 +173,43 @@ executable("kenochrome") {
     # A window program normally starts at WinMain(). Start at main(), so that
     # programs look the same on every system.
     ldflags += [ "/ENTRY:mainCRTStartup" ]
+  }
+}
+
+# The C functions behind kenochrome.dll (dll/keno_c_api.h). Programs call them
+# through KenoApi.h's classes.
+source_set("keno_c_api") {
+  sources = [
+    "dll/keno_c_api.cc",
+    "dll/keno_c_api.h",
+    "dll/keno_c_api_convert.h",
+    "dll/keno_c_api_dom.cc",
+    "dll/keno_c_api_dom.h",
+  ]
+  defines = [ "KENO_DLL_IMPLEMENTATION" ]
+  configs += [ ":inside_blink" ]
+
+  # For the same reason as in keno_api.
+  check_includes = false
+  deps = [
+    ":keno_api",
+    "//base",
+    "//third_party/blink/public:blink",
+    "//third_party/blink/renderer/core",
+  ]
+}
+
+# The engine as a library for programs that are built elsewhere, such as in
+# Visual Studio: kenochrome.dll and kenochrome.dll.lib. Build it with
+#   autoninja -C out/Default kenochrome_dll
+shared_library("kenochrome_dll") {
+  testonly = true
+  output_name = "kenochrome"
+  deps = [
+    ":keno_app",
+    ":keno_c_api",
+  ]
+  if (is_win) {
+    configs += [ "//build/config/win:delayloads" ]
   }
 }
