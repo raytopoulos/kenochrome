@@ -8,7 +8,8 @@
 #   root_extra_deps = [ "//kenochrome" ]
 
 declare_args() {
-  # The program kenochrome runs: C++ files, one of which defines kenoMain().
+  # The program kenochrome runs: C++ files that define main() and
+  # kenoMain().
   # Set it in args.gn to build your own, e.g.
   # keno_program = [ "//my_app/main.cc", "//my_app/widgets.cc" ]
   keno_program = [
@@ -88,7 +89,7 @@ source_set("keno_renderer") {
   ]
 }
 
-# The program: see keno_program above.
+# The program: see keno_program above. It defines main() and kenoMain().
 source_set("keno_program") {
   sources = keno_program
   public_deps = [ ":keno_api" ]
@@ -98,9 +99,11 @@ executable("kenochrome") {
   testonly = true
 
   sources = [
-    "app/keno_main.cc",
     "app/keno_main_delegate.cc",
     "app/keno_main_delegate.h",
+    "app/keno_run.cc",
+    "browser/keno_blocked_url_loader_factory.cc",
+    "browser/keno_blocked_url_loader_factory.h",
     "browser/keno_content_browser_client.cc",
     "browser/keno_content_browser_client.h",
   ]
@@ -109,6 +112,7 @@ executable("kenochrome") {
   public = []
 
   deps = [
+    ":keno_api",
     ":keno_program",
     ":keno_renderer",
     "//base",
@@ -117,7 +121,15 @@ executable("kenochrome") {
     "//content/public/common",
     "//content/shell:content_shell_app",
     "//content/shell:content_shell_lib",
+    "//mojo/public/cpp/bindings",
+    "//net",
+    "//services/network/public/cpp",
+    "//services/network/public/cpp:cpp_base",
+    "//services/network/public/cpp:flags_and_switches",
+    "//services/network/public/mojom",
+    "//services/network/public/mojom:url_loader_base",
     "//third_party/blink/public/common",
+    "//url",
   ]
 
   data_deps = [
@@ -131,6 +143,7 @@ executable("kenochrome") {
       "//build/win:default_exe_manifest",
       "//sandbox",
       "//sandbox/win:common",
+      "//ui/gl",
     ]
     configs -= [ "//build/config/win:console" ]
     configs += [
@@ -140,5 +153,9 @@ executable("kenochrome") {
 
     # 8 MB initial stack, like chrome.exe and content_shell.exe.
     ldflags = [ "/STACK:0x800000" ]
+
+    # A window program normally starts at WinMain(). Start at main(), so that
+    # programs look the same on every system.
+    ldflags += [ "/ENTRY:mainCRTStartup" ]
   }
 }

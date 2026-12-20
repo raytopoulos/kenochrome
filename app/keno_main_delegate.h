@@ -6,8 +6,10 @@
 #define KENOCHROME_APP_KENO_MAIN_DELEGATE_H_
 
 #include <memory>
+#include <optional>
 
 #include "content/shell/app/shell_main_delegate.h"
+#include "kenochrome/api/KenoApi.h"
 
 namespace kenochrome {
 
@@ -19,18 +21,21 @@ class KenoContentRendererClient;
 // kenochrome code over time.
 class KenoMainDelegate : public content::ShellMainDelegate {
  public:
-  KenoMainDelegate();
+  explicit KenoMainDelegate(const keno::LaunchOptions& options);
   KenoMainDelegate(const KenoMainDelegate&) = delete;
   KenoMainDelegate& operator=(const KenoMainDelegate&) = delete;
   ~KenoMainDelegate() override;
 
   // content::ContentMainDelegate:
+  std::optional<int> BasicStartupComplete() override;
+  void PreSandboxStartup() override;
   bool ShouldCreateFeatureList(InvokedIn invoked_in) override;
   bool ShouldInitializeMojo(InvokedIn invoked_in) override;
   content::ContentBrowserClient* CreateContentBrowserClient() override;
   content::ContentRendererClient* CreateContentRendererClient() override;
 
  private:
+  const keno::LaunchOptions options_;
   std::unique_ptr<KenoContentBrowserClient> browser_client_;
   std::unique_ptr<KenoContentRendererClient> renderer_client_;
 };

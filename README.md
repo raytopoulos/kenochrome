@@ -89,6 +89,10 @@ applies:
 #include "KenoApi.h"
 using namespace keno;
 
+int main(int argc, char** argv) {
+  return run(argc, argv, {.page = "ui/index.html", .singleProcess = true});
+}
+
 void kenoMain(Document document) {
   Element list = document.getElementById("items");
   Element button = document.querySelector("button.add");
@@ -102,6 +106,24 @@ void kenoMain(Document document) {
   });
 }
 ```
+
+`main()` is your program's own; `run()` opens the window and returns when it is
+closed. Its options:
+
+| Option | Default | What |
+|---|---|---|
+| `page` | the command line's | the HTML file, relative to the program's folder |
+| `singleProcess` | `false` | `true`: everything runs in your program's process |
+| `gpu` | `true` | `false`: draw on the CPU, which uses less memory |
+
+In a single process, `kenoMain()` shares its memory with `main()`, but runs on
+another thread. With several processes, Chromium starts your program again for
+each of them, so `main()` should do nothing before `run()`, and `kenoMain()`
+can't see `main()`'s data. A single process has no sandbox, and a crash anywhere
+closes the program.
+
+Pages can only use local files. `http`, `https` and every other network request
+fails; a program that needs the network uses a library of its own.
 
 Timers, animation frames and observers work as in JavaScript: `setTimeout`,
 `requestAnimationFrame`, `new MutationObserver(...)` becomes
@@ -164,6 +186,15 @@ threads, forms, measuring and observers) and `test/rich.html` (components, style
 sheets, animations, dialogs, drag and drop, clipboard and selection) check the
 API and list the results; the window title shows how many passed.
 
+The test program takes `--one-process` and `--cpu` before the page to try the
+other launch modes. The pages can't tell whether the window really shows them,
+so a script looks at the window itself in every mode, and checks that pages
+can't reach the network (Windows only for now):
+
+```powershell
+py tools\check_window.py
+```
+
 ## Debugging
 
 Pages have no JavaScript, but DevTools still works from a normal Chrome:
@@ -188,6 +219,7 @@ Open `chrome://inspect` in Chrome and click **inspect**.
 | `engine/args.gn` | default build settings |
 | `tools/bootstrap.py` | sets up the engine |
 | `tools/build.py` | builds without depot_tools |
+| `tools/check_window.py` | checks that the window shows the page |
 | `tools/export_manifest.py` | maintainers: regenerates `engine/` |
 
 ## Updating Chromium (maintainers)
@@ -197,7 +229,8 @@ This part needs a full Chromium checkout made with depot_tools:
 1. Sync the full checkout to the new Chromium version, with this repository at
    `src/kenochrome` and `root_extra_deps = [ "//kenochrome" ]` in
    `out/Default/args.gn`.
-2. Fix anything that broke, and build `kenochrome` there.
+2. Fix anything that broke, and build `kenochrome` there. Open the test pages
+   and run `tools/check_window.py`.
 3. Run:
 
    ```
@@ -213,7 +246,7 @@ This part needs a full Chromium checkout made with depot_tools:
 ## License
 
 kenochrome is under the BSD 3-Clause License: see [LICENSE](LICENSE). The parts
-derived from Chromium (`app/keno_main.cc` and `engine/patches/`) also carry
+derived from Chromium (`app/keno_run.cc` and `engine/patches/`) also carry
 Chromium's own BSD license, included in the same file.
 
 The Chromium components that bootstrap downloads keep their own licenses. The

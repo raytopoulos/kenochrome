@@ -1761,11 +1761,42 @@ HTMLDialogElement EventTarget::as<HTMLDialogElement>() const;
 template <>
 Animation EventTarget::as<Animation>() const;
 
+// How run() starts the engine.
+struct LaunchOptions {
+  // The HTML file to open (UTF-8). A relative path starts at the program's own
+  // folder, wherever it is started from. Empty: the file given on the command
+  // line.
+  std::string page;
+
+  // true: everything runs in your program's process. Uses much less memory, and
+  // kenoMain() sees the same data as main(), though on another thread: use a
+  // Channel to reach the page.
+  // false: Chromium's usual separate processes. Each one starts your program
+  // again, so main() should do nothing before run(), and kenoMain() runs in a
+  // different process than your main().
+  bool singleProcess = false;
+
+  // true: draw with the GPU. false: draw on the CPU, which uses less memory.
+  bool gpu = true;
+};
+
+// Opens the window and returns when it is closed, with the exit code for
+// main() to return. Call it once, from main(), with main()'s own arguments:
+//
+//   int main(int argc, char** argv) {
+//     return keno::run(argc, argv, {.page = "ui/index.html",
+//                                   .singleProcess = true});
+//   }
+//
+// Pages can only use local files: http, https and every other network request
+// fails.
+int run(int argc, char** argv, const LaunchOptions& options = {});
+
 }  // namespace keno
 
-// Your program's entry point, which you define. kenochrome calls it once the
-// main frame's document is parsed (when JavaScript's DOMContentLoaded fires),
-// for every page loaded in the main frame.
+// Your program's entry point in the page, which you define. kenochrome calls it
+// once the main frame's document is parsed (when JavaScript's DOMContentLoaded
+// fires), for every page loaded in the main frame.
 void kenoMain(keno::Document document);
 
 #endif  // KENOCHROME_API_KENOAPI_H_

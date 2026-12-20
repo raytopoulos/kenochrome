@@ -4,6 +4,12 @@
 
 #include "kenochrome/browser/keno_content_browser_client.h"
 
+#include <tuple>
+#include <utility>
+
+#include "base/memory/self_deleting.h"
+#include "kenochrome/browser/keno_blocked_url_loader_factory.h"
+#include "services/network/public/cpp/url_loader_factory_builder.h"
 #include "third_party/blink/public/common/web_preferences/web_preferences.h"
 
 namespace kenochrome {
@@ -22,6 +28,35 @@ void KenoContentBrowserClient::OverrideWebPreferences(
   // it, but no page script executes. Debug pages from a normal Chrome through
   // --remote-debugging-port and chrome://inspect.
   prefs->javascript_enabled = false;
+}
+
+// kenochrome draws local user interfaces and is not a web browser. A program
+// that needs the network uses a library of its own, so every request that would
+// go to the network (http, https...) fails. Files and data: URLs don't come
+// through here with |is_for_network_service| set.
+void KenoContentBrowserClient::WillCreateURLLoaderFactory(
+    content::BrowserContext* browser_context,
+    content::RenderFrameHost* frame,
+    int render_process_id,
+    URLLoaderFactoryType type,
+    const url::Origin& request_initiator,
+    const net::IsolationInfo& isolation_info,
+    std::optional<int64_t> navigation_id,
+    ukm::SourceIdObj ukm_source_id,
+    network::URLLoaderFactoryBuilder& factory_builder,
+    mojo::PendingRemote<network::mojom::TrustedURLLoaderHeaderClient>*
+        header_client,
+    bool* bypass_redirect_checks,
+    bool* disable_secure_dns,
+    network::mojom::URLLoaderFactoryOverridePtr* factory_override,
+    scoped_refptr<base::SequencedTaskRunner> navigation_response_task_runner,
+    bool is_for_network_service) {
+  if (!is_for_network_service) {
+    return;
+  }
+  // Nothing is ever passed on to |to_network|, the real network.
+  auto [receiver, to_network] = factory_builder.Append();
+  base::MakeSelfDeleting<KenoBlockedURLLoaderFactory>(std::move(receiver));
 }
 
 }  // namespace kenochrome

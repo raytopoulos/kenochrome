@@ -5,10 +5,27 @@ using namespace keno;
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// The test program: kenoMain() hands the document to each test page's code,
+// The test program. main() opens the page given on the command line:
+//   kenochrome [--one-process] [--cpu] test/button.html
+// --one-process and --cpu set the LaunchOptions. kenoMain() hands the document to each test page's code,
 // which recognizes its own page.
 
+#include <string_view>
+
 #include "kenochrome/test/test_pages.h"
+
+int main(int argc, char** argv) {
+  LaunchOptions options;
+  for (int i = 1; i < argc; ++i) {
+    std::string_view argument = argv[i];
+    if (argument == "--one-process") {
+      options.singleProcess = true;
+    } else if (argument == "--cpu") {
+      options.gpu = false;
+    }
+  }
+  return run(argc, argv, options);
+}
 
 void kenoMain(Document document) {
   RunButtonTest(document);
