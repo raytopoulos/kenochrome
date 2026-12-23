@@ -240,9 +240,12 @@ void CheckAnimations(Document document, SharedResults r) {
     r->arrive("TransitionEvent",
               e.propertyName() == "width" && e.elapsedTime() == 0.05);
   });
-  // A transition needs a style to start from, so ask for it.
-  Computed(transition, "width");
-  transition.style().setProperty("width", "20px");
+  // Transitions only start once the page is shown, after kenoMain().
+  window().requestAnimationFrame([transition](double) {
+    // A transition needs a style to start from, so ask for it.
+    Computed(transition, "width");
+    transition.style().setProperty("width", "20px");
+  });
 }
 
 void CheckDialogs(Document document, SharedResults r) {

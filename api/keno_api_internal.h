@@ -14,7 +14,14 @@ class WebLocalFrame;
 
 namespace keno::internal {
 
-// Calls the program's kenoMain() with |frame|'s document. Main thread only.
+// Called when |frame|'s new document has its first element and nothing else:
+// lets scripts::handle()'s functions run its scripts. |hide_until_ready| keeps
+// the page from being drawn until RunMain() has finished.
+void BeginPage(blink::WebLocalFrame* frame,
+               const void* owner,
+               bool hide_until_ready);
+
+// Runs the deferred scripts, then calls the program's kenoMain() with |frame|'s document. Main thread only.
 // |owner| identifies the frame: the listeners, timers, observers and channels
 // that kenoMain() and the functions it gives to the API create belong to it.
 void RunMain(blink::WebLocalFrame* frame, const void* owner);

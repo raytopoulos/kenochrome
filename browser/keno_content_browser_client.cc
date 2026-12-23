@@ -7,8 +7,10 @@
 #include <tuple>
 #include <utility>
 
+#include "base/command_line.h"
 #include "base/memory/self_deleting.h"
 #include "kenochrome/browser/keno_blocked_url_loader_factory.h"
+#include "kenochrome/browser/keno_browser_main_parts.h"
 #include "services/network/public/cpp/url_loader_factory_builder.h"
 #include "third_party/blink/public/common/web_preferences/web_preferences.h"
 
@@ -16,6 +18,23 @@ namespace kenochrome {
 
 KenoContentBrowserClient::KenoContentBrowserClient() = default;
 KenoContentBrowserClient::~KenoContentBrowserClient() = default;
+
+std::unique_ptr<content::BrowserMainParts>
+KenoContentBrowserClient::CreateBrowserMainParts(bool is_integration_test) {
+  auto main_parts = std::make_unique<KenoBrowserMainParts>();
+  set_browser_main_parts(main_parts.get());
+  return main_parts;
+}
+
+void KenoContentBrowserClient::AppendExtraCommandLineSwitches(
+    base::CommandLine* command_line,
+    int child_process_id) {
+  content::ShellContentBrowserClient::AppendExtraCommandLineSwitches(
+      command_line, child_process_id);
+  if (base::CommandLine::ForCurrentProcess()->HasSwitch(kShowEarly)) {
+    command_line->AppendSwitch(kShowEarly);
+  }
+}
 
 void KenoContentBrowserClient::OverrideWebPreferences(
     content::WebContents* web_contents,

@@ -54,7 +54,8 @@ HAND = {
 # Plain data, and Channel, which is a template over hand-written functions.
 DATA_CLASSES = {
     'DOMRect', 'Keyframe', 'NodeOrString', 'MutationRecord',
-    'ResizeObserverEntry', 'IntersectionObserverEntry', 'Channel'
+    'ResizeObserverEntry', 'IntersectionObserverEntry', 'Channel',
+    'ScriptContext'
 }
 # Structs that hand-written code translates.
 HAND_STRUCTS = {

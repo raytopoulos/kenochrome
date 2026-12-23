@@ -21,6 +21,9 @@ class KenoFrameObserver
   KenoFrameObserver& operator=(const KenoFrameObserver&) = delete;
   ~KenoFrameObserver() override;
 
+  // Prepares for the new document's scripts, if this is the main frame.
+  void BeginPage(bool hide_until_ready);
+
   // Runs kenoMain(), if this is the main frame.
   void RunProgram();
 

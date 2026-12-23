@@ -115,6 +115,7 @@ closed. Its options:
 | `page` | the command line's | the HTML file, relative to the program's folder |
 | `singleProcess` | `false` | `true`: everything runs in your program's process |
 | `gpu` | `true` | `false`: draw on the CPU, which uses less memory |
+| `hideUntilReady` | `true` | `false`: show the page while it loads, instead of when `kenoMain()` has finished |
 
 In a single process, `kenoMain()` shares its memory with `main()`, but runs on
 another thread. With several processes, Chromium starts your program again for
@@ -163,8 +164,37 @@ JavaScript's DOMContentLoaded would fire). How the JavaScript API maps to C++
 (properties, null, lists, options, errors) is described at the top of
 `KenoApi.h`; `FEATURE_CHECKLIST.md` lists which DOM features are supported.
 
+### `<script>` tags
+
+A program can run the page's `<script>` elements itself. It gives a function for
+each kind, by file extension or `type` attribute, before `run()`:
+
+```cpp
+int main(int argc, char** argv) {
+  scripts::handle(".py", [](const ScriptContext& script) {
+    python.run(script.source(), script.document());
+  });
+  return run(argc, argv, {.page = "ui/index.html"});
+}
+```
+
+```html
+<p id="greeting"></p>
+<script src="greet.py"></script>
+```
+
+What the function does is up to the program: run an interpreter, a bytecode, or
+look up a C function by name. As in a browser, the script runs while the page is
+parsed, when the elements below it don't exist yet; with `defer`, just before
+`kenoMain()`. `KenoApi.h` has the details. Scripts have all the program's rights,
+so only use files that you trust.
+
+Refreshing the page runs the scripts and `kenoMain()` again, but the program
+itself keeps running: unlike in JavaScript, its global variables keep their
+values.
+
 The program's files are set with `keno_program` in `args.gn`. The default is
-the test program in `test/`, which handles four pages:
+the test program in `test/`, which handles five pages:
 
 ```powershell
 ..\out\Default\kenochrome.exe test\button.html
@@ -181,10 +211,15 @@ the test program in `test/`, which handles four pages:
 ..\out\Default\kenochrome.exe test\rich.html
 ```
 
+```powershell
+..\out\Default\kenochrome.exe test\scripts.html
+```
+
 `test/dom.html` (the tree, classes and events), `test/window.html` (timers,
 threads, forms, measuring and observers) and `test/rich.html` (components, style
 sheets, animations, dialogs, drag and drop, clipboard and selection) check the
-API and list the results; the window title shows how many passed.
+API and list the results, and so does `test/scripts.html` (`<script>` tags). The
+window title shows how many passed.
 
 The test program takes `--one-process` and `--cpu` before the page to try the
 other launch modes. The pages can't tell whether the window really shows them,
@@ -244,7 +279,9 @@ can't translate.
 
 ## Debugging
 
-Pages have no JavaScript, but DevTools still works from a normal Chrome:
+Pages have no JavaScript, but DevTools still works from a normal Chrome. It is
+off unless you ask for it, because any program on the computer could use it to
+control the page:
 
 ```powershell
 kenochrome.exe --remote-debugging-port=9222 test\nojs.html

@@ -56,6 +56,7 @@ Page::Page(Owner owner, blink::LocalDOMWindow* window)
     : owner_(owner), window_(window) {}
 
 Page::~Page() {
+  ShowPage();
   for (auto& [id, receiver] : channels) {
     base::AutoLock lock(receiver->channel->lock);
     receiver->channel->runner = nullptr;

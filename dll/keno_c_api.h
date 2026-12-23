@@ -213,6 +213,18 @@ typedef struct KenoKeyframe {
   KenoStr composite;
 } KenoKeyframe;
 
+// A <script> element that is about to run; see ScriptContext in KenoApi.h.
+typedef struct KenoScript {
+  const KenoTarget* element;
+  KenoStr path;
+} KenoScript;
+
+typedef struct KenoScriptCallback {
+  void* data;
+  void (*call)(void* data, const KenoScript* script);
+  void (*release)(void* data);
+} KenoScriptCallback;
+
 // How keno_run() starts the engine; see LaunchOptions and run() in KenoApi.h.
 typedef struct KenoRunOptions {
   uint32_t version;  // KENO_C_API_VERSION
@@ -221,6 +233,7 @@ typedef struct KenoRunOptions {
   KenoStr page;
   bool singleProcess;  // must be true
   bool gpu;
+  bool hideUntilReady;
   // The program's kenoMain().
   void* mainData;
   void (*main)(void* data, const KenoTarget* document);
@@ -234,6 +247,11 @@ typedef struct KenoRunOptions {
 // debugger's output window says why.
 #define KENO_RUN_REFUSED (-1000)
 KENO_C_API int keno_run(const KenoRunOptions* options);
+
+// See scripts::handle() and ScriptContext::source() in KenoApi.h.
+KENO_C_API void keno_scripts_handle(KenoStr match, KenoScriptCallback handler);
+KENO_C_API void keno_script_source(const KenoTarget* element,
+                                   KenoStrSink result);
 
 // retain: another reference to the same object. release: the end of one.
 KENO_C_API KenoTarget* keno_target_retain(const KenoTarget* target);

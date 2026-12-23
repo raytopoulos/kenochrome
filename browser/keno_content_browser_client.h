@@ -9,6 +9,9 @@
 
 namespace kenochrome {
 
+// LaunchOptions::hideUntilReady is false. The page's process needs to know.
+inline constexpr char kShowEarly[] = "keno-show-early";
+
 // The browser-process side of kenochrome: decides how pages are allowed to
 // behave. Builds on content_shell's client for now.
 class KenoContentBrowserClient : public content::ShellContentBrowserClient {
@@ -19,6 +22,10 @@ class KenoContentBrowserClient : public content::ShellContentBrowserClient {
   ~KenoContentBrowserClient() override;
 
   // content::ContentBrowserClient:
+  std::unique_ptr<content::BrowserMainParts> CreateBrowserMainParts(
+      bool is_integration_test) override;
+  void AppendExtraCommandLineSwitches(base::CommandLine* command_line,
+                                      int child_process_id) override;
   void OverrideWebPreferences(content::WebContents* web_contents,
                               content::SiteInstance& main_frame_site,
                               blink::web_pref::WebPreferences* prefs) override;

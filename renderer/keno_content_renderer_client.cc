@@ -8,8 +8,9 @@
 
 namespace kenochrome {
 
-KenoContentRendererClient::KenoContentRendererClient()
-    : content::ShellContentRendererClient(/*is_browsertest=*/false) {}
+KenoContentRendererClient::KenoContentRendererClient(bool hide_until_ready)
+    : content::ShellContentRendererClient(/*is_browsertest=*/false),
+      hide_until_ready_(hide_until_ready) {}
 
 KenoContentRendererClient::~KenoContentRendererClient() = default;
 
@@ -18,6 +19,15 @@ void KenoContentRendererClient::RenderFrameCreated(
   content::ShellContentRendererClient::RenderFrameCreated(render_frame);
   // Deletes itself when the frame goes away.
   new KenoFrameObserver(render_frame);
+}
+
+// The document has its first element, and the parser is about to continue.
+void KenoContentRendererClient::RunScriptsAtDocumentStart(
+    content::RenderFrame* render_frame) {
+  content::ShellContentRendererClient::RunScriptsAtDocumentStart(render_frame);
+  if (KenoFrameObserver* observer = KenoFrameObserver::Get(render_frame)) {
+    observer->BeginPage(hide_until_ready_);
+  }
 }
 
 // The page has just been parsed (JavaScript's DOMContentLoaded). The observers'

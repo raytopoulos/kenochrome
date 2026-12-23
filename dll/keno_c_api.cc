@@ -244,7 +244,28 @@ int keno_run(const KenoRunOptions* options) {
   return run(options->argc, options->argv,
              {.page = std::string(In(options->page)),
               .singleProcess = true,
-              .gpu = options->gpu});
+              .gpu = options->gpu,
+              .hideUntilReady = options->hideUntilReady});
+}
+
+// Scripts ----------------------------------------------------------------------
+
+void keno_scripts_handle(KenoStr match, KenoScriptCallback handler) {
+  std::shared_ptr<void> data = Own(handler.data, handler.release);
+  ScriptHandler function;
+  if (handler.call) {
+    function = [call = handler.call, data](const ScriptContext& script) {
+      Lent element(script.element());
+      KenoScript c_script = {element.get(), ToC(script.path())};
+      call(data.get(), &c_script);
+    };
+  }
+  scripts::handle(In(match), std::move(function));
+}
+
+void keno_script_source(const KenoTarget* element, KenoStrSink result) {
+  std::string source = internal::ReadScript(In<Element>(element));
+  result.add(result.context, ToC(source));
 }
 
 // References -------------------------------------------------------------------

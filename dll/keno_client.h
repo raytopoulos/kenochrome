@@ -196,6 +196,13 @@ struct Access {
     return handle;
   }
 
+  static ScriptContext FromC(const KenoScript& c) {
+    ScriptContext script;
+    script.element_ = Keep<Element>(c.element);
+    script.path_ = internal::FromC(c.path);
+    return script;
+  }
+
   static KenoNodeOrString ToC(const NodeOrString& item) {
     return {item.is_text_, Raw(item.node_), internal::ToC(item.text_)};
   }
@@ -766,6 +773,32 @@ IntersectionObserver::takeRecords() const {
   return result;
 }
 
+// Scripts -------------------------------------------------------------------------
+
+inline Document ScriptContext::document() const {
+  return element_.ownerDocument();
+}
+
+inline std::string ScriptContext::source() const {
+  std::string result;
+  keno_script_source(internal::Access::Raw(element_),
+                     internal::SinkTo(&result));
+  return result;
+}
+
+inline void scripts::handle(std::string_view match, ScriptHandler handler) {
+  KenoScriptCallback c_handler = {};
+  if (handler) {
+    c_handler = {new ScriptHandler(std::move(handler)),
+                 [](void* data, const KenoScript* script) noexcept {
+                   (*static_cast<ScriptHandler*>(data))(
+                       internal::Access::FromC(*script));
+                 },
+                 &internal::Delete<ScriptHandler>};
+  }
+  keno_scripts_handle(internal::ToC(match), c_handler);
+}
+
 // Starting the engine --------------------------------------------------------------------
 
 inline int run(int argc, char** argv, const LaunchOptions& options) {
@@ -776,6 +809,7 @@ inline int run(int argc, char** argv, const LaunchOptions& options) {
   c_options.page = internal::ToC(options.page);
   c_options.singleProcess = options.singleProcess;
   c_options.gpu = options.gpu;
+  c_options.hideUntilReady = options.hideUntilReady;
   c_options.main = [](void*, const KenoTarget* document) noexcept {
     ::kenoMain(internal::Access::Keep<Document>(document));
   };

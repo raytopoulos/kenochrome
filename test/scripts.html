@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- Copyright 2026 George Raftopoulos Use of this source code is governed by a BSD-style license that can be found in the LICENSE file. -->
+<html>
+<head>
+<meta charset="utf-8">
+<title>scripts test: kenoMain did not run</title>
+<style>
+  body { font-family: sans-serif; margin: 2em; }
+  #above { width: 123px; }
+  .pass::before { content: "pass: "; color: green; }
+  .fail::before { content: "FAIL: "; color: red; }
+</style>
+<script defer src="scripts/deferred.keno"></script>
+<script type="text/keno">head</script>
+</head>
+<body>
+<p>The &lt;script&gt; elements of this page run in test/scripts_test.cc.</p>
+<input id="field">
+<p id="above">above</p>
+<script id="file" src="scripts/first.keno"></script>
+<p id="below">below</p>
+<script type="text/keno">slow</script>
+<p>after the first slow script</p>
+<script type="text/keno">slow</script>
+<p>after the second slow script</p>
+<script type="text/keno">slow</script>
+<script type=" TEXT/Keno ">upper case</script>
+<script type="text/keno">moves itself</script>
+<script src="scripts/gr%C3%BC%C3%9Fe.keno"></script>
+<script type="text/keno" src="data:text/plain,from%20data"></script>
+<script type="text/keno" src="scripts/missing.keno"></script>
+<script type="application/json">{"never": 1}</script>
+<script src="scripts/unknown.js"></script>
+<script>never</script>
+<svg width="1" height="1"><script type="text/keno">svg</script></svg>
+<template id="template"><script type="text/keno">template</script></template>
+<iframe srcdoc="<script type='text/keno'>never: iframe</script>" width="10" height="10"></iframe>
+<div id="target"></div>
+<ul id="results"></ul>
+</body>
+</html>

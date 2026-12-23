@@ -19,6 +19,10 @@
 #include "kenochrome/api/keno_api_access.h"
 #include "third_party/blink/renderer/core/frame/local_dom_window.h"
 
+namespace blink {
+class HTMLScriptElement;
+}
+
 namespace keno::internal {
 
 class Page {
@@ -71,6 +75,13 @@ class Page {
   // Ids are unique across pages and never 0.
   static int NewId();
 
+  // Keeps the page from being drawn, until ShowPage() or the page goes away.
+  void HidePage();
+  void ShowPage();
+
+  // <script defer> elements, which run before kenoMain().
+  std::vector<blink::Persistent<blink::Element>> deferred_scripts;
+
   std::map<int, std::shared_ptr<Timer>> timers;
   std::map<int, std::shared_ptr<std::function<void(double)>>> frames;
   std::map<int, std::shared_ptr<ChannelReceiver>> channels;
@@ -84,7 +95,11 @@ class Page {
   const Owner owner_;
   blink::WeakPersistent<blink::LocalDOMWindow> window_;
   std::vector<blink::Persistent<blink::EventTarget>> kept_;
+  blink::Persistent<blink::HTMLScriptElement> hiding_script_;
 };
+
+// Runs the page's <script defer> elements; see keno_scripts.cc.
+void RunDeferredScripts(Owner owner);
 
 // Removes an entry from a map before destroying it: destroying it frees the
 // program's captures, which may come back and change the map.

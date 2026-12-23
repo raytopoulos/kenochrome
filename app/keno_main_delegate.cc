@@ -63,6 +63,9 @@ std::optional<int> KenoMainDelegate::BasicStartupComplete() {
     if (!options_.gpu) {
       command_line->AppendSwitch(switches::kDisableGpu);
     }
+    if (!options_.hideUntilReady) {
+      command_line->AppendSwitch(kShowEarly);
+    }
 
 #if BUILDFLAG(IS_WIN)
     // Chromium starts DirectComposition only in a separate GPU process, but
@@ -129,7 +132,9 @@ content::ContentBrowserClient* KenoMainDelegate::CreateContentBrowserClient() {
 
 content::ContentRendererClient*
 KenoMainDelegate::CreateContentRendererClient() {
-  renderer_client_ = std::make_unique<KenoContentRendererClient>();
+  renderer_client_ = 
+      std::make_unique<KenoContentRendererClient>(/*hide_until_ready=*/
+          !base::CommandLine::ForCurrentProcess()->HasSwitch(kShowEarly));
   return renderer_client_.get();
 }
 

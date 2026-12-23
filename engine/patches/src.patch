@@ -70,3 +70,63 @@ index 070160d636..4df60c2adf 100644
               .IsEmpty());
  
    return new_text;
+diff --git a/third_party/blink/renderer/core/script/script_loader.cc b/third_party/blink/renderer/core/script/script_loader.cc
+index 1d2930d4f9..09aa212c04 100644
+--- a/third_party/blink/renderer/core/script/script_loader.cc
++++ b/third_party/blink/renderer/core/script/script_loader.cc
+@@ -520,6 +520,9 @@ network::mojom::CredentialsMode ScriptLoader::ModuleScriptCredentialsMode(
+   NOTREACHED();
+ }
+ 
++// static
++ScriptLoader::EmbedderHandler ScriptLoader::embedder_handler_ = nullptr;
++
+ // <specdef href="https://html.spec.whatwg.org/C/#prepare-the-script-element">
+ PendingScript* ScriptLoader::PrepareScript(
+     ParserBlockingInlineOption parser_blocking_inline_option,
+@@ -578,6 +581,17 @@ PendingScript* ScriptLoader::PrepareScript(
+   Document& element_document = element_->GetDocument();
+   LocalDOMWindow* context_window = element_document.domWindow();
+ 
++  // kenochrome: the program may run the script itself. `already_started_` is
++  // set first, because the program may move the element meanwhile.
++  if (embedder_handler_ &&
++      (!was_parser_inserted || parser_document_ == &element_document)) {
++    already_started_ = true;
++    if (embedder_handler_(*element_, was_parser_inserted)) {
++      return nullptr;
++    }
++    already_started_ = false;
++  }
++
+   // Steps 8-11.
+   script_type_ = GetScriptTypeAtPrepare(element_->TypeAttributeValue(),
+                                         element_->LanguageAttributeValue());
+diff --git a/third_party/blink/renderer/core/script/script_loader.h b/third_party/blink/renderer/core/script/script_loader.h
+index c8b21d9429..7a5a49bd81 100644
+--- a/third_party/blink/renderer/core/script/script_loader.h
++++ b/third_party/blink/renderer/core/script/script_loader.h
+@@ -94,6 +94,14 @@ class CORE_EXPORT ScriptLoader final : public ResourceFinishObserver,
+       ParserBlockingInlineOption,
+       const TextPosition& script_start_position);
+ 
++  // kenochrome: called for each script element that is ready to run, before
++  // Blink looks at its type. Returns true if it took the script, which Blink
++  // then leaves alone. Without a handler nothing changes.
++  using EmbedderHandler = bool (*)(ScriptElementBase&, bool parser_inserted);
++  static void SetEmbedderHandler(EmbedderHandler handler) {
++    embedder_handler_ = handler;
++  }
++
+   bool IsParserInserted() const { return parser_inserted_; }
+   // Unlike scheduling state, CSP provenance survives preparing a non-empty
+   // script while it is disconnected in its parser document.
+@@ -150,6 +158,8 @@ class CORE_EXPORT ScriptLoader final : public ResourceFinishObserver,
+   // need to keep the parser document alive.
+   WeakMember<Document> parser_document_;
+ 
++  static EmbedderHandler embedder_handler_;  // kenochrome
++
+   // A PendingScript is first created in PrepareScript() and stored in
+   // |prepared_pending_script_|.
+   // Later, TakePendingScript() is called, and its caller holds a reference

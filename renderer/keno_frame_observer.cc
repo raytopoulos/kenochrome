@@ -15,6 +15,13 @@ KenoFrameObserver::KenoFrameObserver(content::RenderFrame* render_frame)
 
 KenoFrameObserver::~KenoFrameObserver() = default;
 
+void KenoFrameObserver::BeginPage(bool hide_until_ready) {
+  if (render_frame()->IsMainFrame()) {
+    keno::internal::BeginPage(render_frame()->GetWebFrame(), this,
+                              hide_until_ready);
+  }
+}
+
 void KenoFrameObserver::RunProgram() {
   // Frames inside the page (iframes) don't run kenoMain() for now.
   if (!render_frame()->IsMainFrame()) {

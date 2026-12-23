@@ -18,6 +18,7 @@ declare_args() {
     "test/results.cc",
     "test/results.h",
     "test/rich_test.cc",
+    "test/scripts_test.cc",
     "test/test_main.cc",
     "test/test_pages.h",
     "test/window_test.cc",
@@ -51,6 +52,7 @@ source_set("keno_api") {
     "api/keno_forms.cc",
     "api/keno_observers.cc",
     "api/keno_page.h",
+    "api/keno_scripts.cc",
     "api/keno_window.cc",
   ]
   public = [
@@ -66,6 +68,7 @@ source_set("keno_api") {
   # which would take a much larger Chromium patch.
   check_includes = false
   deps = [
+    "//net",
     "//third_party/blink/public:blink",
     "//third_party/blink/renderer/core",
   ]
@@ -107,6 +110,8 @@ source_set("keno_app") {
     "app/keno_run.cc",
     "browser/keno_blocked_url_loader_factory.cc",
     "browser/keno_blocked_url_loader_factory.h",
+    "browser/keno_browser_main_parts.cc",
+    "browser/keno_browser_main_parts.h",
     "browser/keno_content_browser_client.cc",
     "browser/keno_content_browser_client.h",
   ]

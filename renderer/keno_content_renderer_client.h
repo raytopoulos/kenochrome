@@ -13,7 +13,7 @@ namespace kenochrome {
 // and adds the observer that starts the program's kenoMain().
 class KenoContentRendererClient : public content::ShellContentRendererClient {
  public:
-  KenoContentRendererClient();
+  explicit KenoContentRendererClient(bool hide_until_ready);
   KenoContentRendererClient(const KenoContentRendererClient&) = delete;
   KenoContentRendererClient& operator=(const KenoContentRendererClient&) =
       delete;
@@ -21,7 +21,11 @@ class KenoContentRendererClient : public content::ShellContentRendererClient {
 
   // content::ContentRendererClient:
   void RenderFrameCreated(content::RenderFrame* render_frame) override;
+  void RunScriptsAtDocumentStart(content::RenderFrame* render_frame) override;
   void RunScriptsAtDocumentEnd(content::RenderFrame* render_frame) override;
+
+ private:
+  const bool hide_until_ready_;
 };
 
 }  // namespace kenochrome

@@ -1770,6 +1770,59 @@ HTMLDialogElement EventTarget::as<HTMLDialogElement>() const;
 template <>
 Animation EventTarget::as<Animation>() const;
 
+// Scripts ---------------------------------------------------------------------
+
+// A <script> element that is about to run.
+class ScriptContext {
+ public:
+  Element element() const { return element_; }
+  Document document() const;
+
+  // The file that `src` refers to, as a full path (UTF-8). Empty for a script
+  // written inside the page.
+  const std::string& path() const { return path_; }
+
+  // The file's contents, or the text inside the element. Empty, with a message
+  // in the log, if the file can't be read.
+  std::string source() const;
+
+ private:
+  friend struct internal::Access;
+  Element element_;
+  std::string path_;
+};
+
+using ScriptHandler = std::function<void(const ScriptContext& script)>;
+
+namespace scripts {
+
+// Makes `handler` run the page's <script> elements of one kind, which can be C
+// functions, Python, a bytecode of your own... `match` is either an extension
+// of the `src` file (".py") or a `type` attribute ("text/python"); the type goes
+// first if both have a handler. Upper and lower case are the same. A second
+// handler for the same `match` replaces the first.
+//
+//   int main(int argc, char** argv) {
+//     scripts::handle(".py", [](const ScriptContext& script) {
+//       python.run(script.source(), script.document());
+//     });
+//     return run(argc, argv, {.page = "ui/index.html"});
+//   }
+//
+// Call it in main() before run(), because scripts run before kenoMain(). As in
+// a browser, a script runs as soon as its element is parsed: the elements above
+// it exist, the ones below don't yet. With `defer` and `src` it runs after the
+// page is parsed, just before kenoMain(). Scripts that you create and add to the
+// page run at once; those that come from setInnerHTML() never do. Unlike in a
+// browser, scripts don't wait for style sheet files above them: measure
+// elements in kenoMain() or later.
+//
+// Only the main frame's scripts run. They have all your program's rights, so
+// use only files that you trust.
+void handle(std::string_view match, ScriptHandler handler);
+
+}  // namespace scripts
+
 // How run() starts the engine.
 struct LaunchOptions {
   // The HTML file to open (UTF-8). A relative path starts at the program's own
@@ -1792,6 +1845,12 @@ struct LaunchOptions {
 
   // true: draw with the GPU. false: draw on the CPU, which uses less memory.
   bool gpu = true;
+
+  // true: the window stays empty until the page's scripts and kenoMain() have
+  // finished, so nobody sees a half-built page. CSS transitions don't run until
+  // then: start one that should be seen in requestAnimationFrame(). false: show
+  // the page while it loads.
+  bool hideUntilReady = true;
 };
 
 // Opens the window and returns when it is closed, with the exit code for

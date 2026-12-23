@@ -6,9 +6,9 @@ using namespace keno;
 // found in the LICENSE file.
 
 // The test program. main() opens the page given on the command line:
-//   kenochrome [--one-process] [--cpu] test/button.html
-// --one-process and --cpu set the LaunchOptions. kenoMain() hands the document to each test page's code,
-// which recognizes its own page.
+//   kenochrome [--one-process] [--cpu] [--show-early] test/button.html
+// The switches set the LaunchOptions. kenoMain() hands the document to each
+// test page's code, which recognizes its own page.
 
 #include <string_view>
 
@@ -22,8 +22,11 @@ int main(int argc, char** argv) {
       options.singleProcess = true;
     } else if (argument == "--cpu") {
       options.gpu = false;
+    } else if (argument == "--show-early") {
+      options.hideUntilReady = false;
     }
   }
+  HandleTestScripts();
   return run(argc, argv, options);
 }
 
@@ -32,4 +35,5 @@ void kenoMain(Document document) {
   RunDomTest(document);
   RunWindowTest(document);
   RunRichTest(document);
+  RunScriptsTest(document);
 }

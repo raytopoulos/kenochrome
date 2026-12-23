@@ -11,7 +11,7 @@
 
 // Identifies this exact set of functions and structs. keno_run() refuses a
 // program that was compiled with different ones.
-#define KENO_C_API_VERSION 0xE84C12E6u
+#define KENO_C_API_VERSION 0x4443A0BDu
 
 // Options: the structs of the same names in KenoApi.h.
 

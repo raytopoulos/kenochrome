@@ -205,6 +205,13 @@ struct Access {
 
   static KenoEventListener* Get(const EventListener& handle);
 
+  static ScriptContext ToScript(blink::Element* element, std::string path) {
+    ScriptContext script;
+    script.element_ = Wrap<Element>(element);
+    script.path_ = std::move(path);
+    return script;
+  }
+
   static bool IsText(const NodeOrString& item) { return item.is_text_; }
   static const std::string& TextOf(const NodeOrString& item) {
     return item.text_;
@@ -245,6 +252,9 @@ T* GetAs(const EventTarget& handle) {
 }
 
 DOMRect ToRect(const blink::DOMRectReadOnly& rect);
+
+// The text of a <script> element, or its file's; see keno_scripts.cc.
+std::string ReadScript(const Element& element);
 
 // Null for an unknown scroll behavior.
 blink::ScrollToOptions* ToBlink(const ScrollToOptions& options);

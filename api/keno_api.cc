@@ -1732,9 +1732,17 @@ void internal::RunMain(blink::WebLocalFrame* frame, const void* owner) {
   if (!document) {
     return;
   }
-  Page::Create(ToOwner(owner), document->domWindow());
+  // BeginPage() has normally created it, and scripts may already use it.
+  Page* page = Page::Get(ToOwner(owner));
+  if (!page || page->window() != document->domWindow()) {
+    Page::Create(ToOwner(owner), document->domWindow());
+  }
   ScopedOwner scoped_owner(ToOwner(owner));
+  RunDeferredScripts(ToOwner(owner));
   kenoMain(Access::Wrap<Document>(document));
+  if (Page* finished = Page::Get(ToOwner(owner))) {
+    finished->ShowPage();
+  }
 }
 
 void internal::ReleasePage(const void* owner) {

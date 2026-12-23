@@ -30,7 +30,7 @@
   <PropertyGroup>
     <OutDir>$(ProjectDir)build\$(Configuration)\</OutDir>
     <IntDir>$(ProjectDir)build\obj\$(Configuration)\</IntDir>
-    <!-- The page to open; also dom.html, window.html, rich.html. -->
+    <!-- The page to open; also dom.html, window.html, rich.html, scripts.html. -->
     <LocalDebuggerCommandArguments>"$(KenoDir)test\button.html"</LocalDebuggerCommandArguments>
   </PropertyGroup>
   <ItemDefinitionGroup>
@@ -44,6 +44,7 @@
     <ClCompile Include="..\..\..\test\dom_test.cc" />
     <ClCompile Include="..\..\..\test\results.cc" />
     <ClCompile Include="..\..\..\test\rich_test.cc" />
+    <ClCompile Include="..\..\..\test\scripts_test.cc" />
     <ClCompile Include="..\..\..\test\test_main.cc" />
     <ClCompile Include="..\..\..\test\window_test.cc" />
   </ItemGroup>
