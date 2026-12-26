@@ -49,6 +49,37 @@ Then run it:
 Not ready yet. `bootstrap.sh` and `build.sh` exist, but `engine/manifest.json`
 must first be generated on Linux (see "Updating Chromium" below).
 
+### Android
+
+Builds only on Linux (WSL works), for now in a full Chromium checkout made with
+depot_tools. Add `target_os = ['linux', 'android']` to its `.gclient`, run
+`gclient sync`, and create `out/Android/args.gn`:
+
+```
+target_os = "android"
+target_cpu = "arm64"          # "x64" for an emulator
+is_debug = false
+is_component_build = false
+symbol_level = 0
+root_extra_deps = [ "//kenochrome" ]
+```
+
+```
+gn gen out/Android
+autoninja -C out/Android kenochrome_apk
+```
+
+The app is `out/Android/apks/Kenochrome.apk`. The program is the same C++ code as
+on other systems, with these differences:
+
+- The pages are packed into the app. List them in `args.gn` with `keno_pages`,
+  as paths below `keno_pages_dir`.
+- `run()` never returns, because Android ends apps without telling them.
+- `gpu = false` is ignored: Chromium can only draw with the GPU on Android.
+- Give every page `<meta name="viewport" content="width=device-width">`. Without it,
+  Chromium lays the page out for a desktop screen, and each click comes about
+  0.3 seconds late, because the tap could be the start of a double-tap zoom.
+
 ### What bootstrap does
 
 The repository has to sit inside the engine. Chromium's build tools cannot

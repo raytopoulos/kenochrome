@@ -33,6 +33,7 @@ bool IsMainProcess() {
       switches::kProcessType);
 }
 
+#if !BUILDFLAG(IS_ANDROID)
 // Replaces the command line's arguments (not its switches) with |url|, which
 // is where content_shell looks for the page to open.
 void SetStartupURL(const GURL& url) {
@@ -44,6 +45,7 @@ void SetStartupURL(const GURL& url) {
   updated.AppendArg(url.spec());
   *command_line = updated;
 }
+#endif
 
 }  // namespace
 
@@ -60,9 +62,12 @@ std::optional<int> KenoMainDelegate::BasicStartupComplete() {
     if (options_.singleProcess) {
       command_line->AppendSwitch(switches::kSingleProcess);
     }
+#if !BUILDFLAG(IS_ANDROID)
+    // Chromium can't draw on the CPU on Android, and crashes with this switch.
     if (!options_.gpu) {
       command_line->AppendSwitch(switches::kDisableGpu);
     }
+#endif
     if (!options_.hideUntilReady) {
       command_line->AppendSwitch(kShowEarly);
     }
@@ -100,6 +105,8 @@ std::optional<int> KenoMainDelegate::BasicStartupComplete() {
 // before that.
 void KenoMainDelegate::PreSandboxStartup() {
   content::ShellMainDelegate::PreSandboxStartup();
+  // On Android, android/java/.../KenoActivity.java opens the page.
+#if !BUILDFLAG(IS_ANDROID)
   if (!IsMainProcess()) {
     return;
   }
@@ -112,6 +119,7 @@ void KenoMainDelegate::PreSandboxStartup() {
   } else if (base::CommandLine::ForCurrentProcess()->GetArgs().empty()) {
     SetStartupURL(GURL("about:blank"));
   }
+#endif
 }
 
 // In the browser process, content_shell sets up the feature list and Mojo

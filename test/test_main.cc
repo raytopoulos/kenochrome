@@ -26,6 +26,12 @@ int main(int argc, char** argv) {
       options.hideUntilReady = false;
     }
   }
+#if defined(__ANDROID__)
+  // The app is started without a command line. This page links to the others.
+  if (argc < 2 || std::string_view(argv[argc - 1]).starts_with("--")) {
+    options.page = "test/index.html";
+  }
+#endif
   HandleTestScripts();
   return run(argc, argv, options);
 }

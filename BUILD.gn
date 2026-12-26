@@ -107,7 +107,6 @@ source_set("keno_app") {
   sources = [
     "app/keno_main_delegate.cc",
     "app/keno_main_delegate.h",
-    "app/keno_run.cc",
     "browser/keno_blocked_url_loader_factory.cc",
     "browser/keno_blocked_url_loader_factory.h",
     "browser/keno_browser_main_parts.cc",
@@ -119,15 +118,27 @@ source_set("keno_app") {
   # Programs only need KenoApi.h.
   public = []
 
-  deps = [
+  if (is_android) {
+    # run() is in android/keno_run_android.cc.
+    public += [ "app/keno_main_delegate.h" ]
+  } else {
+    sources += [ "app/keno_run.cc" ]
+  }
+
+  # Included by keno_main_delegate.h.
+  public_deps = [
     ":keno_api",
+    "//content/shell:content_shell_app",
+  ]
+
+  deps = [
     ":keno_renderer",
     "//base",
     "//content/public/app",
     "//content/public/browser",
     "//content/public/common",
-    "//content/shell:content_shell_app",
     "//content/shell:content_shell_lib",
+    "//gpu/config",
     "//mojo/public/cpp/bindings",
     "//net",
     "//services/network/public/cpp",
@@ -136,6 +147,7 @@ source_set("keno_app") {
     "//services/network/public/mojom",
     "//services/network/public/mojom:url_loader_base",
     "//third_party/blink/public/common",
+    "//ui/gl",
     "//url",
   ]
 
@@ -147,74 +159,80 @@ source_set("keno_app") {
 
   if (is_win) {
     deps += [
-      "//gpu/config",
       "//sandbox",
       "//sandbox/win:common",
-      "//ui/gl",
     ]
   }
 }
 
-# keno_program linked with the engine.
-executable("kenochrome") {
-  testonly = true
+if (is_android) {
+  # Android runs apps, not programs: android/kenochrome_apk.
+  group("kenochrome") {
+    testonly = true
+    deps = [ "android:kenochrome_apk" ]
+  }
+} else {
+  # keno_program linked with the engine.
+  executable("kenochrome") {
+    testonly = true
 
-  deps = [
-    ":keno_app",
-    ":keno_program",
-  ]
-
-  if (is_win) {
-    deps += [ "//build/win:default_exe_manifest" ]
-    configs -= [ "//build/config/win:console" ]
-    configs += [
-      "//build/config/win:windowed",
-      "//build/config/win:delayloads",
+    deps = [
+      ":keno_app",
+      ":keno_program",
     ]
 
-    # 8 MB initial stack, like chrome.exe and content_shell.exe.
-    ldflags = [ "/STACK:0x800000" ]
+    if (is_win) {
+      deps += [ "//build/win:default_exe_manifest" ]
+      configs -= [ "//build/config/win:console" ]
+      configs += [
+        "//build/config/win:windowed",
+        "//build/config/win:delayloads",
+      ]
 
-    # A window program normally starts at WinMain(). Start at main(), so that
-    # programs look the same on every system.
-    ldflags += [ "/ENTRY:mainCRTStartup" ]
+      # 8 MB initial stack, like chrome.exe and content_shell.exe.
+      ldflags = [ "/STACK:0x800000" ]
+
+      # A window program normally starts at WinMain(). Start at main(), so that
+      # programs look the same on every system.
+      ldflags += [ "/ENTRY:mainCRTStartup" ]
+    }
   }
-}
 
-# The C functions behind kenochrome.dll (dll/keno_c_api.h). Programs call them
-# through KenoApi.h's classes.
-source_set("keno_c_api") {
-  sources = [
-    "dll/keno_c_api.cc",
-    "dll/keno_c_api.h",
-    "dll/keno_c_api_convert.h",
-    "dll/keno_c_api_dom.cc",
-    "dll/keno_c_api_dom.h",
-  ]
-  defines = [ "KENO_DLL_IMPLEMENTATION" ]
-  configs += [ ":inside_blink" ]
+  # The C functions behind kenochrome.dll (dll/keno_c_api.h). Programs call them
+  # through KenoApi.h's classes.
+  source_set("keno_c_api") {
+    sources = [
+      "dll/keno_c_api.cc",
+      "dll/keno_c_api.h",
+      "dll/keno_c_api_convert.h",
+      "dll/keno_c_api_dom.cc",
+      "dll/keno_c_api_dom.h",
+    ]
+    defines = [ "KENO_DLL_IMPLEMENTATION" ]
+    configs += [ ":inside_blink" ]
 
-  # For the same reason as in keno_api.
-  check_includes = false
-  deps = [
-    ":keno_api",
-    "//base",
-    "//third_party/blink/public:blink",
-    "//third_party/blink/renderer/core",
-  ]
-}
+    # For the same reason as in keno_api.
+    check_includes = false
+    deps = [
+      ":keno_api",
+      "//base",
+      "//third_party/blink/public:blink",
+      "//third_party/blink/renderer/core",
+    ]
+  }
 
-# The engine as a library for programs that are built elsewhere, such as in
-# Visual Studio: kenochrome.dll and kenochrome.dll.lib. Build it with
-#   autoninja -C out/Default kenochrome_dll
-shared_library("kenochrome_dll") {
-  testonly = true
-  output_name = "kenochrome"
-  deps = [
-    ":keno_app",
-    ":keno_c_api",
-  ]
-  if (is_win) {
-    configs += [ "//build/config/win:delayloads" ]
+  # The engine as a library for programs that are built elsewhere, such as in
+  # Visual Studio: kenochrome.dll and kenochrome.dll.lib. Build it with
+  #   autoninja -C out/Default kenochrome_dll
+  shared_library("kenochrome_dll") {
+    testonly = true
+    output_name = "kenochrome"
+    deps = [
+      ":keno_app",
+      ":keno_c_api",
+    ]
+    if (is_win) {
+      configs += [ "//build/config/win:delayloads" ]
+    }
   }
 }

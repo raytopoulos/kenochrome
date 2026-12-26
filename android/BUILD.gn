@@ -1,0 +1,130 @@
+# Copyright 2026 George Raftopoulos
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+# kenochrome for Android: the program (keno_program), the engine and the
+# program's pages in one app, Kenochrome.apk.
+
+import("//build/config/android/config.gni")
+import("//build/config/android/rules.gni")
+import("//build/config/zip.gni")
+import("//third_party/jni_zero/jni_zero.gni")
+
+assert(is_android)
+
+declare_args() {
+  # The files the program's pages need. They are packed into the app, each at
+  # its path below keno_pages_dir; LaunchOptions::page is such a path too.
+  # Set both in args.gn, next to keno_program.
+  keno_pages_dir = "//kenochrome"
+  keno_pages = [
+    "test/button.html",
+    "test/dom.html",
+    "test/index.html",
+    "test/nojs.html",
+    "test/rich.html",
+    "test/scripts.html",
+    "test/scripts/deferred.keno",
+    "test/scripts/first.keno",
+    "test/scripts/grüße.keno",
+    "test/scripts/unknown.js",
+    "test/window.html",
+  ]
+}
+
+_manifest = "$target_gen_dir/AndroidManifest.xml"
+
+jinja_template("keno_manifest") {
+  testonly = true
+  input = "AndroidManifest.xml.jinja2"
+  output = _manifest
+}
+
+shared_library_with_jni("libkenochrome") {
+  testonly = true
+  sources = [ "keno_run_android.cc" ]
+  deps = [
+    "//base",
+    "//components/crash/content/browser",
+    "//content/public/app",
+    "//content/shell:content_shell_app",
+    "//content/shell:content_shell_lib",
+    "//content/shell:pak",
+    "//content/shell/android:content_shell_jni_headers",
+    "//kenochrome:keno_api",
+    "//kenochrome:keno_app",
+    "//kenochrome:keno_program",
+    "//media",
+    "//skia",
+  ]
+
+  # As in content_shell: the JNI registration has to find these.
+  if (is_component_build) {
+    deps += [
+      "//device/gamepad",
+      "//media/midi",
+    ]
+  }
+  java_targets = [ ":kenochrome_apk" ]
+  configs -= [ "//build/config/android:hide_all_but_jni_onload" ]
+  configs += [ "//build/config/android:hide_all_but_jni" ]
+}
+
+android_library("keno_java") {
+  testonly = true
+  sources = [
+    "java/src/org/kenochrome/KenoActivity.java",
+    "java/src/org/kenochrome/KenoApplication.java",
+    "java/src/org/kenochrome/KenoPages.java",
+  ]
+  deps = [
+    "//base:base_java",
+    "//components/embedder_support/android:view_java",
+    "//content/public/android:content_java",
+    "//content/shell/android:content_shell_java",
+    "//net/android:net_java",
+    "//ui/android:ui_java",
+  ]
+}
+
+# The pages as one file: android_assets() can't pack files with names that
+# aren't plain English letters, such as "grüße.keno".
+zip("keno_pages_zip") {
+  testonly = true
+  inputs = []
+  foreach(_page, keno_pages) {
+    inputs += [ "$keno_pages_dir/$_page" ]
+  }
+  base_dir = keno_pages_dir
+  output = "$target_gen_dir/pages.zip"
+}
+
+android_assets("keno_page_assets") {
+  testonly = true
+  sources = [ "$target_gen_dir/pages.zip" ]
+  deps = [ ":keno_pages_zip" ]
+}
+
+android_apk("kenochrome_apk") {
+  testonly = true
+  apk_name = "Kenochrome"
+  android_manifest = _manifest
+  android_manifest_dep = ":keno_manifest"
+  shared_libraries = [ ":libkenochrome" ]
+  srcjar_deps = [ ":libkenochrome__jni_registration" ]
+  command_line_flags_file = "kenochrome-command-line"
+  deps = [
+    ":keno_java",
+    ":keno_page_assets",
+    "//base:base_java",
+    "//components/crash/android:java",
+    "//components/metrics:metrics_java",
+    "//content/public/android:content_java",
+    "//content/shell/android:content_shell_assets",
+    "//content/shell/android:content_shell_java",
+    "//media/capture/video/android:capture_java",
+    "//net/android:net_java",
+    "//services/shape_detection:shape_detection_java",
+    "//ui/android:ui_java",
+  ]
+}

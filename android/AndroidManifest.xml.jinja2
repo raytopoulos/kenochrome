@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+Copyright 2026 George Raftopoulos
+Use of this source code is governed by a BSD-style license that can be
+found in the LICENSE file.
+-->
+
+<!-- No INTERNET permission: pages only use the app's own files. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.kenochrome.app">
+
+    <!-- The engine asks Android whether there is a network. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+
+    <application android:name="org.kenochrome.KenoApplication"
+            android:icon="@mipmap/app_icon"
+            android:label="kenochrome"
+            android:allowBackup="false"
+            android:enableOnBackInvokedCallback="false"
+            android:zygotePreloadName="org.chromium.content_public.app.ZygotePreload"
+            android:zygotePreloadNativeLib="libkenochrome.so">
+        <activity android:name="org.kenochrome.KenoActivity"
+                  android:launchMode="singleTask"
+                  android:theme="@android:style/Theme.Material.Light.NoActionBar"
+                  android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|screenLayout|density|uiMode"
+                  android:windowSoftInputMode="adjustResize"
+                  android:hardwareAccelerated="true"
+                  android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <!-- Chromium's child processes, as in content_shell's manifest. A program
+             with LaunchOptions::singleProcess doesn't start them. -->
+        {% for i in range(2) %}
+        <service android:name="org.chromium.content.app.SandboxedProcessService{{ i }}"
+                 android:process=":sandboxed_process{{ i }}"
+                 {% if (i == 0) %}
+                 android:useAppZygote="true"
+                 {% endif %}
+                 android:isolatedProcess="true"
+                 android:exported="false" />
+        <service android:name="org.chromium.content.app.NativeOnlySandboxedProcessService{{ i }}"
+            android:nativeService="true"
+            android:process=":sandboxed_process{{ i }}"
+            android:isolatedProcess="true"
+            {% if (i == 0) %}
+            android:useAppZygote="true"
+            {% endif %}
+            android:exported="false" >
+            <property android:name="android.app.PROPERTY_NATIVE_SERVICE_LIBRARY_NAME"
+                android:value="libkenochrome.so" />
+            <property android:name="android.app.PROPERTY_NATIVE_SERVICE_FUNCTION_NAME"
+                android:value="NativeChildProcessService_onCreate" />
+        </service>
+        <service android:name="org.chromium.content.app.SandboxedGpuProcessService{{ i }}"
+                 android:process=":sandboxed_gpu_process{{ i }}"
+                 {% if sandboxed_gpu_service_extra_attr != '' %}
+                 {{ sandboxed_gpu_service_extra_attr|safe }}
+                 {% endif %}
+                 android:exported="false" />
+        {% endfor %}
+
+        {% set num_privileged_services = 5 %}
+        <meta-data android:name="org.chromium.content.browser.NUM_PRIVILEGED_SERVICES"
+                   android:value="{{ num_privileged_services }}"/>
+        {% for i in range(num_privileged_services) %}
+        <service android:name="org.chromium.content.app.PrivilegedProcessService{{ i }}"
+                 android:process=":privileged_process{{ i }}"
+                 android:exported="false" />
+        {% endfor %}
+    </application>
+</manifest>
